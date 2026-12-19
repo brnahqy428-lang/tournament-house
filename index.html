@@ -3,148 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tournament House | تورنمنت هاوس</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <title>Tournament House | CODM Arena</title>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #0e1320;
-      --surface-2: #141b2d;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f6fc;
-      --muted: #98a2b3;
-      --gold: #f5b942;
-      --emerald: #10b981;
+      --bg: #0b0c10;
+      --panel: #13161f;
+      --panel-2: #1a1e2b;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
       --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      font-family: "Vazirmatn", sans-serif;
-      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #181c28 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 16px;
+      padding-bottom: 56px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 9, 15, 0.85);
+      background: rgba(11, 12, 16, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-    }
-
-    .nav-wrap {
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand {
-      font-weight: 900;
-      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #8c6d1f);
+      color: #0b0c10;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      letter-spacing: 0.3px;
       color: var(--gold);
     }
 
-    .tabs {
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .header-actions {
       display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    button, input, select {
-      font-family: inherit;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .btn:hover {
-      border-color: rgba(245, 185, 66, 0.5);
-    }
-
-    .btn.active, .btn-gold {
-      background: linear-gradient(135deg, #f5b942, #d97706);
-      color: #090c14;
-      border-color: transparent;
-      font-weight: 800;
-    }
-
-    .btn-emerald {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
     }
 
     .wallet-pill {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .hero-banner {
-      margin: 14px 0 18px;
-      padding: 18px;
-      border-radius: 16px;
-      background: linear-gradient(120deg, rgba(245, 185, 66, 0.12), rgba(20, 27, 45, 0.9));
-      border: 1px solid rgba(245, 185, 66, 0.25);
-      text-align: center;
-    }
-
-    .fade-title {
-      font-size: clamp(1.35rem, 3.5vw, 2rem);
-      font-weight: 900;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       color: var(--gold);
-      text-shadow: 0 0 22px rgba(245, 185, 66, 0.35);
-      animation: fadePulse 3.6s ease-in-out infinite;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    @keyframes fadePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.28; transform: scale(0.985); }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
 
-    .cat-bar {
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b58d22);
+      color: #0b0c10;
+    }
+
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    .filters {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.45);
     }
 
     .grid {
@@ -154,513 +167,531 @@
     }
 
     .card {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
+      border-radius: var(--radius);
+      padding: 16px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .card-cover {
-      position: relative;
-      height: 138px;
-      background: #121826;
-    }
-
-    .card-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-cover::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--surface), transparent 65%);
-    }
-
-    .card-body {
-      padding: 14px;
+    .card-top {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 3px 9px;
+    .tag {
+      font-size: 11px;
+      padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(245, 185, 66, 0.14);
+      background: var(--panel-2);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-top: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .prize {
       color: var(--gold);
       font-weight: 700;
     }
 
-    .meta {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .card-footer {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
+    .fee {
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .form-grid {
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 22px;
+    }
+
+    .panel h2 {
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
-      margin-top: 10px;
+      margin-bottom: 12px;
     }
 
     input, select {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      background: var(--surface-2);
       color: var(--text);
-      font-size: 0.88rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.84rem;
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
     }
 
-    th, td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      max-width: 440px;
-      margin: 0 auto;
-      z-index: 50;
-      background: #101827;
-      border: 1px solid var(--gold);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: none;
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
     }
 
     .hidden {
       display: none !important;
     }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: var(--panel);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .modal h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
-      <div class="brand">Tournament House</div>
-      <div class="tabs">
-        <button class="btn active" data-tab="tournaments" onclick="switchMainTab('tournaments')">تورنمنت‌ها</button>
-        <button class="btn" data-tab="wallet" onclick="switchMainTab('wallet')">کیف پول</button>
-        <button class="btn" data-tab="admin" onclick="switchMainTab('admin')">پنل مدیریت</button>
+    <div class="brand">
+      <div class="brand-badge">TH</div>
+      <div>
+        <h1>TOURNAMENT HOUSE</h1>
+        <span>Call of Duty Mobile Competitive Hub</span>
       </div>
-      <div class="wallet-pill" id="headerWallet">موجودی: ۰ تومان</div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="wallet-pill" id="walletBtn">کیف پول: <span id="walletBalance">0</span> سکه</button>
+      <button type="button" class="btn-ghost" id="toggleAdminBtn">پنل ادمین</button>
     </div>
   </header>
 
   <main class="container">
-    <div class="hero-banner">
-      <h1 class="fade-title">تورنمنت‌های فعال Tournament House</h1>
+    <div class="filters" id="categoryFilters">
+      <button type="button" class="filter-btn active" data-cat="ALL">همه تورنومنت‌ها</button>
+      <button type="button" class="filter-btn" data-cat="BR">Battle Royale</button>
+      <button type="button" class="filter-btn" data-cat="MP">Multiplayer</button>
+      <button type="button" class="filter-btn" data-cat="1v1">1v1 Sniper / Duel</button>
     </div>
 
-    <!-- تب تورنمنت‌ها -->
-    <section id="tab-tournaments">
-      <div class="cat-bar" id="categoryBar">
-        <button class="btn active" data-cat="all" onclick="setCategory('all')">همه</button>
-        <button class="btn" data-cat="BR" onclick="setCategory('BR')">بتل رویال (BR)</button>
-        <button class="btn" data-cat="MP" onclick="setCategory('MP')">مولتی‌پلیر (MP)</button>
-        <button class="btn" data-cat="Custom" onclick="setCategory('Custom')">کاستوم روم</button>
-      </div>
-      <div class="grid" id="tournamentList"></div>
+    <section class="grid" id="tournamentsGrid"></section>
+
+    <section class="panel" id="joinedPanel">
+      <h2>ثبت‌نام‌های من</h2>
+      <div id="joinedList"></div>
     </section>
 
-    <!-- تب کیف پول -->
-    <section id="tab-wallet" class="hidden">
-      <div class="panel">
-        <h3>کیف پول و ثبت رسید کارت‌به‌کارت</h3>
-        <p class="meta" style="margin-top:6px;">
-          <span>شماره کارت مقصد: <strong>6037-9918-4512-8890</strong> (تورنمنت هاوس)</span>
-          <button class="btn" onclick="copyCard()">کپی کارت</button>
-        </p>
-        <div class="form-grid">
-          <input type="number" id="receiptAmount" placeholder="مبلغ به تومان (مثلاً 100000)" min="1000" />
-          <input type="text" id="receiptTracking" placeholder="شماره پیگیری یا توضیح کوتاه" />
-          <input type="file" id="receiptFile" accept="image/*" />
-          <button class="btn btn-gold" onclick="submitReceipt()">ثبت رسید واریز</button>
-        </div>
+    <section class="panel hidden" id="adminPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0;">مدیریت تورنومنت‌ها (ادمین)</h2>
+        <button type="button" class="btn-ghost" id="logoutAdminBtn">خروج از ادمین</button>
       </div>
 
-      <div class="panel">
-        <h4>تاریخچه رسیدها و تراکنش‌ها</h4>
-        <table>
-          <thead>
-            <tr>
-              <th>نوع</th>
-              <th>مبلغ</th>
-              <th>جزئیات</th>
-              <th>وضعیت</th>
-            </tr>
-          </thead>
-          <tbody id="walletHistoryBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- تب پنل مدیریت -->
-    <section id="tab-admin" class="hidden">
-      <div id="adminLoginBox" class="panel">
-        <h3>ورود به پنل مدیریت</h3>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">حساب مدیر کل پیش‌فرض: <code>admin</code> / رمز: <code>1234</code></p>
-        <div class="form-grid">
-          <input type="text" id="loginUser" placeholder="نام کاربری" />
-          <input type="password" id="loginPass" placeholder="رمز عبور" />
-          <button class="btn btn-gold" onclick="loginAdmin()">ورود</button>
+      <form id="addTournamentForm">
+        <div class="form-row">
+          <input type="text" id="tTitle" placeholder="عنوان تورنومنت" required />
+          <select id="tCategory">
+            <option value="BR">Battle Royale</option>
+            <option value="MP">Multiplayer</option>
+            <option value="1v1">1v1 Sniper / Duel</option>
+          </select>
+          <input type="number" id="tFee" placeholder="ورودی (سکه)" min="0" required />
+          <input type="number" id="tPrize" placeholder="جایزه (سکه)" min="0" required />
+          <input type="number" id="tSlots" placeholder="ظرفیت کل" min="2" required />
         </div>
-      </div>
-
-      <div id="adminDashboard" class="hidden">
-        <div class="panel nav-wrap">
-          <div id="adminSessionInfo" style="font-size:0.88rem; color:var(--gold); font-weight:700;"></div>
-          <button class="btn btn-danger" onclick="logoutAdmin()">خروج از پنل</button>
+        <div class="form-row">
+          <input type="text" id="tDesc" placeholder="توضیح کوتاه یا قوانین مسابقه" required />
         </div>
+        <button type="submit" class="btn-gold">افزودن تورنومنت</button>
+      </form>
 
-        <div class="cat-bar">
-          <button class="btn active" data-atab="receipts" onclick="switchAdminTab('receipts')">رسیدها</button>
-          <button class="btn" data-atab="users" onclick="switchAdminTab('users')">کیف پول کاربران</button>
-          <button class="btn" data-atab="tours" onclick="switchAdminTab('tours')">مدیریت تورنمنت‌ها</button>
-          <button class="btn" data-atab="staff" onclick="switchAdminTab('staff')">کارمندان و دسترسی</button>
-        </div>
-
-        <div id="admin-receipts" class="panel">
-          <h4>رسیدهای کارت‌به‌کارت</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>کاربر</th>
-                <th>مبلغ</th>
-                <th>رسید</th>
-                <th>وضعیت</th>
-                <th>عملیات</th>
-              </tr>
-            </thead>
-            <tbody id="adminReceiptsBody"></tbody>
-          </table>
-        </div>
-
-        <div id="admin-users" class="panel hidden">
-          <h4>تنظیم دستی موجودی کاربران</h4>
-          <div class="form-grid">
-            <select id="targetUserSelect"></select>
-            <input type="number" id="adjustAmountInput" placeholder="مبلغ تغییر (مثلاً 50000)" />
-            <button class="btn btn-emerald" onclick="adjustBalance(1)">افزایش موجودی (+)</button>
-            <button class="btn btn-danger" onclick="adjustBalance(-1)">کاهش موجودی (-)</button>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>کاربر</th>
-                <th>موجودی فعلی</th>
-              </tr>
-            </thead>
-            <tbody id="adminUsersBody"></tbody>
-          </table>
-        </div>
-
-        <div id="admin-tours" class="panel hidden">
-          <h4>افزودن تورنمنت جدید با عکس/اسکین</h4>
-          <div class="form-grid">
-            <input type="text" id="newTourTitle" placeholder="نام تورنمنت (مثلاً جام اسکین متیک)" />
-            <select id="newTourCat">
-              <option value="BR">بتل رویال (BR)</option>
-              <option value="MP">مولتی‌پلیر (MP)</option>
-              <option value="Custom">کاستوم روم</option>
-            </select>
-            <input type="number" id="newTourFee" placeholder="ورودی (تومان)" />
-            <input type="number" id="newTourPrize" placeholder="جایزه کل (تومان)" />
-            <input type="url" id="newTourImgUrl" placeholder="لینک مستقیم عکس (اختیاری)" />
-            <input type="file" id="newTourImgFile" accept="image/*" />
-            <button class="btn btn-gold" onclick="addTournament()">ثبت تورنمنت</button>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>عنوان</th>
-                <th>دسته</th>
-                <th>ورودی</th>
-                <th>تغییر عکس</th>
-                <th>حذف</th>
-              </tr>
-            </thead>
-            <tbody id="adminToursBody"></tbody>
-          </table>
-          <input type="file" id="editTourFileInput" accept="image/*" class="hidden" />
-        </div>
-
-        <div id="admin-staff" class="panel hidden">
-          <h4>مدیریت کارمندان و تغییر رمز مدیر کل</h4>
-          <div class="form-grid">
-            <input type="text" id="staffUser" placeholder="نام کاربری کارمند" />
-            <input type="password" id="staffPass" placeholder="رمز عبور کارمند" />
-            <select id="staffRole">
-              <option value="receipts_only">فقط تایید رسیدها</option>
-              <option value="full_manager">مدیر کامل (رسید + کیف پول + تورنمنت)</option>
-            </select>
-            <button class="btn btn-gold" onclick="addStaff()">افزودن کارمند</button>
-          </div>
-          <div class="form-grid" style="margin-top:14px;">
-            <input type="password" id="newSuperPass" placeholder="رمز جدید مدیر کل" />
-            <button class="btn btn-emerald" onclick="changeSuperPass()">تغییر رمز مدیر کل</button>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>نام کاربری</th>
-                <th>سطح دسترسی</th>
-                <th>حذف</th>
-              </tr>
-            </thead>
-            <tbody id="adminStaffBody"></tbody>
-          </table>
-        </div>
-      </div>
+      <div id="adminList" style="margin-top:16px;"></div>
     </section>
   </main>
 
-  <div class="toast" id="toastBox"></div>
+  <div class="modal-backdrop hidden" id="walletModal">
+    <div class="modal">
+      <h3>شارژ کیف پول</h3>
+      <p>موجودی فعلی شما: <strong id="modalBalance">0</strong> سکه. مبلغ دلخواه را وارد کنید:</p>
+      <input type="number" id="topupAmount" min="10" step="10" value="100" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="closeWalletBtn">بستن</button>
+        <button type="button" class="btn-gold" id="confirmTopupBtn">شارژ حساب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="adminAuthModal">
+    <div class="modal">
+      <h3>ورود به پنل ادمین</h3>
+      <p>رمز عبور مدیریت را وارد کنید (رمز پیش‌فرض: <code>admin123</code>):</p>
+      <input type="password" id="adminPassInput" placeholder="رمز عبور" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="closeAuthBtn">لغو</button>
+        <button type="button" class="btn-gold" id="confirmAuthBtn">ورود</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "tournament_house_v1";
+    (function () {
+      const STORAGE_KEYS = {
+        wallet: "th_codm_wallet_v2",
+        tournaments: "th_codm_tournaments_v2",
+        joined: "th_codm_joined_v2",
+        admin: "th_codm_admin_auth_v2"
+      };
 
-    const DEFAULT_IMG =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
-        </linearGradient></defs>
-        <rect width="600" height="260" fill="url(#g)"/>
-        <circle cx="490" cy="70" r="90" fill="#f5b942" fill-opacity="0.14"/>
-        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#f5b942" font-family="sans-serif" font-size="28" font-weight="bold">CALL OF DUTY MOBILE</text>
-      </svg>`);
+      const ADMIN_PASS = "admin123";
 
-    const defaultState = {
-      superPass: "1234",
-      currentUser: "پلیر نمونه",
-      activeCategory: "all",
-      session: null,
-      editingTourId: null,
-      users: [
-        { username: "پلیر نمونه", balance: 250000 },
-        { username: "Ghost_CODM", balance: 120000 },
-        { username: "Viper_BR", balance: 340000 }
-      ],
-      staff: [],
-      tournaments: [
+      const DEFAULT_TOURNAMENTS = [
         {
-          id: "t1",
-          title: "کاپ سرعتی مولتی‌پلیر",
-          category: "MP",
-          fee: 50000,
-          prize: 1500000,
-          image: DEFAULT_IMG
-        },
-        {
-          id: "t2",
-          title: "بتل رویال سولو ایزولیتد",
+          id: "t-101",
+          title: "Isolated Squad Clash #12",
           category: "BR",
-          fee: 80000,
-          prize: 2500000,
-          image: DEFAULT_IMG
+          fee: 50,
+          prize: 500,
+          slots: 24,
+          joinedCount: 14,
+          desc: "تیم‌های ۴ نفره در نقشه Isolated با قوانین استاندارد رقابتی."
         },
         {
-          id: "t3",
-          title: "کاستوم روم شبانه ویژه",
-          category: "Custom",
-          fee: 30000,
-          prize: 900000,
-          image: DEFAULT_IMG
+          id: "t-102",
+          title: "Hardpoint Pro Cup",
+          category: "MP",
+          fee: 30,
+          prize: 300,
+          slots: 16,
+          joinedCount: 9,
+          desc: "رقابت ۵ نفره در مود Hardpoint با بن سلاح‌های از پیش اعلام‌شده."
+        },
+        {
+          id: "t-103",
+          title: "Sniper 1v1 Knockout",
+          category: "1v1",
+          fee: 20,
+          prize: 180,
+          slots: 16,
+          joinedCount: 11,
+          desc: "دوئل تک‌به‌تک اسنایپر؛ برنده هر راند به مرحله بعد صعود می‌کند."
         }
-      ],
-      receipts: []
-    };
+      ];
 
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-      } catch {
-        return structuredClone(defaultState);
+      function safeParse(raw, fallback) {
+        try {
+          const parsed = JSON.parse(raw);
+          return parsed ?? fallback;
+        } catch (_) {
+          return fallback;
+        }
       }
-    }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-    }
+      let state = {
+        wallet: Number(localStorage.getItem(STORAGE_KEYS.wallet) ?? 200) || 0,
+        tournaments: safeParse(localStorage.getItem(STORAGE_KEYS.tournaments), DEFAULT_TOURNAMENTS),
+        joined: safeParse(localStorage.getItem(STORAGE_KEYS.joined), []),
+        isAdmin: localStorage.getItem(STORAGE_KEYS.admin) === "true",
+        activeCategory: "ALL"
+      };
 
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      clearTimeout(box._timer);
-      box._timer = setTimeout(() => {
-        box.style.display = "none";
-      }, 2800);
-    }
+      if (!Array.isArray(state.tournaments) || !state.tournaments.length) {
+        state.tournaments = [...DEFAULT_TOURNAMENTS];
+      }
+      if (!Array.isArray(state.joined)) {
+        state.joined = [];
+      }
 
-    function formatToman(num) {
-      return Number(num || 0).toLocaleString("fa-IR") + " تومان";
-    }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.wallet, String(state.wallet));
+          localStorage.setItem(STORAGE_KEYS.tournaments, JSON.stringify(state.tournaments));
+          localStorage.setItem(STORAGE_KEYS.joined, JSON.stringify(state.joined));
+          localStorage.setItem(STORAGE_KEYS.admin, String(state.isAdmin));
+        } catch (_) {}
+      }
 
-    function getUserObj(name) {
-      return state.users.find((u) => u.username === name);
-    }
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
 
-    function switchMainTab(tab) {
-      document.querySelectorAll("header .tabs .btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
-      ["tournaments", "wallet", "admin"].forEach((t) => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-      });
-    }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-    function setCategory(cat) {
-      state.activeCategory = cat;
-      document.querySelectorAll("#categoryBar .btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.cat === cat);
-      });
-      renderTournaments();
-    }
+      function renderWallet() {
+        document.getElementById("walletBalance").textContent = state.wallet;
+        document.getElementById("modalBalance").textContent = state.wallet;
+      }
 
-    function renderTournaments() {
-      const list = document.getElementById("tournamentList");
-      const items =
-        state.activeCategory === "all"
+      function renderTournaments() {
+        const grid = document.getElementById("tournamentsGrid");
+        const items = state.activeCategory === "ALL"
           ? state.tournaments
-          : state.tournaments.filter((t) => t.category === state.activeCategory);
+          : state.tournaments.filter(t => t.category === state.activeCategory);
 
-      if (!items.length) {
-        list.innerHTML = `<div class="panel">تورنمنتی در این دسته ثبت نشده است.</div>`;
-        return;
-      }
+        if (!items.length) {
+          grid.innerHTML = `<p style="color:var(--muted);">تورنومنتی در این دسته ثبت نشده است.</p>`;
+          return;
+        }
 
-      list.innerHTML = items
-        .map(
-          (t) => `
-          <div class="card">
-            <div class="card-cover">
-              <img src="${t.image || DEFAULT_IMG}" alt="${t.title}" />
-            </div>
-            <div class="card-body">
-              <div><span class="badge">${t.category}</span></div>
-              <h3 style="font-size:1rem;">${t.title}</h3>
-              <div class="meta">
-                <span>ورودی: ${formatToman(t.fee)}</span>
-                <span>جایزه: ${formatToman(t.prize)}</span>
+        grid.innerHTML = items.map(t => {
+          const isJoined = state.joined.some(j => j.id === t.id);
+          const isFull = t.joinedCount >= t.slots;
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span class="tag">${escapeHtml(t.category)}</span>
+                  <span class="prize">جایزه: ${Number(t.prize)} سکه</span>
+                </div>
+                <h3>${escapeHtml(t.title)}</h3>
+                <p style="margin-top:6px;">${escapeHtml(t.desc)}</p>
               </div>
-              <button class="btn btn-gold" style="margin-top:auto;" onclick="joinTournament('${t.id}')">
-                ثبت‌نام با کیف پول
-              </button>
+              <div>
+                <div class="meta">
+                  <span>ظرفیت: ${Number(t.joinedCount)} / ${Number(t.slots)}</span>
+                  <span>ورودی: ${Number(t.fee)} سکه</span>
+                </div>
+                <div class="card-footer" style="margin-top:12px;">
+                  <span class="fee">${Number(t.fee) === 0 ? "رایگان" : `${Number(t.fee)} سکه`}</span>
+                  <button
+                    type="button"
+                    class="${isJoined ? "btn-ghost" : "btn-gold"}"
+                    data-action="join"
+                    data-id="${escapeHtml(t.id)}"
+                    ${isJoined || isFull ? "disabled" : ""}
+                  >
+                    ${isJoined ? "ثبت‌نام شده" : isFull ? "تکمیل ظرفیت" : "ثبت‌نام"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderJoined() {
+        const list = document.getElementById("joinedList");
+        if (!state.joined.length) {
+          list.innerHTML = `<p style="color:var(--muted); font-size:13px;">هنوز در تورنومنتی ثبت‌نام نکرده‌اید.</p>`;
+          return;
+        }
+
+        list.innerHTML = state.joined.map(item => `
+          <div class="list-item">
+            <div>
+              <strong>${escapeHtml(item.title)}</strong>
+              <span style="color:var(--muted); margin-right:8px;">(${escapeHtml(item.category)})</span>
             </div>
-          </div>`
-        )
-        .join("");
-    }
-
-    function joinTournament(id) {
-      const tour = state.tournaments.find((t) => t.id === id);
-      const user = getUserObj(state.currentUser);
-      if (!tour || !user) return;
-      if (user.balance < tour.fee) {
-        showToast("موجودی کیف پول کافی نیست. ابتدا رسید واریز ثبت کنید.");
-        return;
-      }
-      user.balance -= tour.fee;
-      state.receipts.unshift({
-        id: "tx_" + Date.now(),
-        username: user.username,
-        type: "ثبت‌نام تورنمنت",
-        amount: tour.fee,
-        detail: tour.title,
-        status: "انجام‌شده"
-      });
-      saveState();
-      showToast(`ثبت‌نام در «${tour.title}» انجام شد.`);
-    }
-
-    function copyCard() {
-      navigator.clipboard?.writeText("6037991845128890");
-      showToast("شماره کارت کپی شد.");
-    }
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve) => {
-        if (!file) return resolve("");
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => resolve("");
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function submitReceipt() {
-      const amount = Number(document.getElementById("receiptAmount").value);
-      const tracking = document.getElementById("receiptTracking").value.trim() || "رسید کارت‌به‌کارت";
-      const file = document.getElementById("receiptFile").files[0];
-
-      if (!amount || amount < 1000) {
-        showToast("مبلغ معتبر وارد کنید.");
-        return;
+            <span style="color:var(--success); font-weight:600;">تأیید شده</span>
+          </div>
+        `).join("");
       }
 
-      const imgData = await readFileAsDataUrl(file);
-      state.receipts.unshift({
-        id: "r_" + Date.now(),
-        username: state.currentUser,
-        type: "واریز کارت‌به‌کارت",
-        amount,
-        detail: tracking,
-        image: imgData || "",
-        status: "در انتظار تایید"
+      function renderAdmin() {
+        const panel = document.getElementById("adminPanel");
+        const list = document.getElementById("adminList");
+
+        if (!state.isAdmin) {
+          panel.classList.add("hidden");
+          return;
+        }
+
+        panel.classList.remove("hidden");
+        list.innerHTML = state.tournaments.map(t => `
+          <div class="list-item">
+            <div>
+              <strong>${escapeHtml(t.title)}</strong>
+              <span style="color:var(--muted);"> — ${escapeHtml(t.category)} | ورودی ${Number(t.fee)} | جایزه ${Number(t.prize)}</span>
+            </div>
+            <button type="button" class="btn-danger" data-action="delete" data-id="${escapeHtml(t.id)}">حذف</button>
+          </div>
+        `).join("");
+      }
+
+      function joinTournament(id) {
+        const t = state.tournaments.find(item => item.id === id);
+        if (!t) return;
+        if (state.joined.some(j => j.id === id)) {
+          showToast("قبلاً در این تورنومنت ثبت‌نام کرده‌اید.");
+          return;
+        }
+        if (t.joinedCount >= t.slots) {
+          showToast("ظرفیت این تورنومنت تکمیل شده است.");
+          return;
+        }
+        if (state.wallet < t.fee) {
+          showToast("موجودی کیف پول کافی نیست. لطفاً کیف پول را شارژ کنید.");
+          return;
+        }
+
+        state.wallet -= t.fee;
+        t.joinedCount += 1;
+        state.joined.push({ id: t.id, title: t.title, category: t.category });
+        saveState();
+        renderAll();
+        showToast(`ثبت‌نام در «${t.title}» با موفقیت انجام شد.`);
+      }
+
+      function deleteTournament(id) {
+        state.tournaments = state.tournaments.filter(t => t.id !== id);
+        state.joined = state.joined.filter(j => j.id !== id);
+        saveState();
+        renderAll();
+        showToast("تورنومنت حذف شد.");
+      }
+
+      function renderAll() {
+        renderWallet();
+        renderTournaments();
+        renderJoined();
+        renderAdmin();
+      }
+
+      document.getElementById("tournamentsGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='join']");
+        if (!btn || btn.disabled) return;
+        joinTournament(btn.dataset.id);
       });
 
-      document.getElementById("receiptAmount").value = "";
-      document.getElementById("receiptTracking").value = "";
-      document.getElementById("receiptFile").value = "";
-      saveState();
-      showToast("رسید ارسال شد و در انتظار تایید ادمین است.");
-    }
+      document.getElementById("adminList").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='delete']");
+        if (!btn) return;
+        deleteTournament(btn.dataset.id);
+      });
 
-    function renderWall
+      document.getElementById("categoryFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeCategory = btn.dataset.cat;
+        renderTournaments();
+      });
+
+      document.getElementById("walletBtn").addEventListener("click", () => {
+        renderWallet();
+        document.getElementById("walletModal").classList.remove("hidden");
+      });
+
+      document.getElementById("closeWalletBtn").addEventListener("click", () => {
+        document.getElementById("walletModal").classList.add("hidden");
+      });
+
+      document.getElementById("confirmTopupBtn").addEventListener("click", () => {
+        const amount = Number(document.getElementById("topupAmount").value);
+        if (!amount || amount <= 0) {
+          showToast("مبلغ معتبر وارد کنید.");
+          return;
+        }
+        state.wallet += amount;
+        saveState();
+        renderWallet();
+        document.getElementById("walletModal").classList.add("hidden");
+        showToast(`کیف پول به میزان ${amount} سکه شارژ شد.`);
+      });
+
+      document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+        if (state.isAdmin) {
+          renderAdmin();
+          document.getElementById("adminPanel").scrollIntoView({ behavior: 
