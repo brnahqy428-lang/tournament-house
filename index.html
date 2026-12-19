@@ -3,34 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOURNAMENT HOUSE | کالاف دیوتی موبایل</title>
+  <title>TOURNAMENT HOUSE | CODM Competitive Hub</title>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #0e1320;
-      --surface-2: #151c2e;
-      --border: rgba(245, 185, 66, 0.22);
-      --text: #f5f7fb;
-      --muted: #9aa4b8;
+      --bg: #06080d;
+      --surface: #0d121d;
+      --surface-2: #141b2b;
+      --surface-3: #1b2438;
+      --border: rgba(245, 185, 66, 0.24);
+      --border-strong: rgba(245, 185, 66, 0.55);
+      --text: #f6f8fc;
+      --muted: #9aa5bc;
       --gold: #f5b942;
-      --gold-2: #d99418;
+      --gold-2: #d68e13;
       --ok: #22c55e;
       --danger: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #151b2e 0%, var(--bg) 58%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(245, 185, 66, 0.11), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.06), transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(7, 9, 15, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 30;
+      background: rgba(6, 8, 13, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -39,11 +44,32 @@
       align-items: center;
       justify-content: space-between;
     }
-    .brand {
-      font-weight: 800;
-      letter-spacing: 0.5px;
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #090b10;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      box-shadow: 0 0 18px rgba(245, 185, 66, 0.25);
+    }
+    .brand-title {
+      font-weight: 900;
       color: var(--gold);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      letter-spacing: 0.4px;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
     }
     .top-actions {
       display: flex;
@@ -58,17 +84,19 @@
       background: var(--surface-2);
       color: var(--text);
       padding: 8px 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
+    input::placeholder { color: #6e7991; }
     button {
       cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.08s ease, background 0.15s ease;
+      font-weight: 700;
+      transition: transform 0.08s ease, filter 0.15s ease, border-color 0.15s ease;
     }
+    button:hover { border-color: var(--border-strong); }
     button:active { transform: scale(0.97); }
     .btn-gold {
       background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #0b0d12;
+      color: #090b10;
       border: none;
     }
     .btn-outline {
@@ -76,18 +104,51 @@
       border-color: var(--border);
       color: var(--gold);
     }
+    .btn-ghost {
+      background: var(--surface-3);
+      border-color: rgba(255,255,255,0.08);
+      color: var(--text);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
     .wallet-badge {
       background: var(--surface-2);
       border: 1px solid var(--border);
       padding: 7px 12px;
       border-radius: 10px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--gold);
+      font-size: 0.88rem;
     }
     main {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 18px 16px 80px;
+      padding: 18px 16px 90px;
+    }
+    .hero-bar {
+      background: linear-gradient(120deg, rgba(20, 27, 43, 0.95), rgba(13, 18, 29, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-bar h1 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .hero-bar p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
     .filters {
       display: flex;
@@ -97,40 +158,123 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 14px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 15px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
     }
     .card h3 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.03rem;
       color: var(--text);
     }
-    .meta {
-      color: var(--muted);
-      font-size: 0.85rem;
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 9px;
+      text-align: center;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); }
+    .stat-val { font-size: 0.86rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .stat-val.gold { color: var(--gold); }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .detail-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+    }
+    .detail-box.active { display: block; }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .slot-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .slot-card.mine {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.35);
+    }
+    .slot-card.taken {
+      background: rgba(20, 27, 43, 0.75);
+    }
+    .slot-head {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
     }
-    .prize {
+    .slot-num {
+      font-weight: 900;
       color: var(--gold);
-      font-weight: 700;
-      font-size: 0.95rem;
+    }
+    .status-free { color: var(--ok); font-weight: 700; font-size: 0.76rem; }
+    .status-taken { color: var(--muted); font-weight: 700; font-size: 0.76rem; }
+    .team-name { font-weight: 800; font-size: 0.92rem; }
+    .teammates {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
     }
     .panel {
-      margin-top: 22px;
+      margin-top: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       display: none;
     }
@@ -144,7 +288,7 @@
     .list-item {
       background: var(--surface-2);
       border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px 12px;
       margin-top: 8px;
       display: flex;
@@ -152,29 +296,62 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-card h3 { margin: 0; color: var(--gold); }
+    .modal-card label { font-size: 0.8rem; color: var(--muted); }
     .toast {
       position: fixed;
       bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--surface-2);
+      background: var(--surface-3);
       color: var(--text);
       border: 1px solid var(--gold);
       padding: 10px 16px;
       border-radius: 12px;
-      z-index: 50;
+      z-index: 80;
       display: none;
       max-width: 92vw;
       text-align: center;
+      font-weight: 600;
+      font-size: 0.88rem;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">TOURNAMENT HOUSE</div>
+    <div class="brand-wrap">
+      <div class="logo-box">TH</div>
+      <div>
+        <div class="brand-title">TOURNAMENT HOUSE</div>
+        <div class="brand-sub">Call of Duty Mobile Esports Hub</div>
+      </div>
+    </div>
     <div class="top-actions" id="headerActions">
       <div class="wallet-badge">کیف پول: <span id="walletBalance">0</span> تومان</div>
       <button type="button" class="btn-gold" data-action="topup" data-amount="50000">شارژ +۵۰,۰۰۰</button>
@@ -183,6 +360,14 @@
   </header>
 
   <main>
+    <section class="hero-bar">
+      <div>
+        <h1>مرکز تورنومنت‌های رقابتی کالاف دیوتی موبایل</h1>
+        <p>روی «مشاهده تورنومنت» بزن تا اسلات‌ها، جایگاه تیم‌ها و هم‌تیمی‌ها را ببینی یا اسلات دلخواهت را رزرو کنی.</p>
+      </div>
+      <div class="pill" id="mySlotSummary">اسلات فعال من: ۰</div>
+    </section>
+
     <div class="filters" id="filterBar">
       <button type="button" class="btn-gold" data-filter="all">همه تورنومنت‌ها</button>
       <button type="button" class="btn-outline" data-filter="BR">بتل رویال (BR)</button>
@@ -191,66 +376,127 @@
 
     <section class="grid" id="tournamentsGrid"></section>
 
+    <section class="detail-box" id="tournamentDetailSection"></section>
+
     <section class="panel" id="myRegistrationsPanel">
-      <h3>ثبت‌نام‌های من</h3>
+      <h3>ثبت‌نام‌ها و جایگاه‌های من</h3>
       <div id="myRegistrationsList"></div>
     </section>
 
     <section class="panel" id="adminPanel">
-      <h3>مدیریت تورنومنت‌ها (ادمین)</h3>
+      <h3>مدیریت تورنومنت‌ها و اسلات‌ها (ادمین)</h3>
       <div class="row-form" id="adminCreateForm">
-        <input type="text" id="newTitle" placeholder="نام تورنومنت" />
+        <input type="text" id="newTitle" placeholder="نام تورنومنت (مثلاً کاپ اسکواد شبانه)" />
         <select id="newMode">
           <option value="BR">BR</option>
           <option value="MP">MP</option>
         </select>
+        <select id="newTeamSize">
+          <option value="4">اسکواد (۴ نفره)</option>
+          <option value="2">دونفره (۲ نفره)</option>
+          <option value="1">انفرادی (۱ نفره)</option>
+        </select>
+        <input type="number" id="newSlotsCount" placeholder="تعداد اسلات (مثلاً ۱۲)" min="2" max="50" value="12" />
         <input type="number" id="newEntry" placeholder="ورودی (تومان)" min="0" step="5000" />
         <input type="number" id="newPrize" placeholder="جایزه (تومان)" min="0" step="10000" />
-        <button type="button" class="btn-gold" data-action="create-tournament">افزودن تورنومنت</button>
+        <button type="button" class="btn-gold" data-action="create-tournament">ساخت تورنومنت</button>
       </div>
       <div id="adminList"></div>
     </section>
   </main>
 
+  <div class="modal-backdrop" id="slotModal">
+    <div class="modal-card" id="slotModalContent"></div>
+  </div>
+
   <div class="toast" id="toastBox"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = "th_codm_state_v1";
+      const STORAGE_KEY = "th_codm_slots_v2";
       const ADMIN_PASS = "admin123";
 
       const defaultState = {
-        wallet: 100000,
+        wallet: 150000,
         filter: "all",
+        selectedTournamentId: "t1",
         adminUnlocked: false,
         tournaments: [
-          { id: "t1", title: "کاپ اسکواد بتل رویال", mode: "BR", entry: 20000, prize: 250000 },
-          { id: "t2", title: "چالش ۱ به ۱ اسنایپ", mode: "MP", entry: 10000, prize: 120000 },
-          { id: "t3", title: "تورنومنت هاردپوینت تیمی", mode: "MP", entry: 30000, prize: 400000 }
+          {
+            id: "t1",
+            title: "کاپ اسکواد بتل رویال — ایزولیتد",
+            mode: "BR",
+            teamSize: 4,
+            totalSlots: 12,
+            entry: 25000,
+            prize: 500000,
+            schedule: "امشب ساعت ۲۲:۰۰",
+            slots: [
+              { slot: 1, teamName: "WICHT Squad", captain: "BornaYT", teammates: ["GhostX", "ApexSnipe", "VortexCOD"] },
+              { slot: 2, teamName: "Dark Reapers", captain: "KianBR", teammates: ["Soren", "NimaRush", "Raze"] },
+              { slot: 3, teamName: null, captain: null, teammates: [] },
+              { slot: 4, teamName: "Golden Hawks", captain: "Parsa", teammates: ["Armin", "Taha", "Pouya"] },
+              { slot: 5, teamName: null, captain: null, teammates: [] },
+              { slot: 6, teamName: "Shadow Wolves", captain: "Milad", teammates: ["AliCOD", "Sina", "Farhad"] },
+              { slot: 7, teamName: null, captain: null, teammates: [] },
+              { slot: 8, teamName: null, captain: null, teammates: [] },
+              { slot: 9, teamName: "Phantom 4", captain: "AmirHOS", teammates: ["Danial", "Matin", "Hamed"] },
+              { slot: 10, teamName: null, captain: null, teammates: [] },
+              { slot: 11, teamName: null, captain: null, teammates: [] },
+              { slot: 12, teamName: null, captain: null, teammates: [] }
+            ]
+          },
+          {
+            id: "t2",
+            title: "تورنومنت مولتی‌پلیر ۵v۵ هاردپوینت",
+            mode: "MP",
+            teamSize: 4,
+            totalSlots: 8,
+            entry: 20000,
+            prize: 350000,
+            schedule: "فردا ساعت ۲۰:۳۰",
+            slots: [
+              { slot: 1, teamName: "Obsidian Core", captain: "Keyvan", teammates: ["Erfan", "Shayan", "Pooyan"] },
+              { slot: 2, teamName: null, captain: null, teammates: [] },
+              { slot: 3, teamName: "NoMercy MP", captain: "RezaAim", teammates: ["Sajjad", "Behrad", "Omid"] },
+              { slot: 4, teamName: null, captain: null, teammates: [] },
+              { slot: 5, teamName: null, captain: null, teammates: [] },
+              { slot: 6, teamName: "Kuro Team", captain: "Yasin", teammates: ["Mahdi", "Ali_MP", "Soroush"] },
+              { slot: 7, teamName: null, captain: null, teammates: [] },
+              { slot: 8, teamName: null, captain: null, teammates: [] }
+            ]
+          }
         ],
         registrations: []
       };
 
-      function cloneState(obj) {
+      function clone(obj) {
         return JSON.parse(JSON.stringify(obj));
+      }
+
+      function buildEmptySlots(count) {
+        const arr = [];
+        for (let i = 1; i <= count; i++) {
+          arr.push({ slot: i, teamName: null, captain: null, teammates: [] });
+        }
+        return arr;
       }
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return cloneState(defaultState);
-          const parsed = JSON.parse(raw);
+          if (!raw) return clone(defaultState);
+          const p = JSON.parse(raw);
           return {
-            wallet: typeof parsed.wallet === "number" ? parsed.wallet : defaultState.wallet,
-            filter: parsed.filter || "all",
-            adminUnlocked: Boolean(parsed.adminUnlocked),
-            tournaments: Array.isArray(parsed.tournaments) && parsed.tournaments.length
-              ? parsed.tournaments
-              : cloneState(defaultState.tournaments),
-            registrations: Array.isArray(parsed.registrations) ? parsed.registrations : []
+            wallet: typeof p.wallet === "number" ? p.wallet : defaultState.wallet,
+            filter: p.filter || "all",
+            selectedTournamentId: p.selectedTournamentId || "t1",
+            adminUnlocked: Boolean(p.adminUnlocked),
+            tournaments: Array.isArray(p.tournaments) && p.tournaments.length ? p.tournaments : clone(defaultState.tournaments),
+            registrations: Array.isArray(p.registrations) ? p.registrations : []
           };
         } catch (_) {
-          return cloneState(defaultState);
+          return clone(defaultState);
         }
       }
 
@@ -269,16 +515,97 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
       }
 
       function formatMoney(n) {
         return Number(n || 0).toLocaleString("fa-IR");
       }
 
+      function teamLabel(size) {
+        if (size === 1) return "انفرادی (Solo)";
+        if (size === 2) return "دونفره (Duo)";
+        return "اسکواد (۴ نفره)";
+      }
+
+      function openSlotModal(tournamentId, slotNumber) {
+        const tour = state.tournaments.find((t) => t.id === tournamentId);
+        if (!tour) return;
+        const slotObj = tour.slots.find((s) => s.slot === slotNumber);
+        if (!slotObj) return;
+
+        const modal = document.getElementById("slotModal");
+        const box = document.getElementById("slotModalContent");
+        if (!modal || !box) return;
+
+        const myReg = state.registrations.find(
+          (r) => r.tournamentId === tour.id && r.slot === slotNumber
+        );
+
+        if (slotObj.teamName) {
+          const members = [slotObj.captain, ...(slotObj.teammates || [])].filter(Boolean);
+          box.innerHTML = `
+            <h3>اسلات #${slotObj.slot} — ${tour.title}</h3>
+            <div class="slot-card ${myReg ? "mine" : "taken"}">
+              <div class="slot-head">
+                <span class="slot-num">جایگاه #${slotObj.slot}</span>
+                <span class="${myReg ? "status-free" : "status-taken"}">${myReg ? "ثبت‌شده توسط شما ✓" : "پر شده"}</span>
+              </div>
+              <div class="team-name">تیم: ${slotObj.teamName}</div>
+              <div class="teammates">
+                <strong>کاپیتان:</strong> ${slotObj.captain || "—"}<br />
+                <strong>هم‌تیمی‌ها:</strong> ${slotObj.teammates && slotObj.teammates.length ? slotObj.teammates.join(" ، ") : "ندارد"}<br />
+                <strong>نفرات کل:</strong> ${members.length} از ${tour.teamSize}
+              </div>
+            </div>
+            <div class="row-form">
+              ${myReg ? `<button type="button" class="btn-danger" data-action="release-slot" data-tid="${tour.id}" data-slot="${slotObj.slot}">خروج از اسلات و برگشت ورودی</button>` : ""}
+              <button type="button" class="btn-ghost" data-action="close-modal">بستن</button>
+            </div>
+          `;
+        } else {
+          const extraCount = Math.max(0, (tour.teamSize || 1) - 1);
+          let inputsHtml = "";
+          for (let i = 1; i <= extraCount; i++) {
+            inputsHtml += `
+              <label>نام هم‌تیمی ${i}</label>
+              <input type="text" id="mateInput_${i}" placeholder="نام یا آیدی هم‌تیمی ${i} (اختیاری)" />
+            `;
+          }
+
+          box.innerHTML = `
+            <h3>رزرو اسلات #${slotObj.slot}</h3>
+            <div class="teammates">
+              تورنومنت: <strong>${tour.title}</strong> | ورودی: <strong>${formatMoney(tour.entry)} تومان</strong>
+            </div>
+            <label>نام تیم یا بازیکن اصلی</label>
+            <input type="text" id="teamNameInput" placeholder="مثلاً BornA Squad" />
+            <label>نام کاپیتان (اختیاری)</label>
+            <input type="text" id="captainInput" placeholder="نام کاپیتان در بازی" />
+            ${inputsHtml}
+            <div class="row-form">
+              <button type="button" class="btn-gold" data-action="confirm-slot" data-tid="${tour.id}" data-slot="${slotObj.slot}">
+                ثبت اسلات (${formatMoney(tour.entry)} تومان)
+              </button>
+              <button type="button" class="btn-ghost" data-action="close-modal">انصراف</button>
+            </div>
+          `;
+        }
+
+        modal.classList.add("active");
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("slotModal");
+        if (modal) modal.classList.remove("active");
+      }
+
       function render() {
         const balanceEl = document.getElementById("walletBalance");
         if (balanceEl) balanceEl.textContent = formatMoney(state.wallet);
+
+        const summaryEl = document.getElementById("mySlotSummary");
+        if (summaryEl) summaryEl.textContent = `اسلات فعال من: ${state.registrations.length}`;
 
         document.querySelectorAll("#filterBar button").forEach((btn) => {
           const f = btn.getAttribute("data-filter");
@@ -289,21 +616,101 @@
         if (grid) {
           const visible = state.tournaments.filter((t) => state.filter === "all" || t.mode === state.filter);
           grid.innerHTML = visible.map((t) => {
-            const joined = state.registrations.some((r) => r.tournamentId === t.id);
+            const takenCount = t.slots.filter((s) => Boolean(s.teamName)).length;
+            const myJoined = state.registrations.find((r) => r.tournamentId === t.id);
             return `
               <article class="card">
-                <div class="meta">
-                  <span>مود: ${t.mode}</span>
-                  <span>ورودی: ${formatMoney(t.entry)} تومان</span>
+                <div class="card-top">
+                  <span class="pill">${t.mode} • ${teamLabel(t.teamSize)}</span>
+                  <span>${t.schedule || "زمان‌بندی اعلام می‌شود"}</span>
                 </div>
                 <h3>${t.title}</h3>
-                <div class="prize">جایزه: ${formatMoney(t.prize)} تومان</div>
-                <button type="button" class="${joined ? "btn-outline" : "btn-gold"}" data-action="register" data-id="${t.id}">
-                  ${joined ? "ثبت‌نام شده ✓" : "ثبت‌نام در تورنومنت"}
-                </button>
+                <div class="stats-row">
+                  <div>
+                    <div class="stat-label">اسلات‌ها</div>
+                    <div class="stat-val">${takenCount} / ${t.totalSlots}</div>
+                  </div>
+                  <div>
+                    <div class="stat-label">ورودی</div>
+                    <div class="stat-val">${formatMoney(t.entry)}</div>
+                  </div>
+                  <div>
+                    <div class="stat-label">جایزه</div>
+                    <div class="stat-val gold">${formatMoney(t.prize)}</div>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn-gold" data-action="view-tournament" data-id="${t.id}">
+                    مشاهده تورنومنت
+                  </button>
+                  <button type="button" class="btn-outline" data-action="quick-join" data-id="${t.id}">
+                    ${myJoined ? `اسلات #${myJoined.slot} من` : "رزرو سریع اسلات"}
+                  </button>
+                </div>
               </article>
             `;
           }).join("");
+        }
+
+        const detailSection = document.getElementById("tournamentDetailSection");
+        const activeTour = state.tournaments.find((t) => t.id === state.selectedTournamentId) || state.tournaments[0];
+        if (detailSection && activeTour) {
+          detailSection.classList.add("active");
+          const takenCount = activeTour.slots.filter((s) => Boolean(s.teamName)).length;
+          const mySlot = state.registrations.find((r) => r.tournamentId === activeTour.id);
+
+          detailSection.innerHTML = `
+            <div class="detail-header">
+              <div>
+                <div class="pill">${activeTour.mode} • ${teamLabel(activeTour.teamSize)} • ${activeTour.schedule || ""}</div>
+                <h2 style="margin:6px 0 2px;font-size:1.12rem;">${activeTour.title}</h2>
+                <div class="teammates">
+                  جایزه کل: <strong style="color:var(--gold)">${formatMoney(activeTour.prize)} تومان</strong> |
+                  ورودی هر اسلات: <strong>${formatMoney(activeTour.entry)} تومان</strong> |
+                  تکمیل شده: <strong>${takenCount} از ${activeTour.totalSlots}</strong>
+                  ${mySlot ? `| <strong style="color:var(--ok)">جایگاه شما: اسلات #${mySlot.slot}</strong>` : ""}
+                </div>
+              </div>
+              <button type="button" class="btn-ghost" data-action="hide-detail">بستن نمای تورنومنت</button>
+            </div>
+            <div class="slots-grid">
+              ${activeTour.slots.map((s) => {
+                const isMine = state.registrations.some((r) => r.tournamentId === activeTour.id && r.slot === s.slot);
+                const isTaken = Boolean(s.teamName);
+                const matesText = s.teammates && s.teammates.length ? s.teammates.join(" ، ") : "ثبت نشده";
+                return `
+                  <div class="slot-card ${isMine ? "mine" : isTaken ? "taken" : ""}">
+                    <div class="slot-head">
+                      <span class="slot-num">اسلات #${s.slot}</span>
+                      <span class="${isTaken ? "status-taken" : "status-free"}">${isMine ? "تیم شما ✓" : isTaken ? "پر" : "خالی"}</span>
+                    </div>
+                    ${
+                      isTaken
+                        ? `
+                          <div class="team-name">${s.teamName}</div>
+                          <div class="teammates">
+                            کاپیتان: <strong>${s.captain || "—"}</strong><br />
+                            هم‌تیمی‌ها: ${matesText}
+                          </div>
+                          <button type="button" class="btn-ghost" data-action="open-slot" data-tid="${activeTour.id}" data-slot="${s.slot}">
+                            مشاهده هم‌تیمی‌ها و جایگاه
+                          </button>
+                        `
+                        : `
+                          <div class="team-name" style="color:var(--muted);">جایگاه آزاد</div>
+                          <div class="teammates">ورودی: ${formatMoney(activeTour.entry)} تومان</div>
+                          <button type="button" class="btn-outline" data-action="open-slot" data-tid="${activeTour.id}" data-slot="${s.slot}">
+                            انتخاب اسلات #${s.slot}
+                          </button>
+                        `
+                    }
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else if (detailSection) {
+          detailSection.classList.remove("active");
         }
 
         const regPanel = document.getElementById("myRegistrationsPanel");
@@ -312,8 +719,11 @@
           regPanel.classList.toggle("active", state.registrations.length > 0);
           regList.innerHTML = state.registrations.map((r) => `
             <div class="list-item">
-              <span><strong>${r.title}</strong> (${r.mode})</span>
-              <span>پرداختی: ${formatMoney(r.entry)} تومان</span>
+              <div>
+                <strong>${r.tournamentTitle}</strong> — <span style="color:var(--gold)">اسلات #${r.slot}</span> (${r.teamName})<br />
+                <span class="teammates">هم‌تیمی‌ها: ${r.teammates && r.teammates.length ? r.teammates.join(" ، ") : "تک‌نفره / ثبت نشده"}</span>
+              </div>
+              <button type="button" class="btn-outline" data-action="view-tournament" data-id="${r.tournamentId}">مشاهده جدول اسلات</button>
             </div>
           `).join("");
         }
@@ -322,18 +732,31 @@
         const adminList = document.getElementById("adminList");
         if (adminPanel) adminPanel.classList.toggle("active", state.adminUnlocked);
         if (adminList && state.adminUnlocked) {
-          adminList.innerHTML = state.tournaments.map((t) => `
-            <div class="list-item">
-              <span><strong>${t.title}</strong> | ${t.mode} | جایزه: ${formatMoney(t.prize)}</span>
-              <button type="button" class="btn-outline" data-action="delete-tournament" data-id="${t.id}">حذف</button>
-            </div>
-          `).join("");
+          adminList.innerHTML = state.tournaments.map((t) => {
+            const filled = t.slots.filter((s) => Boolean(s.teamName)).length;
+            return `
+              <div class="list-item">
+                <div>
+                  <strong>${t.title}</strong> | ${t.mode} | ${teamLabel(t.teamSize)} | اسلات: ${filled}/${t.totalSlots} | جایزه: ${formatMoney(t.prize)}
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn-ghost" data-action="view-tournament" data-id="${t.id}">اسلات‌ها</button>
+                  <button type="button" class="btn-danger" data-action="delete-tournament" data-id="${t.id}">حذف</button>
+                </div>
+              </div>
+            `;
+          }).join("");
         }
       }
 
       document.addEventListener("click", (event) => {
         const target = event.target.closest("button");
         if (!target) return;
+
+        if (event.target.id === "slotModal") {
+          closeModal();
+          return;
+        }
 
         const filterVal = target.getAttribute("data-filter");
         if (filterVal) {
@@ -355,28 +778,129 @@
           return;
         }
 
-        if (action === "register") {
+        if (action === "view-tournament") {
+          const id = target.getAttribute("data-id");
+          state.selectedTournamentId = id;
+          saveState();
+          render();
+          const sec = document.getElementById("tournamentDetailSection");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
+        if (action === "hide-detail") {
+          const sec = document.getElementById("tournamentDetailSection");
+          if (sec) sec.classList.remove("active");
+          return;
+        }
+
+        if (action === "quick-join") {
           const id = target.getAttribute("data-id");
           const tour = state.tournaments.find((t) => t.id === id);
           if (!tour) return;
-          if (state.registrations.some((r) => r.tournamentId === id)) {
-            showToast("قبلاً در این تورنومنت ثبت‌نام کرده‌اید.");
+          state.selectedTournamentId = id;
+          const existing = state.registrations.find((r) => r.tournamentId === id);
+          if (existing) {
+            render();
+            openSlotModal(id, existing.slot);
+            return;
+          }
+          const freeSlot = tour.slots.find((s) => !s.teamName);
+          if (!freeSlot) {
+            showToast("متأسفانه تمام اسلات‌های این تورنومنت پر شده‌اند.");
+            render();
+            return;
+          }
+          render();
+          openSlotModal(id, freeSlot.slot);
+          return;
+        }
+
+        if (action === "open-slot") {
+          const tid = target.getAttribute("data-tid");
+          const slotNum = Number(target.getAttribute("data-slot"));
+          openSlotModal(tid, slotNum);
+          return;
+        }
+
+        if (action === "close-modal") {
+          closeModal();
+          return;
+        }
+
+        if (action === "confirm-slot") {
+          const tid = target.getAttribute("data-tid");
+          const slotNum = Number(target.getAttribute("data-slot"));
+          const tour = state.tournaments.find((t) => t.id === tid);
+          if (!tour) return;
+          const slotObj = tour.slots.find((s) => s.slot === slotNum);
+          if (!slotObj || slotObj.teamName) {
+            showToast("این اسلات در دسترس نیست.");
+            return;
+          }
+          if (state.registrations.some((r) => r.tournamentId === tid)) {
+            showToast("شما قبلاً در این تورنومنت یک اسلات ثبت کرده‌اید.");
             return;
           }
           if (state.wallet < tour.entry) {
-            showToast("موجودی کیف پول کافی نیست؛ ابتدا شارژ کنید.");
+            showToast("موجودی کیف پول کافی نیست؛ ابتدا کیف پول را شارژ کنید.");
             return;
           }
+
+          const teamInput = document.getElementById("teamNameInput");
+          const capInput = document.getElementById("captainInput");
+          const teamName = ((teamInput && teamInput.value) || "").trim() || `Team Slot #${slotNum}`;
+          const captain = ((capInput && capInput.value) || "").trim() || teamName;
+
+          const mates = [];
+          const extraCount = Math.max(0, (tour.teamSize || 1) - 1);
+          for (let i = 1; i <= extraCount; i++) {
+            const el = document.getElementById(`mateInput_${i}`);
+            const val = el && el.value.trim();
+            if (val) mates.push(val);
+          }
+
           state.wallet -= tour.entry;
+          slotObj.teamName = teamName;
+          slotObj.captain = captain;
+          slotObj.teammates = mates;
+
           state.registrations.push({
             tournamentId: tour.id,
-            title: tour.title,
-            mode: tour.mode,
+            tournamentTitle: tour.title,
+            slot: slotNum,
+            teamName,
+            teammates: mates,
             entry: tour.entry
           });
+
           saveState();
+          closeModal();
           render();
-          showToast(`ثبت‌نام در «${tour.title}» انجام شد.`);
+          showToast(`اسلات #${slotNum} با نام «${teamName}» رزرو شد.`);
+          return;
+        }
+
+        if (action === "release-slot") {
+          const tid = target.getAttribute("data-tid");
+          const slotNum = Number(target.getAttribute("data-slot"));
+          const tour = state.tournaments.find((t) => t.id === tid);
+          if (!tour) return;
+          const slotObj = tour.slots.find((s) => s.slot === slotNum);
+          const regIdx = state.registrations.findIndex((r) => r.tournamentId === tid && r.slot === slotNum);
+          if (!slotObj || regIdx === -1) return;
+
+          const refund = state.registrations[regIdx].entry || tour.entry || 0;
+          state.wallet += refund;
+          slotObj.teamName = null;
+          slotObj.captain = null;
+          slotObj.teammates = [];
+          state.registrations.splice(regIdx, 1);
+
+          saveState();
+          closeModal();
+          render();
+          showToast(`اسلات #${slotNum} آزاد شد و ${formatMoney(refund)} تومان برگشت داده شد.`);
           return;
         }
 
@@ -401,39 +925,56 @@
         }
 
         if (action === "create-tournament") {
-          const titleInput = document.getElementById("newTitle");
-          const modeSelect = document.getElementById("newMode");
-          const entryInput = document.getElementById("newEntry");
-          const prizeInput = document.getElementById("newPrize");
-          const title = (titleInput && titleInput.value.trim()) || "";
-          const mode = (modeSelect && modeSelect.value) || "BR";
-          const entry = Math.max(0, Number((entryInput && entryInput.value) || 0));
-          const prize = Math.max(0, Number((prizeInput && prizeInput.value) || 0));
+          const titleEl = document.getElementById("newTitle");
+          const modeEl = document.getElementById("newMode");
+          const sizeEl = document.getElementById("newTeamSize");
+          const slotsEl = document.getElementById("newSlotsCount");
+          const entryEl = document.getElementById("newEntry");
+          const prizeEl = document.getElementById("newPrize");
+
+          const title = ((titleEl && titleEl.value) || "").trim();
+          const mode = (modeEl && modeEl.value) || "BR";
+          const teamSize = Number((sizeEl && sizeEl.value) || 4);
+          const totalSlots = Math.min(50, Math.max(2, Number((slotsEl && slotsEl.value) || 12)));
+          const entry = Math.max(0, Number((entryEl && entryEl.value) || 0));
+          const prize = Math.max(0, Number((prizeEl && prizeEl.value) || 0));
 
           if (!title) {
             showToast("لطفاً نام تورنومنت را وارد کنید.");
             return;
           }
 
+          const newId = "t_" + Date.now();
           state.tournaments.unshift({
-            id: "t_" + Date.now(),
+            id: newId,
             title,
             mode,
+            teamSize,
+            totalSlots,
             entry,
-            prize
+            prize,
+            schedule: "به‌زودی",
+            slots: buildEmptySlots(totalSlots)
           });
-          if (titleInput) titleInput.value = "";
-          if (entryInput) entryInput.value = "";
-          if (prizeInput) prizeInput.value = "";
+          state.selectedTournamentId = newId;
+
+          if (titleEl) titleEl.value = "";
+          if (entryEl) entryEl.value = "";
+          if (prizeEl) prizeEl.value = "";
+
           saveState();
           render();
-          showToast("تورنومنت جدید اضافه شد.");
+          showToast("تورنومنت جدید با جدول اسلات ساخته شد.");
           return;
         }
 
         if (action === "delete-tournament") {
           const id = target.getAttribute("data-id");
           state.tournaments = state.tournaments.filter((t) => t.id !== id);
+          state.registrations = state.registrations.filter((r) => r.tournamentId !== id);
+          if (state.selectedTournamentId === id) {
+            state.selectedTournamentId = state.tournaments[0] ? state.tournaments[0].id : null;
+          }
           saveState();
           render();
           showToast("تورنومنت حذف شد.");
