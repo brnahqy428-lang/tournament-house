@@ -213,4 +213,235 @@
   </main>
 
   <div class="toast" id="toastBox"></div>
-  
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "th_codm_state_v1";
+      const ADMIN_PASS = "admin123";
+
+      const defaultState = {
+        wallet: 100000,
+        filter: "all",
+        adminUnlocked: false,
+        tournaments: [
+          { id: "t1", title: "کاپ اسکواد بتل رویال", mode: "BR", entry: 20000, prize: 250000 },
+          { id: "t2", title: "چالش ۱ به ۱ اسنایپ", mode: "MP", entry: 10000, prize: 120000 },
+          { id: "t3", title: "تورنومنت هاردپوینت تیمی", mode: "MP", entry: 30000, prize: 400000 }
+        ],
+        registrations: []
+      };
+
+      function cloneState(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneState(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            wallet: typeof parsed.wallet === "number" ? parsed.wallet : defaultState.wallet,
+            filter: parsed.filter || "all",
+            adminUnlocked: Boolean(parsed.adminUnlocked),
+            tournaments: Array.isArray(parsed.tournaments) && parsed.tournaments.length
+              ? parsed.tournaments
+              : cloneState(defaultState.tournaments),
+            registrations: Array.isArray(parsed.registrations) ? parsed.registrations : []
+          };
+        } catch (_) {
+          return cloneState(defaultState);
+        }
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function formatMoney(n) {
+        return Number(n || 0).toLocaleString("fa-IR");
+      }
+
+      function render() {
+        const balanceEl = document.getElementById("walletBalance");
+        if (balanceEl) balanceEl.textContent = formatMoney(state.wallet);
+
+        document.querySelectorAll("#filterBar button").forEach((btn) => {
+          const f = btn.getAttribute("data-filter");
+          btn.className = f === state.filter ? "btn-gold" : "btn-outline";
+        });
+
+        const grid = document.getElementById("tournamentsGrid");
+        if (grid) {
+          const visible = state.tournaments.filter((t) => state.filter === "all" || t.mode === state.filter);
+          grid.innerHTML = visible.map((t) => {
+            const joined = state.registrations.some((r) => r.tournamentId === t.id);
+            return `
+              <article class="card">
+                <div class="meta">
+                  <span>مود: ${t.mode}</span>
+                  <span>ورودی: ${formatMoney(t.entry)} تومان</span>
+                </div>
+                <h3>${t.title}</h3>
+                <div class="prize">جایزه: ${formatMoney(t.prize)} تومان</div>
+                <button type="button" class="${joined ? "btn-outline" : "btn-gold"}" data-action="register" data-id="${t.id}">
+                  ${joined ? "ثبت‌نام شده ✓" : "ثبت‌نام در تورنومنت"}
+                </button>
+              </article>
+            `;
+          }).join("");
+        }
+
+        const regPanel = document.getElementById("myRegistrationsPanel");
+        const regList = document.getElementById("myRegistrationsList");
+        if (regPanel && regList) {
+          regPanel.classList.toggle("active", state.registrations.length > 0);
+          regList.innerHTML = state.registrations.map((r) => `
+            <div class="list-item">
+              <span><strong>${r.title}</strong> (${r.mode})</span>
+              <span>پرداختی: ${formatMoney(r.entry)} تومان</span>
+            </div>
+          `).join("");
+        }
+
+        const adminPanel = document.getElementById("adminPanel");
+        const adminList = document.getElementById("adminList");
+        if (adminPanel) adminPanel.classList.toggle("active", state.adminUnlocked);
+        if (adminList && state.adminUnlocked) {
+          adminList.innerHTML = state.tournaments.map((t) => `
+            <div class="list-item">
+              <span><strong>${t.title}</strong> | ${t.mode} | جایزه: ${formatMoney(t.prize)}</span>
+              <button type="button" class="btn-outline" data-action="delete-tournament" data-id="${t.id}">حذف</button>
+            </div>
+          `).join("");
+        }
+      }
+
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest("button");
+        if (!target) return;
+
+        const filterVal = target.getAttribute("data-filter");
+        if (filterVal) {
+          state.filter = filterVal;
+          saveState();
+          render();
+          return;
+        }
+
+        const action = target.getAttribute("data-action");
+        if (!action) return;
+
+        if (action === "topup") {
+          const amt = Number(target.getAttribute("data-amount") || 50000);
+          state.wallet += amt;
+          saveState();
+          render();
+          showToast(`کیف پول ${formatMoney(amt)} تومان شارژ شد.`);
+          return;
+        }
+
+        if (action === "register") {
+          const id = target.getAttribute("data-id");
+          const tour = state.tournaments.find((t) => t.id === id);
+          if (!tour) return;
+          if (state.registrations.some((r) => r.tournamentId === id)) {
+            showToast("قبلاً در این تورنومنت ثبت‌نام کرده‌اید.");
+            return;
+          }
+          if (state.wallet < tour.entry) {
+            showToast("موجودی کیف پول کافی نیست؛ ابتدا شارژ کنید.");
+            return;
+          }
+          state.wallet -= tour.entry;
+          state.registrations.push({
+            tournamentId: tour.id,
+            title: tour.title,
+            mode: tour.mode,
+            entry: tour.entry
+          });
+          saveState();
+          render();
+          showToast(`ثبت‌نام در «${tour.title}» انجام شد.`);
+          return;
+        }
+
+        if (action === "toggle-admin") {
+          if (state.adminUnlocked) {
+            state.adminUnlocked = false;
+            saveState();
+            render();
+            showToast("پنل ادمین بسته شد.");
+            return;
+          }
+          const pass = window.prompt("رمز پنل ادمین را وارد کنید:");
+          if (pass === ADMIN_PASS) {
+            state.adminUnlocked = true;
+            saveState();
+            render();
+            showToast("ورود به پنل ادمین موفق بود.");
+          } else if (pass !== null) {
+            showToast("رمز ادمین اشتباه است.");
+          }
+          return;
+        }
+
+        if (action === "create-tournament") {
+          const titleInput = document.getElementById("newTitle");
+          const modeSelect = document.getElementById("newMode");
+          const entryInput = document.getElementById("newEntry");
+          const prizeInput = document.getElementById("newPrize");
+          const title = (titleInput && titleInput.value.trim()) || "";
+          const mode = (modeSelect && modeSelect.value) || "BR";
+          const entry = Math.max(0, Number((entryInput && entryInput.value) || 0));
+          const prize = Math.max(0, Number((prizeInput && prizeInput.value) || 0));
+
+          if (!title) {
+            showToast("لطفاً نام تورنومنت را وارد کنید.");
+            return;
+          }
+
+          state.tournaments.unshift({
+            id: "t_" + Date.now(),
+            title,
+            mode,
+            entry,
+            prize
+          });
+          if (titleInput) titleInput.value = "";
+          if (entryInput) entryInput.value = "";
+          if (prizeInput) prizeInput.value = "";
+          saveState();
+          render();
+          showToast("تورنومنت جدید اضافه شد.");
+          return;
+        }
+
+        if (action === "delete-tournament") {
+          const id = target.getAttribute("data-id");
+          state.tournaments = state.tournaments.filter((t) => t.id !== id);
+          saveState();
+          render();
+          showToast("تورنومنت حذف شد.");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
