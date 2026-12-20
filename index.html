@@ -14,6 +14,9 @@
       --purple-2: #6b2fd6;
       --gold: #f5b942;
       --gold-2: #c98312;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #38bdf8;
       --text: #f7f5fc;
       --muted: #b7aec9;
       --border: rgba(157, 92, 255, 0.25);
@@ -34,7 +37,7 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       background: linear-gradient(180deg, rgba(22, 13, 36, 0.75) 0%, var(--bg) 28%);
     }
     .top-bar {
@@ -42,7 +45,7 @@
       top: 0;
       z-index: 25;
       padding: 10px 14px;
-      background: rgba(10, 6, 16, 0.93);
+      background: rgba(10, 6, 16, 0.94);
       backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
@@ -79,7 +82,7 @@
     }
     .brand-emblem {
       font-weight: 900;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       letter-spacing: 0.4px;
       padding: 4px 9px;
       border-radius: 10px;
@@ -104,7 +107,7 @@
       position: absolute;
       top: -4px;
       right: -2px;
-      background: #ef4444;
+      background: var(--red);
       color: #fff;
       font-size: 0.6rem;
       font-weight: 900;
@@ -129,17 +132,8 @@
       align-items: center;
       justify-content: space-between;
     }
-    .cat-title {
-      font-size: 0.98rem;
-      font-weight: 900;
-      color: #fff;
-    }
-    .cat-more {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
+    .cat-title { font-size: 0.98rem; font-weight: 900; color: #fff; }
+    .cat-more { font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer; }
     .t-carousel {
       display: flex;
       gap: 12px;
@@ -197,119 +191,42 @@
       pointer-events: none;
       user-select: none;
     }
-    .t-top-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .t-code-title {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-    }
+    .t-top-row { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .t-code-title { font-size: 1.02rem; font-weight: 900; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
     .t-rem-badge {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       color: #f3e8ff;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.38);
       padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .t-prog-track {
-      position: relative;
-      z-index: 2;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-      margin: 7px 0 10px;
-    }
-    .t-prog-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #e879f9, #fbbf24);
-      border-radius: 999px;
-    }
-    .t-info-stack {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      text-align: center;
-    }
-    .t-line-time {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-    }
+    .t-prog-track { position: relative; z-index: 2; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; margin: 7px 0 10px; }
+    .t-prog-fill { height: 100%; background: linear-gradient(90deg, #e879f9, #fbbf24); border-radius: 999px; }
+    .t-info-stack { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+    .t-line-time { font-size: 0.84rem; font-weight: 800; color: #fff; }
     .t-live-timer {
       font-size: 0.78rem;
       font-weight: 900;
       color: var(--gold);
-      background: rgba(9, 6, 14, 0.65);
+      background: rgba(9, 6, 14, 0.68);
       padding: 2px 10px;
       border-radius: 999px;
       border: 1px solid rgba(245, 185, 66, 0.35);
       font-variant-numeric: tabular-nums;
     }
-    .t-line-prize {
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #fef08a;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-    .t-line-entry {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #f5d0fe;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-    }
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 0 4px;
-    }
-    .dot-pill {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-    }
-    .dot-pill.active {
-      width: 14px;
-      border-radius: 999px;
-      background: var(--purple);
-    }
-    .quick-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      padding: 10px 12px;
-    }
-    .quick-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
+    .t-line-prize { font-size: 0.9rem; font-weight: 900; color: #fef08a; }
+    .t-line-entry { font-size: 0.82rem; font-weight: 800; color: #f5d0fe; }
+    .carousel-dots { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 6px 0 4px; }
+    .dot-pill { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+    .dot-pill.active { width: 14px; border-radius: 999px; background: var(--purple); }
+    .quick-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 10px 12px; }
+    .quick-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
     .quick-circle {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      font-weight: 800;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 1rem; font-weight: 800;
       border: 1.5px solid rgba(255, 255, 255, 0.14);
       background: var(--surface-2);
     }
@@ -321,39 +238,25 @@
     .quick-label { font-size: 0.67rem; color: var(--text); text-align: center; white-space: nowrap; }
     .create-room-wrap { padding: 4px 14px 12px; }
     .create-room-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
+      width: 100%; border: none; border-radius: 14px; padding: 13px;
       background: linear-gradient(90deg, #7c3aed, #a855f7);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+      color: #fff; font-family: inherit; font-size: 0.94rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
     }
     .detail-header {
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      background: rgba(10, 7, 15, 0.93);
+      position: sticky; top: 0; z-index: 25;
+      background: rgba(10, 7, 15, 0.94);
       backdrop-filter: blur(12px);
       padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .detail-banner {
-      position: relative;
-      min-height: 175px;
+      position: relative; min-height: 175px;
       background:
         radial-gradient(circle at 25% 50%, rgba(168, 85, 247, 0.35), transparent 55%),
         linear-gradient(135deg, #271b10 0%, #140f1d 70%);
-      display: flex;
-      align-items: flex-end;
-      padding: 14px;
+      display: flex; align-items: flex-end; padding: 14px;
     }
     .prog-box { position: relative; z-index: 2; width: 100%; }
     .prog-line { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; margin-bottom: 7px; gap: 6px; flex-wrap: wrap; }
@@ -361,24 +264,32 @@
     .prog-fill { height: 100%; background: var(--gold); border-radius: 999px; }
     .seg-tabs {
       margin: 12px 14px;
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 4px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
+      background: var(--surface); border-radius: 14px; padding: 4px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
     }
+    .seg-tabs.three { grid-template-columns: repeat(3, 1fr); }
     .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 9px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
+      border: none; background: transparent; color: var(--text);
+      padding: 9px 6px; border-radius: 11px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
     }
-    .seg-btn.active { background: var(--surface-3); }
+    .seg-btn.active { background: var(--surface-3); color: var(--gold); }
+    .card-panel {
+      margin: 0 14px 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+    .card-panel.highlight { border-color: var(--gold-border); }
+    .panel-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 800;
+    }
+    .badge-live { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .badge-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-wait { background: rgba(245, 185, 66, 0.18); color: #fde047; border: 1px solid rgba(245, 185, 66, 0.4); }
+    .badge-blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
     .team-box {
       margin: 0 14px 12px;
       background: var(--surface);
@@ -390,354 +301,236 @@
     .seats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .seat-cell { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
     .seat-sq {
-      width: 58px;
-      height: 58px;
-      border-radius: 10px;
+      width: 58px; height: 58px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
+      display: grid; place-items: center; font-weight: 900;
     }
-    .seat-sq.filled {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #0b0711;
-      border-color: var(--gold);
-    }
+    .seat-sq.filled { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #0b0711; border-color: var(--gold); }
     .seat-txt { font-size: 0.7rem; color: var(--muted); max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px 14px; }
+    .shop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+    }
+    .shop-icon { font-size: 1.7rem; }
+    .shop-title { font-size: 0.86rem; font-weight: 900; }
+    .shop-price { font-size: 0.78rem; color: var(--gold); font-weight: 800; }
+    .live-banner {
+      height: 112px; border-radius: 12px;
+      background: radial-gradient(circle at 20% 50%, rgba(239, 68, 68, 0.35), transparent 55%), linear-gradient(135deg, #251029, #100c19);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; margin-bottom: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
     .chat-panel {
       margin: 12px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .chat-feed { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }
+    .chat-feed { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }
     .chat-bubble { background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 8px 11px; font-size: 0.82rem; }
     .chat-bubble.mine { background: rgba(157, 92, 255, 0.18); border-color: rgba(157, 92, 255, 0.45); }
     .chat-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--gold); font-weight: 800; margin-bottom: 3px; }
     .chat-form { display: flex; gap: 6px; }
     .chat-form input {
-      flex: 1;
-      padding: 9px 11px;
-      border-radius: 11px;
+      flex: 1; padding: 9px 11px; border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.84rem;
+      background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.84rem;
     }
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(14, 9, 22, 0.96);
-      backdrop-filter: blur(14px);
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(14, 9, 22, 0.96); backdrop-filter: blur(14px);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px 8px;
-      z-index: 30;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 8px; z-index: 30;
     }
     .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.68rem; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
     .nav-item.active { color: #fff; font-weight: 900; }
     .nav-center-orb {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: 46px; height: 46px; border-radius: 50%;
       background: linear-gradient(135deg, #7c3aed, #c026d3);
       border: 2px solid rgba(255, 255, 255, 0.25);
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
-      color: #fff;
-      margin-top: -16px;
-      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.65);
+      display: grid; place-items: center; font-size: 1.05rem; color: #fff;
+      margin-top: -16px; box-shadow: 0 6px 20px rgba(147, 51, 234, 0.65);
     }
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      width: 100%;
-      max-width: 390px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      width: 100%; max-width: 400px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
     .modal-box h3 { margin: 0; font-size: 0.98rem; color: var(--gold); }
-    .modal-box input, .modal-box select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
+    .modal-box input, .modal-box select, .modal-box textarea {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.85rem;
+      background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.85rem;
     }
     .modal-actions { display: flex; gap: 8px; margin-top: 4px; }
     .btn-act {
-      flex: 1;
-      border: none;
-      border-radius: 10px;
-      padding: 9px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
+      flex: 1; border: none; border-radius: 10px; padding: 9px 10px;
+      font-family: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer;
     }
     .btn-p { background: linear-gradient(90deg, #7c3aed, #a855f7); color: #fff; }
     .btn-g { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #0b0711; }
+    .btn-ok { background: linear-gradient(90deg, #16a34a, #22c55e); color: #052e16; }
+    .btn-r { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
     .btn-c { background: var(--surface); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.12); }
     .toast-msg {
-      position: fixed;
-      bottom: 82px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--surface-3);
-      color: #fff;
-      border: 1px solid var(--gold);
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      z-index: 80;
-      display: none;
-      max-width: 90vw;
-      text-align: center;
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: var(--surface-3); color: #fff; border: 1px solid var(--gold);
+      padding: 9px 16px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;
+      z-index: 80; display: none; max-width: 90vw; text-align: center;
     }
     .toast-msg.show { display: block; }
   </style>
 </head>
 <body>
   <div class="phone-frame" id="appRoot"></div>
-
-  <div class="modal-bg" id="modalBg">
-    <div class="modal-box" id="modalBox"></div>
-  </div>
-
+  <div class="modal-bg" id="modalBg"><div class="modal-box" id="modalBox"></div></div>
   <div class="toast-msg" id="toastMsg"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = "th_codm_banner_timer_v1";
+      const STORAGE_KEY = "th_codm_full_v2";
       const ADMIN_PASS = "admin123";
       const nowSec = Math.floor(Date.now() / 1000);
 
       const defaultState = {
         userId: "TH-1042",
-        cardInfo: "کارت‌به‌کارت به شماره کارت ۶۰۳۷-XXXX-XXXX-XXXX (به‌نام ادمین) و ارسال فیش همراه با آیدی",
-        wallet: 0,
-        gems: 48,
+        cardInfo: "کارت‌به‌کارت به شماره کارت ۶۰۳۷-XXXX-XXXX-XXXX (به‌نام ادمین) و ثبت کد پیگیری یا ارسال فیش همراه با آیدی",
+        wallet: 50000,
+        gems: 60,
         nickname: "BornaYT",
+        myClanId: null,
         page: "home",
         bottomTab: "tournament",
         roomSubTab: "room",
+        adminTab: "users",
         activeRoomId: "rm_high_1",
-        userBalances: {
-          "TH-1042": 0
-        },
+        userBalances: { "TH-1042": 50000 },
+        userGems: { "TH-1042": 60 },
+        depositRequests: [
+          {
+            id: "dep_1",
+            userId: "TH-1042",
+            amount: 50000,
+            refCode: "784129",
+            status: "pending",
+            time: "۱۹:۴۵"
+          }
+        ],
+        clans: [
+          { id: "cl_1", name: "Persian Wolves", tag: "PW", members: 34, cap: 50, trophy: 14800, desc: "کلن فعال بتل رویال و روم‌های شبانه" },
+          { id: "cl_2", name: "Shadow Ghosts", tag: "SG", members: 28, cap: 40, trophy: 12350, desc: "مسابقات اسکواد و تمرین هفتگی" },
+          { id: "cl_3", name: "Tehran Legends", tag: "TL", members: 41, cap: 50, trophy: 16200, desc: "تیم حرفه‌ای تورنومنت‌های سطح بالا" }
+        ],
+        streams: [
+          { id: "st_1", title: "لایو فینال اسکواد BR-1800", streamer: "BornaYT (@bornaytcod)", viewers: 142, platform: "YouTube", status: "live" },
+          { id: "st_2", title: "اسکریم شبانه + جایزه نقدی", streamer: "Warden3", viewers: 86, platform: "YouTube", status: "live" },
+          { id: "st_3", title: "بازبینی فینال دیشب و تاکتیک‌ها", streamer: "AmirVort", viewers: 0, platform: "Replay", status: "soon" }
+        ],
+        shopItems: [
+          { id: "sh_1", icon: "💎", name: "بسته ۳۰ جم", gems: 30, price: 30000, type: "gems" },
+          { id: "sh_2", icon: "💠", name: "بسته ۸۰ جم + ۱۰ هدیه", gems: 90, price: 75000, type: "gems" },
+          { id: "sh_3", icon: "👑", name: "نشان VIP پروفایل (۳۰ روز)", gemsCost: 50, type: "item" },
+          { id: "sh_4", icon: "🎟️", name: "بلیط ورود آزاد روم اقتصادی", gemsCost: 35, type: "item" }
+        ],
+        inventory: [],
         globalChat: [
           { sender: "Warden3", text: "کی امشب برای اسکواد بتل رویال آماده‌ست؟", time: "۲۰:۰۵", mine: false },
           { sender: "BornaYT", text: "من هستم، روی کارت تورنومنت بزنید عضو شیم.", time: "۲۰:۰۷", mine: true }
         ],
         rooms: [
           {
-            id: "rm_high_1",
-            category: "high",
-            theme: "purple-theme",
-            watermark: "SQUAD",
-            title: "BR-squad-1800",
-            code: "SQ1800",
-            startLabel: "امروز ساعت ۱۸:۰۰",
+            id: "rm_high_1", category: "high", theme: "purple-theme", watermark: "SQUAD",
+            title: "BR-squad-1800", code: "SQ1800", startLabel: "امروز ساعت ۱۸:۰۰",
             endTimestampSec: nowSec + (3 * 3600 + 42 * 60 + 19),
-            totalCapacity: 40,
-            entry: 33000,
-            gemCost: 33,
-            prize: 1100000,
-            hostedByMe: false,
-            joinedByMe: false,
-            rules: [
-              "تورنومنت اقتصادی سطح بالا (اسکواد ۴ نفره).",
-              "شارژ کیف پول فقط از طریق کارت‌به‌کارت و تایید فیش توسط ادمین انجام می‌شود."
-            ],
+            totalCapacity: 40, entry: 33000, gemCost: 33, prize: 1100000,
+            hostedByMe: false, status: "open",
+            rules: ["تورنومنت اقتصادی سطح بالا (اسکواد ۴ نفره).", "شارژ کیف پول با کارت‌به‌کارت و تایید ادمین انجام می‌شود."],
             messages: [],
             teams: [
               {
                 name: "team1",
                 seats: [
-                  { player: "-AMIRVORT", badge: "AV", mine: false },
-                  { player: "PATRICK--+", badge: "PK", mine: false },
-                  { player: "ÂG •", badge: "AG", mine: false },
-                  { player: null, badge: null, mine: false }
+                  { player: "-AMIRVORT", badge: "AV", mine: false, paidWith: null, paidAmount: 0 },
+                  { player: "PATRICK--+", badge: "PK", mine: false, paidWith: null, paidAmount: 0 },
+                  { player: "ÂG •", badge: "AG", mine: false, paidWith: null, paidAmount: 0 },
+                  { player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 }
                 ]
               },
-              {
-                name: "team2",
-                seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false }))
-              }
+              { name: "team2", seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 })) }
             ]
           },
           {
-            id: "rm_high_2",
-            category: "high",
-            theme: "purple-theme",
-            watermark: "VIP",
-            title: "BR-squad-1930",
-            code: "SQ1930",
-            startLabel: "امروز ساعت ۱۹:۳۰",
+            id: "rm_high_2", category: "high", theme: "purple-theme", watermark: "VIP",
+            title: "BR-squad-1930", code: "SQ1930", startLabel: "امروز ساعت ۱۹:۳۰",
             endTimestampSec: nowSec + (5 * 3600 + 12 * 60 + 45),
-            totalCapacity: 40,
-            entry: 45000,
-            gemCost: 45,
-            prize: 1500000,
-            hostedByMe: true,
-            joinedByMe: false,
-            rules: [
-              "تورنومنت ویژه اسکواد سطح بالا.",
-              "ورود ۱۰ دقیقه قبل از شروع الزامی است."
-            ],
+            totalCapacity: 40, entry: 45000, gemCost: 45, prize: 1500000,
+            hostedByMe: true, status: "open",
+            rules: ["تورنومنت ویژه اسکواد سطح بالا.", "ورود ۱۰ دقیقه قبل از شروع الزامی است."],
             messages: [],
             teams: [
               {
                 name: "team1",
                 seats: [
-                  { player: "BornaYT", badge: "BY", mine: true },
-                  { player: null, badge: null, mine: false },
-                  { player: null, badge: null, mine: false },
-                  { player: null, badge: null, mine: false }
+                  { player: "BornaYT", badge: "BY", mine: true, paidWith: "gems", paidAmount: 45 },
+                  { player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 },
+                  { player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 },
+                  { player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 }
                 ]
               },
-              {
-                name: "team2",
-                seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false }))
-              }
+              { name: "team2", seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 })) }
             ]
           },
           {
-            id: "rm_low_1",
-            category: "low",
-            theme: "ice-theme",
-            watermark: "SOLO",
-            title: "BR-solo-1700",
-            code: "SL1700",
-            startLabel: "امروز ساعت ۱۷:۰۰",
+            id: "rm_low_1", category: "low", theme: "ice-theme", watermark: "SOLO",
+            title: "BR-solo-1700", code: "SL1700", startLabel: "امروز ساعت ۱۷:۰۰",
             endTimestampSec: nowSec + (2 * 3600 + 18 * 60 + 30),
-            totalCapacity: 32,
-            entry: 25000,
-            gemCost: 25,
-            prize: 830000,
-            hostedByMe: false,
-            joinedByMe: true,
-            rules: [
-              "تورنومنت اقتصادی سطح پایین (سولو).",
-              "امکان پرداخت ورودی با کیف پول یا الماس (جم) وجود دارد."
-            ],
+            totalCapacity: 32, entry: 25000, gemCost: 25, prize: 830000,
+            hostedByMe: false, status: "open",
+            rules: ["تورنومنت اقتصادی سطح پایین (سولو).", "امکان پرداخت ورودی با کیف پول یا الماس (جم) وجود دارد."],
             messages: [],
             teams: [
               {
                 name: "team1",
                 seats: [
-                  { player: "Warden3", badge: "W3", mine: false },
-                  { player: null, badge: null, mine: false },
-                  { player: null, badge: null, mine: false },
-                  { player: null, badge: null, mine: false }
+                  { player: "Warden3", badge: "W3", mine: false, paidWith: null, paidAmount: 0 },
+                  { player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 },
+                  { player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 },
+                  { player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 }
                 ]
               },
-              {
-                name: "team2",
-                seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false }))
-              }
+              { name: "team2", seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 })) }
             ]
           },
           {
-            id: "rm_low_2",
-            category: "low",
-            theme: "ice-theme",
-            watermark: "DUO",
-            title: "BR-duo-1730",
-            code: "DU1730",
-            startLabel: "امروز ساعت ۱۷:۳۰",
-            endTimestampSec: nowSec + (4 * 3600 + 5 * 60 + 10),
-            totalCapacity: 32,
-            entry: 20000,
-            gemCost: 20,
-            prize: 650000,
-            hostedByMe: false,
-            joinedByMe: false,
-            rules: [
-              "مسابقه دو نفره اقتصادی سطح پایین."
-            ],
-            messages: [],
-            teams: [
-              {
-                name: "team1",
-                seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false }))
-              },
-              {
-                name: "team2",
-                seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false }))
-              }
-            ]
-          },
-          {
-            id: "rm_night_1",
-            category: "night",
-            theme: "night-theme",
-            watermark: "NIGHT",
-            title: "BR-night-2230",
-            code: "NT2230",
-            startLabel: "امشب ساعت ۲۲:۳۰",
+            id: "rm_night_1", category: "night", theme: "night-theme", watermark: "NIGHT",
+            title: "BR-night-2230", code: "NT2230", startLabel: "امشب ساعت ۲۲:۳۰",
             endTimestampSec: nowSec + (7 * 3600 + 40 * 60 + 0),
-            totalCapacity: 40,
-            entry: 30000,
-            gemCost: 30,
-            prize: 950000,
-            hostedByMe: false,
-            joinedByMe: false,
-            rules: [
-              "روم شبانه اقتصادی با تایمر زنده شمارش معکوس."
-            ],
+            totalCapacity: 40, entry: 30000, gemCost: 30, prize: 950000,
+            hostedByMe: false, status: "open",
+            rules: ["روم شبانه اقتصادی با تایمر زنده شمارش معکوس."],
             messages: [],
             teams: [
-              {
-                name: "team1",
-                seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false }))
-              },
-              {
-                name: "team2",
-                seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false }))
-              }
+              { name: "team1", seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 })) },
+              { name: "team2", seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 })) }
             ]
           }
         ]
@@ -748,10 +541,11 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           const merged = raw ? Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(raw)) : JSON.parse(JSON.stringify(defaultState));
           merged.userBalances = merged.userBalances || {};
-          if (typeof merged.userBalances[merged.userId] !== "number") {
-            merged.userBalances[merged.userId] = Number(merged.wallet || 0);
-          }
+          merged.userGems = merged.userGems || {};
+          if (typeof merged.userBalances[merged.userId] !== "number") merged.userBalances[merged.userId] = Number(merged.wallet || 0);
+          if (typeof merged.userGems[merged.userId] !== "number") merged.userGems[merged.userId] = Number(merged.gems || 0);
           merged.wallet = merged.userBalances[merged.userId];
+          merged.gems = merged.userGems[merged.userId];
           return merged;
         } catch (_) {
           return JSON.parse(JSON.stringify(defaultState));
@@ -761,16 +555,17 @@
       let state = load();
       let toastTimer = null;
 
-      function syncCurrentUserWallet() {
+      function syncCurrentUser() {
         state.userBalances = state.userBalances || {};
-        if (typeof state.userBalances[state.userId] !== "number") {
-          state.userBalances[state.userId] = 0;
-        }
+        state.userGems = state.userGems || {};
+        if (typeof state.userBalances[state.userId] !== "number") state.userBalances[state.userId] = 0;
+        if (typeof state.userGems[state.userId] !== "number") state.userGems[state.userId] = 0;
         state.wallet = state.userBalances[state.userId];
+        state.gems = state.userGems[state.userId];
       }
 
       function save() {
-        syncCurrentUserWallet();
+        syncCurrentUser();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       }
 
@@ -783,42 +578,31 @@
         toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
       }
 
-      function fmt(n) {
-        return Number(n || 0).toLocaleString("fa-IR");
-      }
-
-      function toFaDigits(str) {
-        return String(str).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-      }
-
+      function fmt(n) { return Number(n || 0).toLocaleString("fa-IR"); }
+      function toFaDigits(str) { return String(str).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]); }
       function formatCountdown(endSec) {
         const diff = Math.max(0, Number(endSec || 0) - Math.floor(Date.now() / 1000));
         if (diff <= 0) return "در حال شروع / ۰:۰۰:۰۰";
         const h = Math.floor(diff / 3600);
         const m = Math.floor((diff % 3600) / 60);
         const s = diff % 60;
-        const raw = `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-        return toFaDigits(raw);
+        return toFaDigits(`${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`);
       }
-
       function nowTime() {
         const d = new Date();
         return toFaDigits(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
       }
+      function esc(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
 
       function openModal(html) {
-        const bg = document.getElementById("modalBg");
-        const box = document.getElementById("modalBox");
-        if (!bg || !box) return;
-        box.innerHTML = html;
-        bg.classList.add("open");
+        document.getElementById("modalBox").innerHTML = html;
+        document.getElementById("modalBg").classList.add("open");
       }
-
       function closeModal() {
-        const bg = document.getElementById("modalBg");
-        if (bg) bg.classList.remove("open");
+        document.getElementById("modalBg").classList.remove("open");
       }
-
       function countPlayers(room) {
         let n = 0;
         room.teams.forEach((t) => t.seats.forEach((s) => { if (s.player) n += 1; }));
@@ -832,16 +616,16 @@
         const pct = Math.min(100, Math.max(12, Math.round((filled / cap) * 100)));
         return `
           <div class="t-banner-card ${rm.theme || "purple-theme"}" data-action="open-room" data-id="${rm.id}">
-            <div class="char-watermark">${rm.watermark || "CODM"}</div>
+            <div class="char-watermark">${esc(rm.watermark || "CODM")}</div>
             <div>
               <div class="t-top-row">
-                <div class="t-code-title">${rm.title}</div>
-                <div class="t-rem-badge">${toFaDigits(rem)} نفر باقی مانده</div>
+                <div class="t-code-title">${esc(rm.title)}</div>
+                <div class="t-rem-badge">${rm.status === "started" ? "در حال بازی" : toFaDigits(rem) + " نفر باقی مانده"}</div>
               </div>
               <div class="t-prog-track"><div class="t-prog-fill" style="width:${pct}%;"></div></div>
             </div>
             <div class="t-info-stack">
-              <div class="t-line-time">${rm.startLabel || "امروز ساعت ۱۸:۰۰"} 📅</div>
+              <div class="t-line-time">${esc(rm.startLabel || "امروز ساعت ۱۸:۰۰")} 📅</div>
               <div class="t-live-timer" data-live-timer="${rm.id}">⏱ ${formatCountdown(rm.endTimestampSec)}</div>
               <div class="t-line-prize">جایزه ${fmt(rm.prize)} تومان 🏆</div>
               <div class="t-line-entry">ورود ${fmt(rm.entry)} تومان یا ${fmt(rm.gemCost || 30)} جم</div>
@@ -853,11 +637,10 @@
       function renderChatHtml(msgs, formAction, extraAttr) {
         const list = (msgs || []).map((m) => `
           <div class="chat-bubble ${m.mine ? "mine" : ""}">
-            <div class="chat-meta"><span>${m.sender}</span><span>${m.time || ""}</span></div>
-            <div>${m.text}</div>
+            <div class="chat-meta"><span>${esc(m.sender)}</span><span>${esc(m.time || "")}</span></div>
+            <div>${esc(m.text)}</div>
           </div>
         `).join("") || `<div style="color:var(--muted);font-size:0.8rem;text-align:center;padding:12px;">هنوز پیامی ارسال نشده؛ اولین پیام را بده!</div>`;
-
         return `
           <div class="chat-feed">${list}</div>
           <div class="chat-form">
@@ -867,24 +650,163 @@
         `;
       }
 
+      function renderBottomNav() {
+        const t = state.bottomTab;
+        return `
+          <nav class="bottom-nav">
+            <button type="button" class="nav-item ${t === "clan" ? "active" : ""}" data-action="bnav" data-val="clan"><span>🛡️</span><span>اتحاد</span></button>
+            <button type="button" class="nav-item ${t === "explore" ? "active" : ""}" data-action="open-chat"><span>🧭</span><span>گپ</span></button>
+            <button type="button" class="nav-item ${t === "tournament" ? "active" : ""}" data-action="bnav" data-val="tournament"><span class="nav-center-orb">🎮</span><span>تورنومنت</span></button>
+            <button type="button" class="nav-item ${t === "live" ? "active" : ""}" data-action="bnav" data-val="live"><span>📡</span><span>لایو</span></button>
+            <button type="button" class="nav-item ${t === "shop" ? "active" : ""}" data-action="bnav" data-val="shop"><span>🛍️</span><span>فروشگاه</span></button>
+          </nav>
+        `;
+      }
+
+      function renderTopBar() {
+        const pendingDeps = (state.depositRequests || []).filter((d) => d.status === "pending").length;
+        return `
+          <header class="top-bar">
+            <div class="top-cluster">
+              <div class="mini-avatar" data-action="open-admin" title="پنل ادمین">TH</div>
+              <div class="wallet-pill" data-action="open-card-info" title="کارت‌به‌کارت و ثبت فیش">
+                <span>${fmt(state.wallet)} تومان</span>
+              </div>
+            </div>
+            <div class="brand-emblem">TOURNAMENT HOUSE</div>
+            <div class="top-cluster">
+              <div class="stat-chip" data-action="bnav" data-val="shop">${fmt(state.gems)} 💎</div>
+              <div class="stat-chip" data-action="open-chat">💬<span class="red-dot">${state.globalChat.length}</span></div>
+              <div class="stat-chip" data-action="open-admin">☰${pendingDeps ? `<span class="red-dot">${pendingDeps}</span>` : ""}</div>
+            </div>
+          </header>
+        `;
+      }
+
+      function renderClanPage() {
+        const myClan = state.clans.find((c) => c.id === state.myClanId);
+        return `
+          <header class="detail-header">
+            <button type="button" class="mini-avatar" data-action="open-create-clan">+</button>
+            <div style="font-weight:900;font-size:0.95rem;">اتحادها و کلن‌ها</div>
+            <button type="button" class="mini-avatar" data-action="back-home">›</button>
+          </header>
+          <div style="padding-top:12px;">
+            ${myClan ? `
+              <div class="card-panel highlight">
+                <div class="panel-row">
+                  <div>
+                    <div style="font-size:0.75rem;color:var(--gold);font-weight:800;">اتحاد فعلی شما</div>
+                    <div style="font-size:1rem;font-weight:900;margin-top:2px;">[${esc(myClan.tag)}] ${esc(myClan.name)}</div>
+                  </div>
+                  <button type="button" class="btn-act btn-r" style="flex:0 0 auto;padding:7px 12px;" data-action="leave-clan">خروج</button>
+                </div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">${esc(myClan.desc)}</div>
+                <div style="font-size:0.76rem;color:#e9d5ff;margin-top:6px;">اعضا: ${toFaDigits(myClan.members)}/${toFaDigits(myClan.cap)} • کاپ: ${fmt(myClan.trophy)} 🏆</div>
+              </div>
+            ` : `
+              <div class="card-panel" style="text-align:center;">
+                <div style="font-size:0.86rem;color:var(--muted);margin-bottom:8px;">هنوز عضو هیچ اتحادی نیستی!</div>
+                <button type="button" class="btn-act btn-p" data-action="open-create-clan">+ ساخت اتحاد جدید</button>
+              </div>
+            `}
+            <div class="cat-header"><div class="cat-title">لیست اتحادهای فعال</div></div>
+            ${state.clans.map((c) => `
+              <div class="card-panel">
+                <div class="panel-row">
+                  <div>
+                    <div style="font-weight:900;font-size:0.92rem;">[${esc(c.tag)}] ${esc(c.name)}</div>
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:3px;">${esc(c.desc)}</div>
+                  </div>
+                  ${state.myClanId === c.id
+                    ? `<span class="badge badge-ok">عضو هستید</span>`
+                    : `<button type="button" class="btn-act btn-g" style="flex:0 0 auto;padding:7px 12px;" data-action="join-clan" data-id="${c.id}">عضویت</button>`}
+                </div>
+                <div style="font-size:0.74rem;color:var(--gold);margin-top:8px;">اعضا: ${toFaDigits(c.members)}/${toFaDigits(c.cap)} • امتیاز: ${fmt(c.trophy)} 🏆</div>
+              </div>
+            `).join("")}
+          </div>
+          ${renderBottomNav()}
+        `;
+      }
+
+      function renderLivePage() {
+        return `
+          <header class="detail-header">
+            <button type="button" class="mini-avatar" data-action="open-add-stream">+</button>
+            <div style="font-weight:900;font-size:0.95rem;">پخش زنده مسابقات</div>
+            <button type="button" class="mini-avatar" data-action="back-home">›</button>
+          </header>
+          <div style="padding-top:12px;">
+            ${state.streams.map((st) => `
+              <div class="card-panel">
+                <div class="live-banner">
+                  <div>
+                    <span class="badge ${st.status === "live" ? "badge-live" : "badge-wait"}">${st.status === "live" ? "● LIVE" : "به‌زودی / بازپخش"}</span>
+                    <div style="font-weight:900;font-size:0.94rem;margin-top:8px;">${esc(st.title)}</div>
+                  </div>
+                  <div style="font-size:2rem;">📡</div>
+                </div>
+                <div class="panel-row">
+                  <div style="font-size:0.78rem;color:var(--muted);">استریمر: <strong style="color:#fff;">${esc(st.streamer)}</strong> • ${esc(st.platform)}</div>
+                  <div style="font-size:0.76rem;color:var(--gold);">${st.status === "live" ? `${fmt(st.viewers)} بیننده` : "آماده پخش"}</div>
+                </div>
+                <div class="modal-actions" style="margin-top:10px;">
+                  <button type="button" class="btn-act btn-p" data-action="watch-stream" data-id="${st.id}">تماشای پخش</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          ${renderBottomNav()}
+        `;
+      }
+
+      function renderShopPage() {
+        return `
+          ${renderTopBar()}
+          <div class="id-bar">
+            <span>موجودی: <strong style="color:var(--gold);">${fmt(state.wallet)} تومان</strong></span>
+            <span>الماس: <strong style="color:#f472b6;">${fmt(state.gems)} 💎</strong></span>
+          </div>
+          <div class="cat-header"><div class="cat-title">فروشگاه جم و آیتم‌ها</div></div>
+          <div class="shop-grid">
+            ${state.shopItems.map((it) => `
+              <div class="shop-card">
+                <div class="shop-icon">${it.icon}</div>
+                <div class="shop-title">${esc(it.name)}</div>
+                <div class="shop-price">${it.type === "gems" ? `${fmt(it.price)} تومان` : `${fmt(it.gemsCost)} جم 💎`}</div>
+                <button type="button" class="btn-act ${it.type === "gems" ? "btn-g" : "btn-p"}" style="width:100%;" data-action="buy-shop-item" data-id="${it.id}">خرید</button>
+              </div>
+            `).join("")}
+          </div>
+          <div class="cat-header"><div class="cat-title">کوله‌پشتی / آیتم‌های خریداری‌شده</div></div>
+          <div class="card-panel">
+            ${state.inventory.length
+              ? state.inventory.map((x) => `<div class="panel-row" style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><span>${esc(x.name)}</span><span class="badge badge-ok">${esc(x.time)}</span></div>`).join("")
+              : `<div style="font-size:0.8rem;color:var(--muted);text-align:center;">هنوز آیتمی نخریده‌ای.</div>`}
+          </div>
+          ${renderBottomNav()}
+        `;
+      }
+
       function render() {
-        syncCurrentUserWallet();
+        syncCurrentUser();
         const root = document.getElementById("appRoot");
         if (!root) return;
         const activeRoom = state.rooms.find((r) => r.id === state.activeRoomId) || state.rooms[0];
 
+        if (state.page === "clan") { root.innerHTML = renderClanPage(); return; }
+        if (state.page === "live") { root.innerHTML = renderLivePage(); return; }
+        if (state.page === "shop") { root.innerHTML = renderShopPage(); return; }
+
         if (state.page === "chat") {
           root.innerHTML = `
             <header class="detail-header">
-              <div class="top-cluster">
-                <button type="button" class="mini-avatar" data-action="back-home">›</button>
-              </div>
-              <div style="font-weight:900;font-size:0.94rem;">گپ و چت همگانی بازیکنان</div>
-              <div style="font-size:0.75rem;color:var(--gold);">${state.nickname}</div>
+              <button type="button" class="mini-avatar" data-action="back-home">›</button>
+              <div style="font-weight:900;font-size:0.94rem;">گپ همگانی بازیکنان</div>
+              <div style="font-size:0.75rem;color:var(--gold);">${esc(state.nickname)}</div>
             </header>
-            <div class="chat-panel">
-              ${renderChatHtml(state.globalChat, "send-global-chat", "")}
-            </div>
+            <div class="chat-panel">${renderChatHtml(state.globalChat, "send-global-chat", "")}</div>
             ${renderBottomNav()}
           `;
           return;
@@ -899,32 +821,43 @@
           root.innerHTML = `
             <header class="detail-header">
               <div class="top-cluster">
-                <button type="button" class="mini-avatar" data-action="share">⤴</button>
-                <button type="button" class="mini-avatar" data-action="room-tab" data-val="rules" title="گپ روم">💬</button>
+                <button type="button" class="mini-avatar" data-action="share" title="کپی لینک">⤴</button>
+                <button type="button" class="mini-avatar" data-action="edit-nick" title="تغییر نیک‌نیم">✎</button>
               </div>
-              <div style="font-weight:900;font-size:0.92rem;">${activeRoom.title} • <span style="color:var(--gold)" data-live-timer="${activeRoom.id}">${formatCountdown(activeRoom.endTimestampSec)}</span></div>
+              <div style="font-weight:900;font-size:0.9rem;">${esc(activeRoom.title)} • <span style="color:var(--gold)" data-live-timer="${activeRoom.id}">${formatCountdown(activeRoom.endTimestampSec)}</span></div>
               <button type="button" class="mini-avatar" data-action="back-home">›</button>
             </header>
             <section class="detail-banner">
-              <div class="char-watermark">${activeRoom.watermark || "CODM"}</div>
+              <div class="char-watermark">${esc(activeRoom.watermark || "CODM")}</div>
               <div class="prog-box">
                 <div class="prog-line">
-                  <span>${toFaDigits(rem)} نفر باقی مانده • ${activeRoom.startLabel || ""}</span>
-                  <span style="color:var(--gold);">ورود ${fmt(activeRoom.entry)} تومان یا ${fmt(activeRoom.gemCost || 30)} جم | جایزه ${fmt(activeRoom.prize)}</span>
+                  <span>${activeRoom.status === "started" ? "● مسابقه شروع شده" : `${toFaDigits(rem)} نفر باقی مانده`} • ${esc(activeRoom.startLabel || "")}</span>
+                  <span style="color:var(--gold);">ورود ${fmt(activeRoom.entry)} ت / ${fmt(activeRoom.gemCost || 30)} جم | جایزه ${fmt(activeRoom.prize)}</span>
                 </div>
                 <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
               </div>
             </section>
+            ${activeRoom.hostedByMe ? `
+              <div class="card-panel" style="margin-top:10px;">
+                <div class="panel-row">
+                  <span style="font-size:0.8rem;font-weight:800;color:var(--gold);">مدیریت سازنده روم</span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn-act btn-ok" style="padding:6px 10px;" data-action="toggle-room-status" data-id="${activeRoom.id}">${activeRoom.status === "started" ? "بازکردن روم" : "شروع مسابقه"}</button>
+                    <button type="button" class="btn-act btn-r" style="padding:6px 10px;" data-action="delete-room" data-id="${activeRoom.id}">حذف روم</button>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
             <div class="seg-tabs">
               <button type="button" class="seg-btn ${state.roomSubTab === "rules" ? "active" : ""}" data-action="room-tab" data-val="rules">توضیحات / گپ</button>
-              <button type="button" class="seg-btn ${state.roomSubTab === "room" ? "active" : ""}" data-action="room-tab" data-val="room">روم</button>
+              <button type="button" class="seg-btn ${state.roomSubTab === "room" ? "active" : ""}" data-action="room-tab" data-val="room">روم (${toFaDigits(filled)} نفر)</button>
             </div>
             ${
               state.roomSubTab === "rules"
                 ? `
                   <div class="team-box">
-                    <div class="team-top"><span>قوانین روم</span><span style="color:var(--gold);font-size:0.75rem;">${activeRoom.code}</span></div>
-                    <ul style="margin:0;padding-right:18px;line-height:1.9;color:var(--muted);">${(activeRoom.rules || []).map((x) => `<li>${x}</li>`).join("")}</ul>
+                    <div class="team-top"><span>قوانین روم</span><span style="color:var(--gold);font-size:0.75rem;">${esc(activeRoom.code)}</span></div>
+                    <ul style="margin:0;padding-right:18px;line-height:1.9;color:var(--muted);">${(activeRoom.rules || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
                   </div>
                   <div class="chat-panel">
                     <div style="font-weight:800;font-size:0.86rem;color:var(--gold);">گپ اختصاصی این روم</div>
@@ -933,14 +866,14 @@
                 `
                 : activeRoom.teams.map((tm, tIdx) => `
                     <div class="team-box">
-                      <div class="team-top"><span>${tm.name}</span><span style="color:var(--muted);font-size:0.76rem;">${tm.seats.filter((x) => x.player).length}/${tm.seats.length} عضو</span></div>
+                      <div class="team-top"><span>${esc(tm.name)}</span><span style="color:var(--muted);font-size:0.76rem;">${tm.seats.filter((x) => x.player).length}/${tm.seats.length} عضو</span></div>
                       <div class="seats-4">
                         ${tm.seats.map((seat, sIdx) => {
                           const ok = Boolean(seat.player);
                           return `
                             <div class="seat-cell" data-action="click-seat" data-tidx="${tIdx}" data-sidx="${sIdx}">
-                              <div class="seat-sq ${ok ? "filled" : ""}">${ok ? (seat.badge || seat.player.slice(0, 2).toUpperCase()) : "+👤"}</div>
-                              <div class="seat-txt">${ok ? seat.player : "عضو شدن"}</div>
+                              <div class="seat-sq ${ok ? "filled" : ""}">${ok ? esc(seat.badge || seat.player.slice(0, 2).toUpperCase()) : "+👤"}</div>
+                              <div class="seat-txt">${ok ? esc(seat.player) : "عضو شدن"}</div>
                             </div>
                           `;
                         }).join("")}
@@ -958,54 +891,31 @@
         const nightRooms = state.rooms.filter((r) => r.category === "night");
 
         root.innerHTML = `
-          <header class="top-bar">
-            <div class="top-cluster">
-              <div class="mini-avatar" data-action="open-admin">TH</div>
-              <div class="wallet-pill" data-action="open-card-info" title="کارت‌به‌کارت و آیدی حساب">
-                <span>${fmt(state.wallet)} تومان</span>
-              </div>
-            </div>
-            <div class="brand-emblem">TOURNAMENT HOUSE</div>
-            <div class="top-cluster">
-              <div class="stat-chip" data-action="topup-gems" data-gems="10">${fmt(state.gems)} عدد 💎</div>
-              <div class="stat-chip" data-action="open-chat">💬<span class="red-dot">${state.globalChat.length}</span></div>
-              <div class="stat-chip" data-action="open-admin">☰</div>
-            </div>
-          </header>
-
+          ${renderTopBar()}
           <div class="id-bar">
-            <span>آیدی حساب: <strong style="color:var(--gold);">${state.userId}</strong></span>
-            <span style="cursor:pointer;color:#e9d5ff;" data-action="open-card-info">کارت‌به‌کارت و فیش</span>
+            <span>آیدی حساب: <strong style="color:var(--gold);">${esc(state.userId)}</strong> • <span style="cursor:pointer;color:#fff;" data-action="edit-nick">${esc(state.nickname)} ✎</span></span>
+            <span style="cursor:pointer;color:#e9d5ff;" data-action="open-card-info">ثبت فیش کارت‌به‌کارت</span>
           </div>
 
           <div class="cat-header">
             <div class="cat-title">اقتصادی سطح بالا</div>
             <div class="cat-more" data-action="open-room" data-id="${(highRooms[0] || state.rooms[0]).id}">نمایش همه ›</div>
           </div>
-          <div class="t-carousel">
-            ${(highRooms.length ? highRooms : state.rooms).map(renderBannerCard).join("")}
-          </div>
-          <div class="carousel-dots">
-            <span class="dot-pill active"></span><span class="dot-pill"></span><span class="dot-pill"></span><span class="dot-pill"></span>
-          </div>
+          <div class="t-carousel">${(highRooms.length ? highRooms : state.rooms).map(renderBannerCard).join("")}</div>
+          <div class="carousel-dots"><span class="dot-pill active"></span><span class="dot-pill"></span><span class="dot-pill"></span></div>
 
           <div class="cat-header">
             <div class="cat-title">اقتصادی سطح پایین</div>
             <div class="cat-more" data-action="open-room" data-id="${(lowRooms[0] || state.rooms[0]).id}">نمایش همه ›</div>
           </div>
-          <div class="t-carousel">
-            ${(lowRooms.length ? lowRooms : state.rooms).map(renderBannerCard).join("")}
-          </div>
-          <div class="carousel-dots">
-            <span class="dot-pill active"></span><span class="dot-pill"></span><span class="dot-pill"></span><span class="dot-pill"></span>
-          </div>
+          <div class="t-carousel">${(lowRooms.length ? lowRooms : state.rooms).map(renderBannerCard).join("")}</div>
 
           <div class="quick-row">
             <div class="quick-item" data-action="open-card-info"><div class="quick-circle c1">💳</div><div class="quick-label">کارت به کارت</div></div>
-            <div class="quick-item" data-action="open-room" data-id="${activeRoom.id}"><div class="quick-circle c2">⚔️</div><div class="quick-label">ورود به روم</div></div>
-            <div class="quick-item" data-action="topup-gems" data-gems="15"><div class="quick-circle c3">💎</div><div class="quick-label">ماموریت جم</div></div>
-            <div class="quick-item" data-action="open-admin"><div class="quick-circle c4">🛡️</div><div class="quick-label">پنل ادمین</div></div>
-            <div class="quick-item" data-action="open-chat"><div class="quick-circle c5">💬<span class="red-dot" style="position:static;margin-right:2px;">${state.globalChat.length}</span></div><div class="quick-label">گپ بازیکنان</div></div>
+            <div class="quick-item" data-action="bnav" data-val="clan"><div class="quick-circle c2">🛡️</div><div class="quick-label">اتحادها</div></div>
+            <div class="quick-item" data-action="bnav" data-val="shop"><div class="quick-circle c3">💎</div><div class="quick-label">فروشگاه جم</div></div>
+            <div class="quick-item" data-action="open-admin"><div class="quick-circle c4">⚙️</div><div class="quick-label">پنل ادمین</div></div>
+            <div class="quick-item" data-action="bnav" data-val="live"><div class="quick-circle c5">📡</div><div class="quick-label">پخش زنده</div></div>
           </div>
 
           <div class="create-room-wrap">
@@ -1016,87 +926,452 @@
             <div class="cat-title">روم‌های شبانه اقتصادی</div>
             <div class="cat-more" data-action="open-room" data-id="${(nightRooms[0] || state.rooms[0]).id}">نمایش همه ›</div>
           </div>
-          <div class="t-carousel">
-            ${(nightRooms.length ? nightRooms : state.rooms).map(renderBannerCard).join("")}
-          </div>
-
+          <div class="t-carousel">${(nightRooms.length ? nightRooms : state.rooms).map(renderBannerCard).join("")}</div>
           ${renderBottomNav()}
         `;
       }
 
+      function openAdminModal() {
+        const tab = state.adminTab || "users";
+        const pending = (state.depositRequests || []).filter((d) => d.status === "pending");
+        let body = "";
+
+        if (tab === "users") {
+          body = `
+            <div style="font-size:0.75rem;color:var(--muted);">موجودی تومان یا جم هر آیدی را با عدد مثبت (افزایش) یا منفی (کسر) تغییر دهید.</div>
+            <input type="text" id="admTargetId" value="${esc(state.userId)}" placeholder="آیدی کاربر (مثلاً TH-1042)" />
+            <input type="number" id="admDeltaWallet" placeholder="تغییر تومان (مثلاً 50000 یا -20000)" />
+            <input type="number" id="admDeltaGems" placeholder="تغییر جم (مثلاً 30 یا -10)" />
+            <textarea id="admCardInfo" rows="2" placeholder="توضیح شماره کارت">${esc(state.cardInfo)}</textarea>
+            <div class="modal-actions">
+              <button type="button" class="btn-act btn-g" data-action="adm-adjust-user">اعمال تغییرات</button>
+            </div>
+          `;
+        } else if (tab === "deposits") {
+          body = (state.depositRequests || []).length
+            ? state.depositRequests.map((d) => `
+                <div style="background:var(--surface);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+                  <div class="panel-row">
+                    <strong style="font-size:0.82rem;">${esc(d.userId)} • ${fmt(d.amount)} ت</strong>
+                    <span class="badge ${d.status === "approved" ? "badge-ok" : d.status === "rejected" ? "badge-live" : "badge-wait"}">${d.status === "approved" ? "تایید شده" : d.status === "rejected" ? "رد شده" : "در انتظار"}</span>
+                  </div>
+                  <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;">کد پیگیری: ${esc(d.refCode)} • ساعت ${esc(d.time)}</div>
+                  ${d.status === "pending" ? `
+                    <div class="modal-actions" style="margin-top:8px;">
+                      <button type="button" class="btn-act btn-ok" data-action="adm-dep-approve" data-id="${d.id}">تایید و شارژ</button>
+                      <button type="button" class="btn-act btn-r" data-action="adm-dep-reject" data-id="${d.id}">رد</button>
+                    </div>
+                  ` : ""}
+                </div>
+              `).join("")
+            : `<div style="color:var(--muted);font-size:0.82rem;text-align:center;">درخواست واریزی ثبت نشده است.</div>`;
+        } else {
+          body = state.rooms.map((r) => `
+            <div style="background:var(--surface);padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);" class="panel-row">
+              <div>
+                <div style="font-weight:800;font-size:0.82rem;">${esc(r.title)}</div>
+                <div style="font-size:0.72rem;color:var(--muted);">${countPlayers(r)} بازیکن • ورود ${fmt(r.entry)} ت</div>
+              </div>
+              <button type="button" class="btn-act btn-r" style="flex:0 0 auto;padding:6px 10px;" data-action="delete-room" data-id="${r.id}">حذف</button>
+            </div>
+          `).join("");
+        }
+
+        openModal(`
+          <h3>پنل مدیریت ادمین</h3>
+          <div class="seg-tabs three" style="margin:2px 0;">
+            <button type="button" class="seg-btn ${tab === "users" ? "active" : ""}" data-action="adm-tab" data-val="users">کاربران/کارت</button>
+            <button type="button" class="seg-btn ${tab === "deposits" ? "active" : ""}" data-action="adm-tab" data-val="deposits">فیش‌ها (${pending.length})</button>
+            <button type="button" class="seg-btn ${tab === "rooms" ? "active" : ""}" data-action="adm-tab" data-val="rooms">روم‌ها (${state.rooms.length})</button>
+          </div>
+          ${body}
+          <div class="modal-actions">
+            <button type="button" class="btn-act btn-c" data-action="close-modal">بستن پنل</button>
+          </div>
+        `);
+      }
+
       function tickLiveTimers() {
-        const nodes = document.querySelectorAll("[data-live-timer]");
-        nodes.forEach((node) => {
-          const id = node.getAttribute("data-live-timer");
-          const rm = state.rooms.find((r) => r.id === id);
+        document.querySelectorAll("[data-live-timer]").forEach((node) => {
+          const rm = state.rooms.find((r) => r.id === node.getAttribute("data-live-timer"));
           if (!rm) return;
           const txt = formatCountdown(rm.endTimestampSec);
           node.textContent = node.classList.contains("t-live-timer") ? `⏱ ${txt}` : txt;
         });
       }
 
-      function renderBottomNav() {
-        const t = state.bottomTab;
-        return `
-          <nav class="bottom-nav">
-            <button type="button" class="nav-item ${t === "clan" ? "active" : ""}" data-action="bnav" data-val="clan"><span>🛡️</span><span>اتحاد</span></button>
-            <button type="button" class="nav-item ${t === "explore" ? "active" : ""}" data-action="open-chat"><span>🧭</span><span>اکسپلور</span></button>
-            <button type="button" class="nav-item ${t === "tournament" ? "active" : ""}" data-action="bnav" data-val="tournament"><span class="nav-center-orb">🎮</span><span>تورنومنت</span></button>
-            <button type="button" class="nav-item ${t === "live" ? "active" : ""}" data-action="bnav" data-val="live"><span>📡</span><span>لایو</span></button>
-            <button type="button" class="nav-item ${t === "shop" ? "active" : ""}" data-action="bnav" data-val="shop"><span>🛍️</span><span>فروشگاه</span></button>
-          </nav>
-        `;
-      }
-
       document.addEventListener("click", (ev) => {
-        if (ev.target.id === "modalBg") {
-          closeModal();
-          return;
-        }
+        if (ev.target.id === "modalBg") { closeModal(); return; }
         const el = ev.target.closest("[data-action]");
         if (!el) return;
         const act = el.getAttribute("data-action");
         const activeRoom = state.rooms.find((r) => r.id === state.activeRoomId) || state.rooms[0];
 
-        if (act === "open-card-info") {
-          ev.stopPropagation();
-          openModal(`
-            <h3>شارژ کیف پول (کارت‌به‌کارت)</h3>
-            <div style="font-size:0.82rem;line-height:1.75;color:var(--text);">
-              <div>آیدی شما در سایت: <strong style="color:var(--gold);">${state.userId}</strong></div>
-              <div style="margin-top:6px;color:var(--muted);">${state.cardInfo}</div>
-              <div style="margin-top:8px;font-size:0.76rem;color:#e9d5ff;">پس از واریز، فیش و آیدی <strong>${state.userId}</strong> را برای ادمین بفرستید تا موجودی شما زیاد یا کم شود.</div>
-            </div>
-            <div class="modal-actions">
-              <button type="button" class="btn-act btn-c" data-action="close-modal">بستن</button>
-            </div>
-          `);
+        if (act === "bnav") {
+          const val = el.getAttribute("data-val") || "tournament";
+          state.bottomTab = val;
+          state.page = val === "tournament" ? "home" : val;
+          save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
-        if (act === "topup-gems") {
-          ev.stopPropagation();
-          const g = Number(el.getAttribute("data-gems") || 15);
-          state.gems += g;
-          save();
-          render();
-          toast(`${fmt(g)} جم 💎 به حساب شما اضافه شد.`);
-          return;
+        if (act === "back-home") {
+          state.page = "home"; state.bottomTab = "tournament";
+          save(); render(); return;
         }
         if (act === "open-chat") {
-          state.page = "chat";
-          state.bottomTab = "explore";
-          save();
-          render();
-          return;
+          state.page = "chat"; state.bottomTab = "explore";
+          save(); render(); return;
         }
         if (act === "send-global-chat") {
           const inp = document.getElementById("chatTextInput");
           const txt = ((inp && inp.value) || "").trim();
           if (!txt) return;
           state.globalChat.push({ sender: state.nickname, text: txt, time: nowTime(), mine: true });
+          save(); render(); return;
+        }
+        if (act === "send-room-chat" && activeRoom) {
+          const inp = document.getElementById("chatTextInput");
+          const txt = ((inp && inp.value) || "").trim();
+          if (!txt) return;
+          activeRoom.messages = activeRoom.messages || [];
+          activeRoom.messages.push({ sender: state.nickname, text: txt, time: nowTime(), mine: true });
+          save(); render(); return;
+        }
+        if (act === "open-room") {
+          state.activeRoomId = el.getAttribute("data-id");
+          state.page = "room"; state.roomSubTab = "room";
+          save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        if (act === "room-tab") {
+          state.roomSubTab = el.getAttribute("data-val") === "rules" ? "rules" : "room";
+          save(); render(); return;
+        }
+        if (act === "edit-nick") {
+          openModal(`
+            <h3>تغییر نیک‌نیم بازیکن</h3>
+            <input type="text" id="newNickInput" value="${esc(state.nickname)}" placeholder="نیک‌نیم جدید در کالاف" />
+            <div class="modal-actions">
+              <button type="button" class="btn-act btn-p" data-action="save-nick">ذخیره</button>
+              <button type="button" class="btn-act btn-c" data-action="close-modal">لغو</button>
+            </div>
+          `);
+          return;
+        }
+        if (act === "save-nick") {
+          const nn = ((document.getElementById("newNickInput") || {}).value || "").trim();
+          if (!nn) return;
+          state.nickname = nn;
+          save(); closeModal(); render(); toast(`نیک‌نیم به ${nn} تغییر کرد.`);
+          return;
+        }
+        if (act === "share") {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(window.location.href).catch(() => {});
+          toast("لینک تورنومنت کپی شد."); return;
+        }
+        if (act === "open-card-info") {
+          ev.stopPropagation();
+          openModal(`
+            <h3>شارژ کیف پول (ثبت فیش کارت‌به‌کارت)</h3>
+            <div style="font-size:0.8rem;line-height:1.7;color:var(--muted);">
+              <div>آیدی حساب شما: <strong style="color:var(--gold);">${esc(state.userId)}</strong></div>
+              <div style="margin-top:4px;">${esc(state.cardInfo)}</div>
+            </div>
+            <input type="number" id="depAmtInput" placeholder="مبلغ واریزی به تومان (مثلاً 50000)" />
+            <input type="text" id="depRefInput" placeholder="۴ رقم آخر کارت یا کد پیگیری" />
+            <div class="modal-actions">
+              <button type="button" class="btn-act btn-g" data-action="submit-deposit">ثبت درخواست فیش</button>
+              <button type="button" class="btn-act btn-c" data-action="close-modal">بستن</button>
+            </div>
+          `);
+          return;
+        }
+        if (act === "submit-deposit") {
+          const amt = Number((document.getElementById("depAmtInput") || {}).value || 0);
+          const ref = ((document.getElementById("depRefInput") || {}).value || "").trim();
+          if (amt <= 0 || !ref) { toast("مبلغ و کد پیگیری را وارد کنید."); return; }
+          state.depositRequests = state.depositRequests || [];
+          state.depositRequests.unshift({ id: "dep_" + Date.now(), userId: state.userId, amount: amt, refCode: ref, status: "pending", time: nowTime() });
+          save(); closeModal(); render(); toast("درخواست واریز ثبت شد و در انتظار تایید ادمین است.");
+          return;
+        }
+        if (act === "open-create-clan") {
+          openModal(`
+            <h3>ساخت اتحاد (کلن) جدید</h3>
+            <input type="text" id="clanNameInp" placeholder="نام اتحاد" />
+            <input type="text" id="clanTagInp" placeholder="تگ کوتاه (مثلاً IR)" maxlength="4" />
+            <input type="text" id="clanDescInp" placeholder="توضیح کوتاه" />
+            <div class="modal-actions">
+              <button type="button" class="btn-act btn-p" data-action="save-clan">ساخت اتحاد</button>
+              <button type="button" class="btn-act btn-c" data-action="close-modal">لغو</button>
+            </div>
+          `);
+          return;
+        }
+        if (act === "save-clan") {
+          const name = ((document.getElementById("clanNameInp") || {}).value || "").trim() || "New Clan";
+          const tag = ((document.getElementById("clanTagInp") || {}).value || "").trim().toUpperCase() || "TH";
+          const desc = ((document.getElementById("clanDescInp") || {}).value || "").trim() || "اتحاد جدید تورنومنت هاوس";
+          const id = "cl_" + Date.now();
+          state.clans.unshift({ id, name, tag, members: 1, cap: 50, trophy: 1000, desc });
+          state.myClanId = id;
+          save(); closeModal(); render(); toast(`اتحاد ${name} ساخته شد و عضو شدید.`);
+          return;
+        }
+        if (act === "join-clan") {
+          const cid = el.getAttribute("data-id");
+          const c = state.clans.find((x) => x.id === cid);
+          if (!c) return;
+          if (state.myClanId && state.myClanId !== cid) {
+            const old = state.clans.find((x) => x.id === state.myClanId);
+            if (old && old.members > 1) old.members -= 1;
+          }
+          state.myClanId = cid;
+          c.members = Math.min(c.cap, c.members + 1);
+          save(); render(); toast(`عضو اتحاد ${c.name} شدید.`);
+          return;
+        }
+        if (act === "leave-clan") {
+          const old = state.clans.find((x) => x.id === state.myClanId);
+          if (old && old.members > 1) old.members -= 1;
+          state.myClanId = null;
+          save(); render(); toast("از اتحاد خارج شدید.");
+          return;
+        }
+        if (act === "open-add-stream") {
+          openModal(`
+            <h3>ثبت پخش زنده جدید</h3>
+            <input type="text" id="stTitleInp" placeholder="عنوان لایو" />
+            <input type="text" id="stUserInp" value="${esc(state.nickname)}" placeholder="نام استریمر" />
+            <div class="modal-actions">
+              <button type="button" class="btn-act btn-p" data-action="save-stream">افزودن لایو</button>
+              <button type="button" class="btn-act btn-c" data-action="close-modal">لغو</button>
+            </div>
+          `);
+          return;
+        }
+        if (act === "save-stream") {
+          const title = ((document.getElementById("stTitleInp") || {}).value || "").trim() || "لایو جدید کالاف";
+          const streamer = ((document.getElementById("stUserInp") || {}).value || "").trim() || state.nickname;
+          state.streams.unshift({ id: "st_" + Date.now(), title, streamer, viewers: 1, platform: "YouTube", status: "live" });
+          save(); closeModal(); render(); toast("پخش زنده اضافه شد.");
+          return;
+        }
+        if (act === "watch-stream") {
+          const st = state.streams.find((x) => x.id === el.getAttribute("data-id"));
+          if (!st) return;
+          if (st.status === "live") st.viewers += 1;
           save();
+          openModal(`
+            <h3>${esc(st.title)}</h3>
+            <div class="live-banner" style="margin:4px 0;">
+              <span class="badge ${st.status === "live" ? "badge-live" : "badge-wait"}">${st.status === "live" ? "● LIVE" : "بازپخش"}</span>
+              <span style="font-size:0.84rem;font-weight:800;">${esc(st.streamer)}</span>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted);">برای اتصال استریم واقعی یوتیوب یا لاریکس، لینک embed را در این بخش قرار دهید.</div>
+            <div class="modal-actions">
+              <button type="button" class="btn-act btn-c" data-action="close-modal">بستن</button>
+            </div>
+          `);
           render();
           return;
         }
-        if (act === "send-room-chat" && activeRoom) {
-        
+        if (act === "buy-shop-item") {
+          const it = state.shopItems.find((x) => x.id === el.getAttribute("data-id"));
+          if (!it) return;
+          syncCurrentUser();
+          if (it.type === "gems") {
+            if (state.wallet < it.price) { toast("موجودی کیف پول کافی نیست؛ ابتدا کارت‌به‌کارت ثبت کنید."); return; }
+            state.userBalances[state.userId] = state.wallet - it.price;
+            state.userGems[state.userId] = state.gems + it.gems;
+            save(); render(); toast(`${fmt(it.gems)} جم با موفقیت خریداری شد.`);
+          } else {
+            if (state.gems < it.gemsCost) { toast("جم کافی نیست."); return; }
+            state.userGems[state.userId] = state.gems - it.gemsCost;
+            state.inventory.unshift({ name: it.name, time: nowTime() });
+            save(); render(); toast(`«${it.name}» به کوله‌پشتی اضافه شد.`);
+          }
+          return;
+        }
+        if (act === "create-room-modal") {
+          openModal(`
+            <h3>ساخت تورنومنت جدید با تایمر</h3>
+            <input type="text" id="newRmTitle" placeholder="عنوان تورنومنت (مثلاً BR-squad-2100)" />
+            <select id="newRmCat">
+              <option value="high">اقتصادی سطح بالا</option>
+              <option value="low">اقتصادی سطح پایین</option>
+              <option value="night">روم‌های شبانه اقتصادی</option>
+            </select>
+            <input type="text" id="newRmStart" value="امروز ساعت ۲۱:۰۰" placeholder="متن زمان شروع" />
+            <input type="number" id="newRmMins" value="90" placeholder="دقیقه تا شروع" />
+            <input type="number" id="newRmEntry" value="30000" placeholder="ورودی تومان" />
+            <input type="number" id="newRmGems" value="30" placeholder="ورودی جم" />
+            <input type="number" id="newRmPrize" value="1000000" placeholder="جایزه کل تومان" />
+            <div class="modal-actions">
+              <button type="button" class="btn-act btn-p" data-action="save-new-room">ساخت تورنومنت</button>
+              <button type="button" class="btn-act btn-c" data-action="close-modal">لغو</button>
+            </div>
+          `);
+          return;
+        }
+        if (act === "save-new-room") {
+          const title = ((document.getElementById("newRmTitle") || {}).value || "").trim() || "BR-squad-2100";
+          const category = ((document.getElementById("newRmCat") || {}).value) || "high";
+          const startLabel = ((document.getElementById("newRmStart") || {}).value || "").trim() || "امروز ساعت ۲۱:۰۰";
+          const mins = Math.max(1, Number((document.getElementById("newRmMins") || {}).value || 90));
+          const entry = Math.max(0, Number((document.getElementById("newRmEntry") || {}).value || 30000));
+          const gemCost = Math.max(0, Number((document.getElementById("newRmGems") || {}).value || 30));
+          const prize = Math.max(0, Number((document.getElementById("newRmPrize") || {}).value || 1000000));
+          const id = "rm_" + Date.now();
+          const themeMap = { high: "purple-theme", low: "ice-theme", night: "night-theme" };
+          state.rooms.unshift({
+            id, category, theme: themeMap[category] || "purple-theme", watermark: title.slice(0, 6).toUpperCase(),
+            title, code: "TH" + String(Date.now()).slice(-4), startLabel,
+            endTimestampSec: Math.floor(Date.now() / 1000) + mins * 60,
+            totalCapacity: 40, entry, gemCost, prize, hostedByMe: true, status: "open",
+            rules: ["تورنومنت ساخته شده با تایمر زنده.", "شارژ کیف پول فقط با کارت‌به‌کارت و تایید فیش است."],
+            messages: [],
+            teams: [
+              { name: "team1", seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 })) },
+              { name: "team2", seats: [0, 1, 2, 3].map(() => ({ player: null, badge: null, mine: false, paidWith: null, paidAmount: 0 })) }
+            ]
+          });
+          state.activeRoomId = id;
+          save(); closeModal(); render(); toast(`تورنومنت «${title}» ساخته شد.`);
+          return;
+        }
+        if (act === "toggle-room-status") {
+          const rm = state.rooms.find((r) => r.id === el.getAttribute("data-id"));
+          if (!rm) return;
+          rm.status = rm.status === "started" ? "open" : "started";
+          save(); render(); toast(rm.status === "started" ? "مسابقه شروع شد." : "روم دوباره باز شد.");
+          return;
+        }
+        if (act === "delete-room") {
+          const rid = el.getAttribute("data-id");
+          if (state.rooms.length <= 1) { toast("حداقل یک روم باید باقی بماند."); return; }
+          state.rooms = state.rooms.filter((r) => r.id !== rid);
+          if (state.activeRoomId === rid) state.activeRoomId = state.rooms[0].id;
+          state.page = "home";
+          save();
+          if (document.getElementById("modalBg").classList.contains("open")) openAdminModal();
+          render(); toast("روم حذف شد.");
+          return;
+        }
+        if (act === "click-seat" && activeRoom) {
+          const tIdx = Number(el.getAttribute("data-tidx"));
+          const sIdx = Number(el.getAttribute("data-sidx"));
+          const seat = activeRoom.teams[tIdx] && activeRoom.teams[tIdx].seats[sIdx];
+          if (!seat) return;
+          if (seat.player) {
+            openModal(`
+              <h3>${esc(activeRoom.teams[tIdx].name)} — جایگاه ${sIdx + 1}</h3>
+              <div style="font-size:0.86rem;">بازیکن: <strong>${esc(seat.player)}</strong></div>
+              ${seat.mine ? `<div style="font-size:0.76rem;color:var(--gold);">با خروج از صندلی، ورودی به حساب شما برمی‌گردد.</div>` : ""}
+              <div class="modal-actions">
+                ${seat.mine ? `<button type="button" class="btn-act btn-r" data-action="leave-seat" data-tidx="${tIdx}" data-sidx="${sIdx}">خروج از صندلی</button>` : ""}
+                <button type="button" class="btn-act btn-c" data-action="close-modal">بستن</button>
+              </div>
+            `);
+          } else {
+            if (activeRoom.status === "started") { toast("این مسابقه قبلاً شروع شده است."); return; }
+            const gCost = activeRoom.gemCost || 30;
+            openModal(`
+              <h3>عضو شدن در ${esc(activeRoom.teams[tIdx].name)}</h3>
+              <div style="font-size:0.78rem;color:var(--muted);">ورود <strong style="color:var(--gold)">${fmt(activeRoom.entry)} تومان</strong> یا <strong style="color:#f472b6">${fmt(gCost)} جم</strong></div>
+              <input type="text" id="joinNick" value="${esc(state.nickname)}" placeholder="نیک‌نیم در کالاف" />
+              <select id="payMethodSelect">
+                <option value="gems">پرداخت با جم (${fmt(gCost)} جم)</option>
+                <option value="wallet">پرداخت با کیف پول (${fmt(activeRoom.entry)} تومان)</option>
+              </select>
+              <div class="modal-actions">
+                <button type="button" class="btn-act btn-g" data-action="confirm-join-seat" data-tidx="${tIdx}" data-sidx="${sIdx}">ثبت عضویت</button>
+                <button type="button" class="btn-act btn-c" data-action="close-modal">انصراف</button>
+              </div>
+            `);
+          }
+          return;
+        }
+        if (act === "confirm-join-seat" && activeRoom) {
+          const tIdx = Number(el.getAttribute("data-tidx"));
+          const sIdx = Number(el.getAttribute("data-sidx"));
+          const seat = activeRoom.teams[tIdx] && activeRoom.teams[tIdx].seats[sIdx];
+          if (!seat || seat.player) return;
+          const method = ((document.getElementById("payMethodSelect") || {}).value) || "gems";
+          const gCost = activeRoom.gemCost || 30;
+          syncCurrentUser();
+          if (method === "gems") {
+            if (state.gems < gCost) { toast("جم کافی نیست؛ از فروشگاه خرید کنید."); return; }
+            state.userGems[state.userId] = state.gems - gCost;
+            seat.paidWith = "gems"; seat.paidAmount = gCost;
+          } else {
+            if (state.wallet < activeRoom.entry) { toast("موجودی کافی نیست؛ فیش کارت‌به‌کارت ثبت کنید."); return; }
+            state.userBalances[state.userId] = state.wallet - activeRoom.entry;
+            seat.paidWith = "wallet"; seat.paidAmount = activeRoom.entry;
+          }
+          const nick = ((document.getElementById("joinNick") || {}).value || "").trim() || state.nickname;
+          state.nickname = nick;
+          seat.player = nick; seat.badge = nick.slice(0, 2).toUpperCase(); seat.mine = true;
+          save(); closeModal(); render();
+          toast(method === "gems" ? `${nick} با ${fmt(gCost)} جم عضو شد.` : `${nick} با کیف پول عضو شد.`);
+          return;
+        }
+        if (act === "leave-seat" && activeRoom) {
+          const tIdx = Number(el.getAttribute("data-tidx"));
+          const sIdx = Number(el.getAttribute("data-sidx"));
+          const seat = activeRoom.teams[tIdx] && activeRoom.teams[tIdx].seats[sIdx];
+          if (!seat || !seat.mine) return;
+          syncCurrentUser();
+          if (seat.paidWith === "gems") state.userGems[state.userId] = state.gems + Number(seat.paidAmount || 0);
+          if (seat.paidWith === "wallet") state.userBalances[state.userId] = state.wallet + Number(seat.paidAmount || 0);
+          seat.player = null; seat.badge = null; seat.mine = false; seat.paidWith = null; seat.paidAmount = 0;
+          save(); closeModal(); render(); toast("از صندلی خارج شدید و هزینه به حساب برگشت.");
+          return;
+        }
+        if (act === "open-admin") {
+          const p = window.prompt("رمز ادمین را وارد کنید:");
+          if (p !== ADMIN_PASS) { if (p !== null) toast("رمز ادمین اشتباه است."); return; }
+          openAdminModal();
+          return;
+        }
+        if (act === "adm-tab") {
+          state.adminTab = el.getAttribute("data-val") || "users";
+          openAdminModal();
+          return;
+        }
+        if (act === "adm-adjust-user") {
+          const targetId = ((document.getElementById("admTargetId") || {}).value || "").trim() || state.userId;
+          const dw = Number((document.getElementById("admDeltaWallet") || {}).value || 0);
+          const dg = Number((document.getElementById("admDeltaGems") || {}).value || 0);
+          const cardTxt = ((document.getElementById("admCardInfo") || {}).value || "").trim();
+          if (cardTxt) state.cardInfo = cardTxt;
+          state.userBalances[targetId] = Math.max(0, Number(state.userBalances[targetId] || 0) + dw);
+          state.userGems[targetId] = Math.max(0, Number(state.userGems[targetId] || 0) + dg);
+          save(); openAdminModal(); render();
+          toast(`حساب ${targetId} به‌روز شد.`);
+          return;
+        }
+        if (act === "adm-dep-approve") {
+          const d = (state.depositRequests || []).find((x) => x.id === el.getAttribute("data-id"));
+          if (!d || d.status !== "pending") return;
+          d.status = "approved";
+          state.userBalances[d.userId] = Number(state.userBalances[d.userId] || 0) + Number(d.amount || 0);
+          save(); openAdminModal(); render(); toast(`واریز ${d.userId} تایید و شارژ شد.`);
+          return;
+        }
+        if (act === "adm-dep-reject") {
+          const d = (state.depositRequests || []).find((x) => x.id === el.getAttribute("data-id"));
+          if (!d || d.status !== "pending") return;
+          d.status = "rejected";
+          save(); openAdminModal(); render(); toast(`واریز ${d.userId} رد شد.`);
+          return;
+        }
+        if (act === "close-modal") { closeModal(); }
+      });
+
+      render();
+      setInterval(tickLiveTimers, 1000);
+    })();
+  </script>
+</body>
+</html>
