@@ -1435,8 +1435,7 @@
       const box = $('sysLogBox');
       if (!box) return;
       const t = new Date().toLocaleTimeString('en-US', { hour12: false });
-      box.textContent = `${t} | ${m}
-` + box.textContent;
+      box.textContent = `${t} | ${m}\n` + box.textContent;
     }
 
     function esc(s) {
@@ -1659,7 +1658,7 @@
               <div class="t-prize">🏆 ${esc(c.prize || 'ورودی رایگان')}</div>
               <div class="t-foot">
                 <span class="t-day">${c.joined ? 'عضو شده در لیست' : 'ظرفیت باز است'}</span>
-                <button class="cta-btn ${c.joined ? 'joined' : ''}" onclick="openRoomModal(${idx})">
+                <button class="cta-btn ${c.joined ? 'joined' : ''}" data-open-room="${idx}" onclick="openRoomModal(${idx})">
                   ${c.joined ? 'عضو شده (مشاهده روم) ✓' : 'مشاهده جزئیات و اسلات'}
                 </button>
               </div>
@@ -1903,8 +1902,8 @@
       $('modalContent').innerHTML =
         '<p style="margin:0 0 12px; color:#cbd5e1;">می‌خواهی به صورت <strong>عضویت فردی</strong> در این اسلات ثبت شوی یا <strong>عضویت گروهی</strong> انجام دهی؟</p>' +
         '<div class="btn-row" style="margin-bottom:10px;">' +
-          '<button class="btn green" onclick="confirmJoinSlot(' + slotIndex + ', \'solo\')">👤 عضویت فردی</button>' +
-          '<button class="btn purple" onclick="confirmJoinSlot(' + slotIndex + ', \'group\')">👥 عضویت گروهی</button>' +
+          '<button class="btn green" data-join-slot="' + slotIndex + '" data-join-type="solo" onclick="confirmJoinSlot(' + slotIndex + ', \'solo\')">👤 عضویت فردی</button>' +
+          '<button class="btn purple" data-join-slot="' + slotIndex + '" data-join-type="group" onclick="confirmJoinSlot(' + slotIndex + ', \'group\')">👥 عضویت گروهی</button>' +
         '</div>' +
         '<button class="btn gray" onclick="openRoomModal(' + activeRoomIdx + ')">بازگشت به لیست اسلات‌ها</button>';
     };
@@ -2016,14 +2015,14 @@
             if (occ) {
               const firstChar = (occ.name || 'P').trim().charAt(0).toUpperCase() || 'P';
               cellsHtml +=
-                '<button type="button" class="room-slot-btn filled" onclick="handleSlotClick(' + idxSlot + ')" title="مشاهده پروفایل">' +
+                '<button type="button" class="room-slot-btn filled" data-slot-index="' + idxSlot + '" onclick="handleSlotClick(' + idxSlot + ')" title="مشاهده پروفایل">' +
                   '<div class="room-slot-avatar">' + esc(firstChar) + '</div>' +
                   '<div class="room-slot-name">' + esc(occ.name) + '</div>' +
                   '<div class="room-slot-sub">' + (occ.joinType === 'group' ? 'گروهی' : 'فردی') + '</div>' +
                 '</button>';
             } else {
               cellsHtml +=
-                '<button type="button" class="room-slot-btn" onclick="handleSlotClick(' + idxSlot + ')" title="انتخاب اسلات خالی">' +
+                '<button type="button" class="room-slot-btn" data-slot-index="' + idxSlot + '" onclick="handleSlotClick(' + idxSlot + ')" title="انتخاب اسلات خالی">' +
                   '<div class="room-slot-plus">+</div>' +
                   '<div class="room-slot-name" style="color:#94a3b8;">اسلات خالی</div>' +
                 '</button>';
@@ -2327,9 +2326,46 @@
       syncState();
     });
 
+
+    // Resilient event delegation for all buttons, tabs, slots, and modal controls
+    document.addEventListener('click', function(ev) {
+      const target = ev.target.closest('button, [data-go-tab], [data-open-room], [data-slot-index], [data-join-slot], [data-room-subtab]');
+      if (!target) return;
+
+      if (target.hasAttribute('data-go-tab')) {
+        goTab(target.getAttribute('data-go-tab'));
+        return;
+      }
+      if (target.hasAttribute('data-open-room')) {
+        const idx = Number(target.getAttribute('data-open-room'));
+        if (typeof window.openRoomModal === 'function') window.openRoomModal(idx);
+        return;
+      }
+      if (target.hasAttribute('data-room-subtab')) {
+        const sub = target.getAttribute('data-room-subtab');
+        if (typeof window.switchRoomSubtab === 'function') window.switchRoomSubtab(sub);
+        return;
+      }
+      if (target.hasAttribute('data-slot-index')) {
+        const sIdx = Number(target.getAttribute('data-slot-index'));
+        if (typeof window.handleSlotClick === 'function') window.handleSlotClick(sIdx);
+        return;
+      }
+      if (target.hasAttribute('data-join-slot')) {
+        const sIdx = Number(target.getAttribute('data-join-slot'));
+        const jType = target.getAttribute('data-join-type') || 'solo';
+        if (typeof window.confirmJoinSlot === 'function') window.confirmJoinSlot(sIdx, jType);
+        return;
+      }
+    });
+
     loadCfg();
     loadLocal();
-    renderAll();
+    try {
+      renderAll();
+    } catch (e) {
+      console.error('Initial renderAll error:', e);
+    }
     pullState();
   </script>
 </body>
