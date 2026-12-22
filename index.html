@@ -2236,7 +2236,14 @@
         $('adminPassInput').value = '';
         return;
       }
-  
+      loadCfg();
+      $('adminLoginBox').classList.add('hidden');
+      $('adminPanelContent').classList.remove('hidden');
+      $('btnAdminLockToggle').classList.remove('hidden');
+      $('adminPassInput').value = '';
+      toast('به پنل مدیریت خوش آمدی');
+    });
+
     // Guarantee all ID-based buttons work even if an earlier listener was skipped
     (function bindAllButtonsSafely() {
       function onClickById(id, fn) {
@@ -2257,14 +2264,6 @@
         if (mb) mb.classList.add('hidden');
       });
     })();
-
-    loadCfg();
-      $('adminLoginBox').classList.add('hidden');
-      $('adminPanelContent').classList.remove('hidden');
-      $('btnAdminLockToggle').classList.remove('hidden');
-      $('adminPassInput').value = '';
-      toast('به پنل مدیریت خوش آمدی');
-    });
 
     $('btnAdminLockToggle').addEventListener('click', () => {
       $('adminPanelContent').classList.add('hidden');
