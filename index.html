@@ -41,9 +41,14 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
+      max-width: 100%;
       background-color: var(--bg-void);
       color: var(--text-primary);
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    *, *::before, *::after {
+      min-width: 0;
     }
 
     .arena-bg {
@@ -72,7 +77,14 @@
       width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 16px 16px 104px;
+      padding: 14px 12px 104px;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 18px 18px 108px;
+      }
     }
 
     /* هدر شیشه‌ای زنده */
@@ -240,10 +252,10 @@
     .hero-showcase::before {
       content: 'ARENA';
       position: absolute;
-      left: -12px;
-      bottom: -24px;
+      left: -8px;
+      bottom: -18px;
       font-family: 'Rajdhani', sans-serif;
-      font-size: 96px;
+      font-size: clamp(52px, 16vw, 96px);
       font-weight: 700;
       color: rgba(255, 255, 255, 0.035);
       pointer-events: none;
@@ -785,6 +797,200 @@
     }
 
     .hidden { display: none !important; }
+  
+    .room-tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(6, 7, 11, 0.85);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .room-subtab-btn {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .room-subtab-btn.active {
+      background: rgba(255, 122, 0, 0.22);
+      color: #fff;
+      border: 1px solid rgba(255, 122, 0, 0.45);
+    }
+
+    .room-cred-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.10));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .room-team-card {
+      background: rgba(10, 12, 19, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .room-team-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fdba74;
+      margin-bottom: 9px;
+    }
+
+    .room-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .room-slot-btn {
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 8px 4px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #cbd5e1;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .room-slot-btn.filled {
+      border-style: solid;
+      border-color: rgba(255, 122, 0, 0.5);
+      background: rgba(255, 122, 0, 0.12);
+      color: #fff;
+    }
+
+    .room-slot-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #22d3ee, #7c3aed);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .room-slot-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    .room-slot-name {
+      font-size: 10px;
+      font-weight: 800;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    .room-slot-sub {
+      font-size: 9px;
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+  
+    .t-title, .t-meta, .t-prize, .item-card strong, .item-sub, .chat-item div {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .topbar {
+      flex-wrap: nowrap;
+      padding: 9px 12px;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: clamp(13px, 3.8vw, 17px);
+      white-space: nowrap;
+    }
+
+    .wallet-chip {
+      padding: 7px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .modal-overlay {
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 14px;
+      max-height: 88vh;
+    }
+
+    @media (max-width: 420px) {
+      .room-slots-grid {
+        gap: 5px;
+      }
+      .room-slot-btn {
+        padding: 6px 2px;
+        min-height: 68px;
+        border-radius: 10px;
+      }
+      .room-slot-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+      }
+      .room-slot-name {
+        font-size: 9px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .modal-card {
+        max-width: 640px;
+        padding: 20px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -881,7 +1087,7 @@
           <div class="glass-panel">
             <div class="panel-title">
               <span>💬 چت زنده آرنا</span>
-              <button id="btnClearChatSide" class="btn red sm">حذف همه</button>
+              
             </div>
             <div id="sideChatList" class="chat-stream"></div>
             <div class="g2">
@@ -948,55 +1154,9 @@
             </div>
           </div>
 
-          <div class="glass-panel">
-            <h2 class="panel-title">⚔️ ساخت کاستوم / تورنومنت جدید</h2>
-            <label>عنوان کاستوم</label>
-            <input id="inCustomTitle" type="text" placeholder="( اتوریوایو ) ISO duo VIP" />
-            <div class="g3">
-              <div>
-                <label>حالت</label>
-                <select id="inCustomMode">
-                  <option value="Battle Royale">Battle Royale</option>
-                  <option value="Multiplayer">Multiplayer</option>
-                </select>
-              </div>
-              <div>
-                <label>ساعت و ظرفیت</label>
-                <input id="inCustomMeta" type="text" placeholder="17:30 | 10 از 40 نفر" />
-              </div>
-              <div>
-                <label>ورودی و جایزه</label>
-                <input id="inCustomPrize" type="text" placeholder="ورودی ۴۱٬۹۰۰ | هر کیل = ۱۰ هزار" />
-              </div>
-            </div>
-            <button id="btnCreateCustom" class="btn purple">ثبت کاستوم</button>
-            <div id="manageCustomsList" class="list-col"></div>
-          </div>
         </div>
 
         <div>
-          <div class="glass-panel">
-            <h2 class="panel-title">💰 کاربران، آیدی TH و کیف پول</h2>
-            <div class="g3">
-              <div>
-                <label>انتخاب کاربر</label>
-                <select id="walletUserSelect"></select>
-              </div>
-              <div>
-                <label>مبلغ تغییر</label>
-                <input id="walletDeltaInput" class="ltr" type="number" value="1000" />
-              </div>
-              <div>
-                <label>عملیات</label>
-                <div class="btn-row">
-                  <button id="btnWalletPlus" class="btn green sm">+</button>
-                  <button id="btnWalletMinus" class="btn red sm">-</button>
-                </div>
-              </div>
-            </div>
-            <div id="usersDirectoryList" class="list-col"></div>
-          </div>
-
           <div class="glass-panel">
             <h2 class="panel-title">
               <span>🛡️ پنل مدیریت</span>
@@ -1022,6 +1182,29 @@
                 <button id="btnExportJson" class="btn gray">خروجی JSON</button>
               </div>
               <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />
+
+              <h3 style="margin:0 0 8px; font-size:13px; font-weight:900; color:#c4b5fd;">⚔️ ساخت کاستوم / تورنومنت جدید</h3>
+              <label>عنوان کاستوم</label>
+              <input id="inCustomTitle" type="text" placeholder="( اتوریوایو ) ISO duo VIP" />
+              <div class="g3">
+                <div>
+                  <label>حالت</label>
+                  <select id="inCustomMode">
+                    <option value="Battle Royale">Battle Royale</option>
+                    <option value="Multiplayer">Multiplayer</option>
+                  </select>
+                </div>
+                <div>
+                  <label>ساعت و ظرفیت</label>
+                  <input id="inCustomMeta" type="text" placeholder="17:30 | 10 از 40 نفر" />
+                </div>
+                <div>
+                  <label>ورودی و جایزه</label>
+                  <input id="inCustomPrize" type="text" placeholder="ورودی ۴۱٬۹۰۰ | هر کیل = ۱۰ هزار" />
+                </div>
+              </div>
+              <button id="btnCreateCustom" class="btn purple" style="margin-bottom:10px;">ثبت کاستوم</button>
+              <div id="manageCustomsList" class="list-col" style="margin-bottom:12px;"></div>
 
               <h3 style="margin:0 0 8px; font-size:13px; font-weight:900; color:#fdba74;">✏️ ویرایش کاستوم‌ها</h3>
               <label>انتخاب کاستوم برای ویرایش</label>
@@ -1052,6 +1235,30 @@
 
               <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />
 
+              <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />
+
+              <h3 style="margin:0 0 8px; font-size:13px; font-weight:900; color:#34d399;">💰 مدیریت کیف پول و کاربران</h3>
+              <div class="g3">
+                <div>
+                  <label>انتخاب کاربر</label>
+                  <select id="walletUserSelect"></select>
+                </div>
+                <div>
+                  <label>مبلغ تغییر کیف پول</label>
+                  <input id="walletDeltaInput" class="ltr" type="number" value="1000" />
+                </div>
+                <div>
+                  <label>عملیات کیف پول</label>
+                  <div class="btn-row">
+                    <button id="btnWalletPlus" class="btn green sm">+</button>
+                    <button id="btnWalletMinus" class="btn red sm">-</button>
+                  </div>
+                </div>
+              </div>
+              <div id="usersDirectoryList" class="list-col" style="margin-bottom:12px;"></div>
+
+              <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />
+
               <h3 style="margin:0 0 8px; font-size:13px; font-weight:900; color:#67e8f9;">🏆 تنظیم امتیاز لیدربورد کاربران</h3>
               <div class="g2">
                 <div>
@@ -1070,6 +1277,29 @@
               </div>
               <div id="adminScoreList" class="list-col" style="margin-bottom:12px;"></div>
 
+              <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />
+
+              <h3 style="margin:0 0 8px; font-size:13px; font-weight:900; color:#34d399;">🔑 ارسال کد روم و پسورد به اعضای کاستوم</h3>
+              <label>انتخاب کاستوم / روم</label>
+              <select id="adminRoomSelect"></select>
+              <div class="g2">
+                <div>
+                  <label>کد روم (Room ID)</label>
+                  <input id="adminRoomCodeInput" class="ltr" type="text" placeholder="مثلاً 948271" />
+                </div>
+                <div>
+                  <label>پسورد روم (Password)</label>
+                  <input id="adminRoomPassInput" class="ltr" type="text" placeholder="مثلاً 1234" />
+                </div>
+              </div>
+              <div class="btn-row" style="margin-bottom:12px;">
+                <button id="btnAdminSendRoomCreds" class="btn green">ثبت و ارسال کد و پسورد به اعضا</button>
+                <button id="btnAdminClearRoomCreds" class="btn gray">پاک کردن کد روم</button>
+              </div>
+
+              <div class="btn-row" style="margin-bottom:10px;">
+                <button id="btnClearChatSide" class="btn red sm">پاک کردن کامل چت زنده</button>
+              </div>
               <div id="sysLogBox" class="console-log">Admin panel unlocked.</div>
             </div>
           </div>
@@ -1254,10 +1484,28 @@
 
     function normStore(raw) {
       const x = raw && typeof raw === 'object' ? raw : {};
+      const rawCustoms = Array.isArray(x.customs) && x.customs.length ? x.customs : store.customs;
+      const normCustoms = rawCustoms.map((c, idx) => {
+        const base = {
+          id: c && c.id != null ? c.id : (idx + 1),
+          title: c && c.title ? String(c.title) : 'Custom Room',
+          mode: c && c.mode ? String(c.mode) : 'Battle Royale',
+          meta: c && c.meta ? String(c.meta) : '17:30 | ظرفیت باز',
+          prize: c && c.prize ? String(c.prize) : 'ورودی رایگان',
+          day: c && c.day ? String(c.day) : 'یکشنبه',
+          joined: Boolean(c && c.joined),
+          slots: Array.isArray(c && c.slots) ? c.slots : [],
+          roomCode: c && c.roomCode ? String(c.roomCode) : '',
+          roomPassword: c && c.roomPassword ? String(c.roomPassword) : '',
+          roomSentAt: c && c.roomSentAt ? String(c.roomSentAt) : '',
+          sentToUids: Array.isArray(c && c.sentToUids) ? c.sentToUids : []
+        };
+        return base;
+      });
       return {
         users: Array.isArray(x.users) ? x.users : [],
         messages: Array.isArray(x.messages) ? x.messages : [],
-        customs: Array.isArray(x.customs) && x.customs.length ? x.customs : store.customs,
+        customs: normCustoms,
         currentUser: x.currentUser || null,
         updatedAt: x.updatedAt || null
       };
@@ -1411,8 +1659,8 @@
               <div class="t-prize">🏆 ${esc(c.prize || 'ورودی رایگان')}</div>
               <div class="t-foot">
                 <span class="t-day">${c.joined ? 'عضو شده در لیست' : 'ظرفیت باز است'}</span>
-                <button class="cta-btn ${c.joined ? 'joined' : ''}" onclick="toggleJoin(${idx})">
-                  ${c.joined ? 'ثبت‌نام شد ✓' : 'مشاهده و ثبت نام'}
+                <button class="cta-btn ${c.joined ? 'joined' : ''}" onclick="openRoomModal(${idx})">
+                  ${c.joined ? 'عضو شده (مشاهده روم) ✓' : 'مشاهده جزئیات و اسلات'}
                 </button>
               </div>
             </div>
@@ -1529,6 +1777,283 @@
       if ($('adminEditCustomDay')) $('adminEditCustomDay').value = c.day || '';
       if ($('adminEditCustomMeta')) $('adminEditCustomMeta').value = c.meta || '';
       if ($('adminEditCustomPrize')) $('adminEditCustomPrize').value = c.prize || '';
+    }
+
+    // Populate Admin Room Credentials selector & fields
+    const arSel = $('adminRoomSelect');
+    if (arSel) {
+      const prevAr = arSel.value;
+      arSel.innerHTML = store.customs.length
+        ? store.customs.map(c => `<option value="${esc(c.id)}">${esc(c.title)} (${esc(c.mode)})</option>`).join('')
+        : '<option value="">کاستومی موجود نیست</option>';
+      if (prevAr && store.customs.some(c => String(c.id) === String(prevAr))) {
+        arSel.value = prevAr;
+      }
+      fillAdminRoomCredsForm(arSel.value);
+    }
+
+    function fillAdminRoomCredsForm(id) {
+      const c = store.customs.find(x => String(x.id) === String(id));
+      if (!c) {
+        if ($('adminRoomCodeInput')) $('adminRoomCodeInput').value = '';
+        if ($('adminRoomPassInput')) $('adminRoomPassInput').value = '';
+        return;
+      }
+      if ($('adminRoomCodeInput')) $('adminRoomCodeInput').value = c.roomCode || '';
+      if ($('adminRoomPassInput')) $('adminRoomPassInput').value = c.roomPassword || '';
+    }
+
+    function getActivePlayerProfile() {
+      if (store.currentUser) {
+        const found = store.users.find(x => x.uid === store.currentUser.uid);
+        return found || store.currentUser;
+      }
+      const typedNick = ($('sideChatName') && $('sideChatName').value.trim()) || '';
+      if (typedNick) {
+        return {
+          uid: 'GUEST-' + typedNick.slice(0, 6).toUpperCase(),
+          gameNickname: typedNick,
+          username: typedNick,
+          gameUid: '-',
+          gender: '-',
+          isGuest: true
+        };
+      }
+      return null;
+    }
+
+    function ensureCustomSlots(c, totalTeams = 5, perTeam = 4) {
+      const total = totalTeams * perTeam;
+      if (!Array.isArray(c.slots)) c.slots = [];
+      for (let i = 0; i < total; i++) {
+        if (!c.slots[i]) c.slots[i] = null;
+      }
+      return c.slots;
+    }
+
+    function isUserInCustom(c, actor) {
+      if (!actor) return false;
+      const slots = ensureCustomSlots(c);
+      return slots.some(s => s && (s.uid === actor.uid || (s.name && actor.gameNickname && s.name === actor.gameNickname)));
+    }
+
+    function refreshCustomJoinedFlag(c) {
+      const actor = getActivePlayerProfile();
+      c.joined = actor ? isUserInCustom(c, actor) : Boolean(c.slots && c.slots.some(Boolean));
+    }
+
+    let activeRoomIdx = null;
+    let activeRoomSubtab = 'room';
+
+    window.openRoomModal = function(idx) {
+      activeRoomIdx = idx;
+      activeRoomSubtab = 'room';
+      renderRoomModal();
+      $('modalBackdrop').classList.remove('hidden');
+    };
+
+    window.switchRoomSubtab = function(sub) {
+      activeRoomSubtab = sub;
+      renderRoomModal();
+    };
+
+    window.handleSlotClick = function(slotIndex) {
+      const c = store.customs[activeRoomIdx];
+      if (!c) return;
+      const actor = getActivePlayerProfile();
+      if (!actor) {
+        toast('ابتدا در تب «پنل و ورود» ثبت‌نام کن یا نام خود را وارد کن');
+        return;
+      }
+      const slots = ensureCustomSlots(c);
+      const occupant = slots[slotIndex];
+
+      if (occupant) {
+        if (occupant.uid === actor.uid || occupant.name === (actor.gameNickname || actor.username)) {
+          slots[slotIndex] = null;
+          refreshCustomJoinedFlag(c);
+          toast('از این اسلات خارج شدی');
+          syncState();
+          renderRoomModal();
+        } else {
+          showModal(
+            'پروفایل بازیکن در روم',
+            '<div style="line-height:1.9;">' +
+              '<div><strong>نام اکانت:</strong> <span style="color:#fdba74;">' + esc(occupant.name) + '</span></div>' +
+              '<div><strong>آیدی اختصاصی TH:</strong> <span style="color:#67e8f9; font-family:monospace;">' + esc(occupant.uid || '-') + '</span></div>' +
+              '<div><strong>UID عددی بازی:</strong> <span style="font-family:monospace;">' + esc(occupant.gameUid || '-') + '</span></div>' +
+              '<div><strong>جنسیت:</strong> ' + esc(occupant.gender || '-') + '</div>' +
+              '<div><strong>نوع عضویت:</strong> ' + (occupant.joinType === 'group' ? 'گروهی' : 'فردی') + '</div>' +
+            '</div>' +
+            '<div style="margin-top:12px;"><button class="btn purple" onclick="openRoomModal(' + activeRoomIdx + ')">بازگشت به اسلات‌های روم</button></div>'
+          );
+        }
+        return;
+      }
+
+      if (isUserInCustom(c, actor)) {
+        toast('شما قبلاً در یکی از اسلات‌های این روم عضو شده‌اید');
+        return;
+      }
+
+      // Show Solo or Group membership choice for this slot
+      const teamNum = Math.floor(slotIndex / 4) + 1;
+      const seatNum = (slotIndex % 4) + 1;
+      $('modalHeading').textContent = 'انتخاب نوع عضویت — Team ' + teamNum + ' (اسلات ' + seatNum + ')';
+      $('modalContent').innerHTML =
+        '<p style="margin:0 0 12px; color:#cbd5e1;">می‌خواهی به صورت <strong>عضویت فردی</strong> در این اسلات ثبت شوی یا <strong>عضویت گروهی</strong> انجام دهی؟</p>' +
+        '<div class="btn-row" style="margin-bottom:10px;">' +
+          '<button class="btn green" onclick="confirmJoinSlot(' + slotIndex + ', \'solo\')">👤 عضویت فردی</button>' +
+          '<button class="btn purple" onclick="confirmJoinSlot(' + slotIndex + ', \'group\')">👥 عضویت گروهی</button>' +
+        '</div>' +
+        '<button class="btn gray" onclick="openRoomModal(' + activeRoomIdx + ')">بازگشت به لیست اسلات‌ها</button>';
+    };
+
+    window.confirmJoinSlot = function(slotIndex, joinType) {
+      const c = store.customs[activeRoomIdx];
+      if (!c) return;
+      const actor = getActivePlayerProfile();
+      if (!actor) {
+        toast('ابتدا حساب یا نام خود را مشخص کن');
+        return;
+      }
+      const slots = ensureCustomSlots(c);
+      if (slots[slotIndex]) {
+        toast('این اسلات پر شده است');
+        renderRoomModal();
+        return;
+      }
+
+      const displayName = actor.gameNickname || actor.username || 'Player';
+      if (joinType === 'solo') {
+        slots[slotIndex] = {
+          uid: actor.uid,
+          name: displayName,
+          gameUid: actor.gameUid || '-',
+          gender: actor.gender || '-',
+          joinType: 'solo'
+        };
+        c.joined = true;
+        toast('عضویت فردی شما در اسلات ثبت شد');
+        syncState();
+        renderRoomModal();
+      } else {
+        // Group join: fill available slots in the same team (up to 4)
+        const teamStart = Math.floor(slotIndex / 4) * 4;
+        const teamEnd = teamStart + 4;
+        let placed = 0;
+        for (let i = slotIndex; i < teamEnd; i++) {
+          if (!slots[i]) {
+            const suffix = placed === 0 ? '' : ' (هم‌تیمی ' + placed + ')';
+            slots[i] = {
+              uid: placed === 0 ? actor.uid : (actor.uid + '-SQ' + placed),
+              name: displayName + suffix,
+              gameUid: placed === 0 ? (actor.gameUid || '-') : '-',
+              gender: placed === 0 ? (actor.gender || '-') : '-',
+              joinType: 'group'
+            };
+            placed++;
+          }
+        }
+        c.joined = placed > 0;
+        toast('عضویت گروهی (' + placed + ' اسلات) در تیم ثبت شد');
+        syncState();
+        renderRoomModal();
+      }
+    };
+
+    function renderRoomModal() {
+      const c = store.customs[activeRoomIdx];
+      if (!c) return;
+      const actor = getActivePlayerProfile();
+      const slots = ensureCustomSlots(c, 5, 4);
+      const filledCount = slots.filter(Boolean).length;
+      const remaining = Math.max(0, slots.length - filledCount);
+      const joinedByMe = actor ? isUserInCustom(c, actor) : false;
+
+      const hasCreds = Boolean((c.roomCode && c.roomCode.trim()) || (c.roomPassword && c.roomPassword.trim()));
+      const inSentList = actor && Array.isArray(c.sentToUids) && c.sentToUids.some(id => id === actor.uid || String(id).startsWith(actor.uid + '-SQ'));
+      const canSeeCreds = hasCreds && (joinedByMe || inSentList || c.joined);
+
+      let credsHtml = '';
+      if (hasCreds) {
+        if (canSeeCreds) {
+          credsHtml =
+            '<div class="room-cred-box">' +
+              '<div style="font-size:12px; font-weight:900; color:#34d399; margin-bottom:6px;">🔑 کد روم و پسورد ارسال‌شده توسط ادمین</div>' +
+              '<div style="font-size:13px; margin-bottom:4px;">کد روم: <strong class="ltr" style="color:#fbbf24;">' + esc(c.roomCode || '-') + '</strong></div>' +
+              '<div style="font-size:13px;">پسورد روم: <strong class="ltr" style="color:#67e8f9;">' + esc(c.roomPassword || '-') + '</strong></div>' +
+              (c.roomSentAt ? '<div class="item-sub" style="margin-top:4px;">زمان ارسال: ' + esc(c.roomSentAt) + '</div>' : '') +
+            '</div>';
+        } else {
+          credsHtml =
+            '<div class="item-card" style="margin-bottom:12px; border-color:rgba(251,191,36,0.35);">' +
+              '<div style="font-size:12px; color:#fbbf24; font-weight:800;">🔒 کد روم و پسورد برای اعضای ثبت‌نام‌شده این کاستوم فعال است. روی یک اسلات خالی بزن و عضو شو.</div>' +
+            '</div>';
+        }
+      }
+
+      let bodyHtml = '';
+      if (activeRoomSubtab === 'rules') {
+        bodyHtml =
+          '<div style="line-height:1.85; font-size:13px; color:#e2e8f0;">' +
+            '<div><strong>عنوان کاستوم:</strong> <span style="direction:ltr; display:inline-block;">' + esc(c.title) + '</span></div>' +
+            '<div><strong>حالت بازی:</strong> ' + esc(c.mode) + '</div>' +
+            '<div><strong>زمان و ظرفیت:</strong> ' + esc(c.meta) + '</div>' +
+            '<div><strong>جایزه و ورودی:</strong> ' + esc(c.prize) + '</div>' +
+            '<hr style="border:none; border-top:1px solid var(--border-subtle); margin:10px 0;" />' +
+            '<div>• روی هر <strong>اسلات خالی (+)</strong> کلیک کن و گزینه <strong>عضویت فردی</strong> یا <strong>عضویت گروهی</strong> را بزن تا نام و پروفایلت در همان اسلات نمایش داده شود.</div>' +
+            '<div>• با کلیک روی پروفایل هر بازیکن در اسلات، مشخصات اکانت او نمایش داده می‌شود.</div>' +
+            '<div>• سر ساعت مسابقه، ادمین کد روم و پسورد را در پنل وارد می‌کند تا برای اعضای روم نمایش داده شود.</div>' +
+          '</div>';
+      } else {
+        let teamsHtml = '';
+        for (let t = 0; t < 5; t++) {
+          let cellsHtml = '';
+          for (let s = 0; s < 4; s++) {
+            const idxSlot = t * 4 + s;
+            const occ = slots[idxSlot];
+            if (occ) {
+              const firstChar = (occ.name || 'P').trim().charAt(0).toUpperCase() || 'P';
+              cellsHtml +=
+                '<button type="button" class="room-slot-btn filled" onclick="handleSlotClick(' + idxSlot + ')" title="مشاهده پروفایل">' +
+                  '<div class="room-slot-avatar">' + esc(firstChar) + '</div>' +
+                  '<div class="room-slot-name">' + esc(occ.name) + '</div>' +
+                  '<div class="room-slot-sub">' + (occ.joinType === 'group' ? 'گروهی' : 'فردی') + '</div>' +
+                '</button>';
+            } else {
+              cellsHtml +=
+                '<button type="button" class="room-slot-btn" onclick="handleSlotClick(' + idxSlot + ')" title="انتخاب اسلات خالی">' +
+                  '<div class="room-slot-plus">+</div>' +
+                  '<div class="room-slot-name" style="color:#94a3b8;">اسلات خالی</div>' +
+                '</button>';
+            }
+          }
+          teamsHtml +=
+            '<div class="room-team-card">' +
+              '<div class="room-team-head">' +
+                <span>team' + (t + 1) + '</span>' +
+                '<span style="color:#94a3b8; font-size:11px;">' + slots.slice(t * 4, t * 4 + 4).filter(Boolean).length + ' / 4 پر</span>' +
+              '</div>' +
+              '<div class="room-slots-grid">' + cellsHtml + '</div>' +
+            '</div>';
+        }
+        bodyHtml =
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px;">' +
+            '<span style="color:#fdba74; font-weight:800;">' + remaining + ' اسلات خالی باقی مانده</span>' +
+            '<span style="color:#94a3b8;">' + filledCount + ' / ' + slots.length + ' نفر</span>' +
+          '</div>' +
+          credsHtml +
+          teamsHtml;
+      }
+
+      $('modalHeading').textContent = c.title;
+      $('modalContent').innerHTML =
+        '<div class="room-tabs-bar">' +
+          '<button type="button" class="room-subtab-btn ' + (activeRoomSubtab === 'rules' ? 'active' : '') + '" onclick="switchRoomSubtab(\'rules\')">توضیحات و قوانین</button>' +
+          '<button type="button" class="room-subtab-btn ' + (activeRoomSubtab === 'room' ? 'active' : '') + '" onclick="switchRoomSubtab(\'room\')">روم و اسلات‌ها</button>' +
+        '</div>' +
+        bodyHtml;
     }
 
     function adjustScore(uid, delta, exact = false) {
@@ -1765,6 +2290,41 @@
       const uid = $('adminScoreUserSelect').value;
       if (!uid) return;
       adjustScore(uid, -Math.abs(Number($('adminScoreInput').value) || 0), false);
+    });
+
+    $('adminRoomSelect').addEventListener('change', (e) => {
+      fillAdminRoomCredsForm(e.target.value);
+    });
+
+    $('btnAdminSendRoomCreds').addEventListener('click', () => {
+      const id = $('adminRoomSelect').value;
+      const c = store.customs.find(x => String(x.id) === String(id));
+      if (!c) { toast('روم انتخاب نشده است'); return; }
+      const code = $('adminRoomCodeInput').value.trim();
+      const pass = $('adminRoomPassInput').value.trim();
+      if (!code && !pass) { toast('کد روم یا پسورد را وارد کن'); return; }
+      c.roomCode = code;
+      c.roomPassword = pass;
+      c.roomSentAt = new Date().toLocaleTimeString('en-US', { hour12: false });
+      const slots = ensureCustomSlots(c);
+      c.sentToUids = slots.filter(Boolean).map(s => s.uid);
+      toast('کد روم و پسورد برای اعضای این روم ثبت و ارسال شد');
+      logMsg('Sent room code [' + code + '] for custom #' + c.id);
+      syncState();
+    });
+
+    $('btnAdminClearRoomCreds').addEventListener('click', () => {
+      const id = $('adminRoomSelect').value;
+      const c = store.customs.find(x => String(x.id) === String(id));
+      if (!c) return;
+      c.roomCode = '';
+      c.roomPassword = '';
+      c.roomSentAt = '';
+      c.sentToUids = [];
+      $('adminRoomCodeInput').value = '';
+      $('adminRoomPassInput').value = '';
+      toast('کد و پسورد این روم پاک شد');
+      syncState();
     });
 
     loadCfg();
