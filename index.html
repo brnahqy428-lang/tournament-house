@@ -999,18 +999,79 @@
 
           <div class="glass-panel">
             <h2 class="panel-title">
-              <span>☁️ تنظیمات Supabase و انتشار</span>
-              <button id="btnExportJson" class="btn gray sm">خروجی JSON</button>
+              <span>🛡️ پنل مدیریت</span>
+              <button id="btnAdminLockToggle" class="btn gray sm hidden">قفل کردن پنل</button>
             </h2>
-            <label>Project URL</label>
-            <input id="supaUrlInput" class="ltr" type="text" value="https://ykprendxeerydfocmfso.supabase.co" />
-            <label>Anon Key</label>
-            <input id="supaKeyInput" class="ltr" type="text" placeholder="کلید anon با شروع eyJ..." />
-            <div class="btn-row" style="margin-bottom:10px;">
-              <button id="btnSaveSupaCfg" class="btn green">ذخیره و Sync</button>
-              <button id="btnPullSupaCfg" class="btn">Pull ابری</button>
+
+            <div id="adminLoginBox">
+              <div class="item-sub" style="margin-bottom:10px;">برای دسترسی به تنظیمات دیتابیس، بکاپ و ابزار مدیریت، رمز عبور ادمین را وارد کن.</div>
+              <label>رمز پنل مدیریت</label>
+              <input id="adminPassInput" class="ltr" type="password" placeholder="••••••••" />
+              <button id="btnAdminUnlock" class="btn purple">ورود به پنل مدیریت</button>
             </div>
-            <div id="sysLogBox" class="console-log">Ready for release.</div>
+
+            <div id="adminPanelContent" class="hidden">
+              <div class="item-sub" style="margin-bottom:10px; color:#34d399;">دسترسی مدیریت باز شد ✓</div>
+              <label>Project URL</label>
+              <input id="supaUrlInput" class="ltr" type="text" value="https://ykprendxeerydfocmfso.supabase.co" />
+              <label>Anon Key</label>
+              <input id="supaKeyInput" class="ltr" type="text" placeholder="کلید anon با شروع eyJ..." />
+              <div class="btn-row" style="margin-bottom:10px;">
+                <button id="btnSaveSupaCfg" class="btn green">ذخیره و Sync</button>
+                <button id="btnPullSupaCfg" class="btn">Pull ابری</button>
+                <button id="btnExportJson" class="btn gray">خروجی JSON</button>
+              </div>
+              <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />
+
+              <h3 style="margin:0 0 8px; font-size:13px; font-weight:900; color:#fdba74;">✏️ ویرایش کاستوم‌ها</h3>
+              <label>انتخاب کاستوم برای ویرایش</label>
+              <select id="adminEditCustomSelect"></select>
+              <label>عنوان کاستوم</label>
+              <input id="adminEditCustomTitle" type="text" placeholder="عنوان جدید کاستوم" />
+              <div class="g2">
+                <div>
+                  <label>حالت</label>
+                  <select id="adminEditCustomMode">
+                    <option value="Battle Royale">Battle Royale</option>
+                    <option value="Multiplayer">Multiplayer</option>
+                  </select>
+                </div>
+                <div>
+                  <label>روز برگزاری</label>
+                  <input id="adminEditCustomDay" type="text" placeholder="یکشنبه / امروز" />
+                </div>
+              </div>
+              <label>ساعت و ظرفیت</label>
+              <input id="adminEditCustomMeta" type="text" placeholder="17:30 | 10 از 40 نفر عضو شده" />
+              <label>ورودی و جایزه</label>
+              <input id="adminEditCustomPrize" type="text" placeholder="ورودی ۴۱٬۹۰۰ | هر کیل = ۱۰ هزار" />
+              <div class="btn-row" style="margin-bottom:12px;">
+                <button id="btnAdminSaveCustom" class="btn green">ذخیره تغییرات کاستوم</button>
+                <button id="btnAdminDeleteCustom" class="btn red">حذف کاستوم</button>
+              </div>
+
+              <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />
+
+              <h3 style="margin:0 0 8px; font-size:13px; font-weight:900; color:#67e8f9;">🏆 تنظیم امتیاز لیدربورد کاربران</h3>
+              <div class="g2">
+                <div>
+                  <label>انتخاب کاربر</label>
+                  <select id="adminScoreUserSelect"></select>
+                </div>
+                <div>
+                  <label>مقدار امتیاز</label>
+                  <input id="adminScoreInput" class="ltr" type="number" value="10" />
+                </div>
+              </div>
+              <div class="btn-row" style="margin-bottom:10px;">
+                <button id="btnAdminScoreSet" class="btn purple">تنظیم دقیق امتیاز</button>
+                <button id="btnAdminScorePlus" class="btn green">+ افزودن</button>
+                <button id="btnAdminScoreMinus" class="btn red">- کسر</button>
+              </div>
+              <div id="adminScoreList" class="list-col" style="margin-bottom:12px;"></div>
+
+              <div id="sysLogBox" class="console-log">Admin panel unlocked.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1099,6 +1160,9 @@
   </nav>
 
   <script>
+    const SUPA_URL_DEFAULT = 'https://ykprendxeerydfocmfso.supabase.co';
+    const SUPA_KEY_DEFAULT = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrcHJlbmR4ZWVyeWRmb2NtZnNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjE4MzgsImV4cCI6MjExMzMzNzgzOH0.hmDFln1y29z1cdavco2oafGN85CNsk0kUllrNMUc3BI';
+    const ADMIN_PASS = 'borna123H';
     const CFG_STORE = 'th_final_cfg_v1';
     const DATA_STORE = 'th_final_data_v1';
 
@@ -1138,9 +1202,11 @@
     }
 
     function logMsg(m) {
+      const box = $('sysLogBox');
+      if (!box) return;
       const t = new Date().toLocaleTimeString('en-US', { hour12: false });
-      $('sysLogBox').textContent = `${t} | ${m}
-` + $('sysLogBox').textContent;
+      box.textContent = `${t} | ${m}
+` + box.textContent;
     }
 
     function esc(s) {
@@ -1204,22 +1270,33 @@
       } catch (e) { logMsg('Local load err: ' + e.message); }
     }
 
-    function loadCfg() {
+    function getActiveSupaCfg() {
+      let url = SUPA_URL_DEFAULT;
+      let key = SUPA_KEY_DEFAULT;
       try {
         const r = localStorage.getItem(CFG_STORE);
         if (r) {
           const c = JSON.parse(r);
-          if (c.url) $('supaUrlInput').value = c.url;
-          if (c.key) $('supaKeyInput').value = c.key;
+          if (c.url) url = c.url;
+          if (c.key) key = c.key;
         }
       } catch (e) {}
+      return {
+        url: String(url || '').trim().replace(/\/+$/, ''),
+        key: String(key || '').replace(/\s+/g, '').trim()
+      };
+    }
+
+    function loadCfg() {
+      const c = getActiveSupaCfg();
+      if ($('supaUrlInput')) $('supaUrlInput').value = c.url;
+      if ($('supaKeyInput')) $('supaKeyInput').value = c.key;
     }
 
     function getClient() {
-      const url = $('supaUrlInput').value.trim().replace(/\/+$/, '');
-      const key = $('supaKeyInput').value.replace(/\s+/g, '').trim();
-      if (!url || !key || !window.supabase) return null;
-      return window.supabase.createClient(url, key);
+      const c = getActiveSupaCfg();
+      if (!c.url || !c.key || !window.supabase) return null;
+      return window.supabase.createClient(c.url, c.key);
     }
 
     async function syncState() {
@@ -1391,7 +1468,84 @@
           </div>
         `).join('')
         : '<div class="item-sub">کاربری ثبت نشده است.</div>';
+
+      // Populate Admin Edit Custom selector & fields
+      const acSel = $('adminEditCustomSelect');
+      if (acSel) {
+        const prevAc = acSel.value;
+        acSel.innerHTML = store.customs.length
+          ? store.customs.map(c => `<option value="${esc(c.id)}">${esc(c.title)} (${esc(c.mode)})</option>`).join('')
+          : '<option value="">کاستومی موجود نیست</option>';
+        if (prevAc && store.customs.some(c => String(c.id) === String(prevAc))) {
+          acSel.value = prevAc;
+        }
+        fillAdminCustomForm(acSel.value);
+      }
+
+      // Populate Admin Score User selector & sorted list
+      const asSel = $('adminScoreUserSelect');
+      if (asSel) {
+        const prevAs = asSel.value;
+        asSel.innerHTML = store.users.length
+          ? store.users.map(x => `<option value="${esc(x.uid)}">${esc(x.gameNickname || x.username)} (${esc(x.uid)}) — امتیاز: ${Number(x.score) || 0}</option>`).join('')
+          : '<option value="">کاربری نیست</option>';
+        if (prevAs && store.users.some(x => x.uid === prevAs)) {
+          asSel.value = prevAs;
+        }
+      }
+
+      const asList = $('adminScoreList');
+      if (asList) {
+        const sortedUsers = [...store.users].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+        asList.innerHTML = sortedUsers.length
+          ? sortedUsers.map((x, idx) => `
+            <div class="item-card">
+              <div>
+                <strong style="font-size:12px;">${idx + 1}. ${esc(x.gameNickname || x.username)}</strong>
+                <span style="color:#67e8f9; font-family:monospace; font-size:11px;">[${esc(x.uid)}]</span>
+                <div class="item-sub">امتیاز فعلی: <strong style="color:#fbbf24;">${Number(x.score) || 0}</strong></div>
+              </div>
+              <div class="btn-row" style="flex:0 0 auto;">
+                <button class="btn green sm" onclick="adjustScore('${esc(x.uid)}', 10)">+10</button>
+                <button class="btn gray sm" onclick="adjustScore('${esc(x.uid)}', -10)">-10</button>
+              </div>
+            </div>
+          `).join('')
+          : '<div class="item-sub">هنوز کاربری برای امتیازدهی ثبت نشده است.</div>';
+      }
     }
+
+    function fillAdminCustomForm(id) {
+      const c = store.customs.find(x => String(x.id) === String(id));
+      if (!c) {
+        if ($('adminEditCustomTitle')) $('adminEditCustomTitle').value = '';
+        if ($('adminEditCustomDay')) $('adminEditCustomDay').value = '';
+        if ($('adminEditCustomMeta')) $('adminEditCustomMeta').value = '';
+        if ($('adminEditCustomPrize')) $('adminEditCustomPrize').value = '';
+        return;
+      }
+      if ($('adminEditCustomTitle')) $('adminEditCustomTitle').value = c.title || '';
+      if ($('adminEditCustomMode')) $('adminEditCustomMode').value = c.mode || 'Battle Royale';
+      if ($('adminEditCustomDay')) $('adminEditCustomDay').value = c.day || '';
+      if ($('adminEditCustomMeta')) $('adminEditCustomMeta').value = c.meta || '';
+      if ($('adminEditCustomPrize')) $('adminEditCustomPrize').value = c.prize || '';
+    }
+
+    function adjustScore(uid, delta, exact = false) {
+      const u = store.users.find(x => x.uid === uid);
+      if (!u) return;
+      if (exact) {
+        u.score = Math.max(0, Number(delta) || 0);
+      } else {
+        u.score = Math.max(0, (Number(u.score) || 0) + Number(delta || 0));
+      }
+      if (store.currentUser && store.currentUser.uid === uid) {
+        store.currentUser.score = u.score;
+      }
+      toast('امتیاز کاربر بروزرسانی شد');
+      syncState();
+    }
+    window.adjustScore = adjustScore;
 
     window.toggleJoin = idx => {
       if (!store.customs[idx]) return;
@@ -1533,6 +1687,29 @@
       a.click();
     });
 
+
+    $('btnAdminUnlock').addEventListener('click', () => {
+      const pass = $('adminPassInput').value;
+      if (pass !== ADMIN_PASS) {
+        toast('رمز مدیریت اشتباه است');
+        $('adminPassInput').value = '';
+        return;
+      }
+      loadCfg();
+      $('adminLoginBox').classList.add('hidden');
+      $('adminPanelContent').classList.remove('hidden');
+      $('btnAdminLockToggle').classList.remove('hidden');
+      $('adminPassInput').value = '';
+      toast('به پنل مدیریت خوش آمدی');
+    });
+
+    $('btnAdminLockToggle').addEventListener('click', () => {
+      $('adminPanelContent').classList.add('hidden');
+      $('btnAdminLockToggle').classList.add('hidden');
+      $('adminLoginBox').classList.remove('hidden');
+      toast('پنل مدیریت قفل شد');
+    });
+
     $('btnSaveSupaCfg').addEventListener('click', () => {
       localStorage.setItem(CFG_STORE, JSON.stringify({
         url: $('supaUrlInput').value.trim().replace(/\/+$/, ''),
@@ -1541,7 +1718,54 @@
       toast('تنظیمات ذخیره شد');
       syncState();
     });
+
     $('btnPullSupaCfg').addEventListener('click', pullState);
+
+    $('adminEditCustomSelect').addEventListener('change', (e) => {
+      fillAdminCustomForm(e.target.value);
+    });
+
+    $('btnAdminSaveCustom').addEventListener('click', () => {
+      const id = $('adminEditCustomSelect').value;
+      const c = store.customs.find(x => String(x.id) === String(id));
+      if (!c) { toast('کاستومی انتخاب نشده است'); return; }
+      const newTitle = $('adminEditCustomTitle').value.trim();
+      if (!newTitle) { toast('عنوان کاستوم نمی‌تواند خالی باشد'); return; }
+      c.title = newTitle;
+      c.mode = $('adminEditCustomMode').value;
+      c.day = $('adminEditCustomDay').value.trim() || c.day || 'امروز';
+      c.meta = $('adminEditCustomMeta').value.trim() || c.meta || '';
+      c.prize = $('adminEditCustomPrize').value.trim() || c.prize || '';
+      toast('تغییرات کاستوم ذخیره شد');
+      syncState();
+    });
+
+    $('btnAdminDeleteCustom').addEventListener('click', () => {
+      const id = $('adminEditCustomSelect').value;
+      const idx = store.customs.findIndex(x => String(x.id) === String(id));
+      if (idx === -1) return;
+      store.customs.splice(idx, 1);
+      toast('کاستوم حذف شد');
+      syncState();
+    });
+
+    $('btnAdminScoreSet').addEventListener('click', () => {
+      const uid = $('adminScoreUserSelect').value;
+      if (!uid) return;
+      adjustScore(uid, Number($('adminScoreInput').value) || 0, true);
+    });
+
+    $('btnAdminScorePlus').addEventListener('click', () => {
+      const uid = $('adminScoreUserSelect').value;
+      if (!uid) return;
+      adjustScore(uid, Math.abs(Number($('adminScoreInput').value) || 0), false);
+    });
+
+    $('btnAdminScoreMinus').addEventListener('click', () => {
+      const uid = $('adminScoreUserSelect').value;
+      if (!uid) return;
+      adjustScore(uid, -Math.abs(Number($('adminScoreInput').value) || 0), false);
+    });
 
     loadCfg();
     loadLocal();
