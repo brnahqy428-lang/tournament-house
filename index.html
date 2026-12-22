@@ -3,973 +3,1109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOURNAMENT HOUSE - کاستوم و تورنومنت گیمینگ</title>
+  <title>TOURNAMENT HOUSE | Esports & Custom Arena</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070709;
-      --bg-glow: radial-gradient(circle at 50% 8%, rgba(255, 138, 0, 0.16), transparent 58%);
-      --surface: #121216;
-      --surface-2: #19191f;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-orange: rgba(255, 138, 0, 0.45);
-      --text: #ffffff;
-      --muted: #9ca3af;
-      --orange: #ff8a00;
-      --orange-2: #ff6a00;
-      --purple: #7c3aed;
-      --purple-2: #6d28d9;
-      --green: #10b981;
-      --red: #ef4444;
+      --bg-void: #050508;
+      --bg-elevated: #0c0d12;
+      --bg-card: rgba(18, 19, 27, 0.80);
+      --bg-card-solid: #13151f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(255, 122, 0, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-amber: #ff7a00;
+      --accent-amber-bright: #ffa033;
+      --accent-violet: #7c3aed;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --shadow-amber: 0 0 32px rgba(255, 122, 0, 0.22);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.65);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
     }
 
     * {
       box-sizing: border-box;
-      font-family: Tahoma, system-ui, -apple-system, sans-serif;
+      font-family: 'Vazirmatn', 'Rajdhani', Tahoma, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      background: var(--bg);
-      background-image: var(--bg-glow);
-      color: var(--text);
+      padding: 0;
       min-height: 100vh;
-      padding-bottom: 92px;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
       overflow-x: hidden;
     }
 
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px 14px 24px;
+    .arena-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -5%, rgba(255, 122, 0, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 85% 25%, rgba(124, 58, 237, 0.14), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 15% 75%, rgba(6, 182, 212, 0.09), transparent 60%),
+        var(--bg-void);
     }
 
-    /* هدر بالای صفحه مشابه عکس اول */
-    .top-bar {
+    .arena-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 85%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 104px;
+    }
+
+    /* هدر شیشه‌ای زنده */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(12, 13, 18, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
     }
 
-    .top-left-group {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff9900, #ff4500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: #fff;
+      box-shadow: 0 0 22px rgba(255, 122, 0, 0.45);
+      position: relative;
+    }
+
+    .brand-title {
+      font-family: 'Rajdhani', 'Vazirmatn', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--accent-amber-bright);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    .live-dot.warn {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+
+    .live-dot.err {
+      background: var(--accent-rose);
+      box-shadow: 0 0 8px var(--accent-rose);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .wallet-pill {
+    .wallet-chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: bold;
+      background: linear-gradient(135deg, rgba(255, 138, 0, 0.16), rgba(124, 58, 237, 0.14));
+      border: 1px solid rgba(255, 138, 0, 0.35);
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
       cursor: pointer;
     }
 
-    .coin-dot {
+    .coin-badge {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #fbbf24, #ff8a00);
-      color: #111;
+      background: linear-gradient(135deg, #fde047, #ff7a00);
+      color: #09090b;
       font-size: 11px;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
     }
 
-    .brand-mark {
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 16px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
       cursor: pointer;
     }
 
-    .brand-m {
-      width: 38px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #ff9900, #ea580c);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(255, 138, 0, 0.35);
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
-    /* بنر اصلی اطلاعیه */
-    .hero-banner {
+    @media (min-width: 860px) {
+      .main-grid.home-layout {
+        grid-template-columns: 1.55fr 0.95fr;
+        align-items: start;
+      }
+      .main-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* هیرو بنر */
+    .hero-showcase {
       position: relative;
-      border-radius: 18px;
+      border-radius: var(--radius-xl);
+      padding: 22px 20px;
       overflow: hidden;
-      min-height: 176px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 138, 0, 0.28);
       background:
-        linear-gradient(90deg, rgba(10, 14, 24, 0.88) 0%, rgba(10, 14, 24, 0.52) 50%, rgba(10, 14, 24, 0.88) 100%),
-        linear-gradient(135deg, #1d4ed8 0%, #0f172a 45%, #7c2d12 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
+        linear-gradient(125deg, rgba(255, 122, 0, 0.22) 0%, rgba(124, 58, 237, 0.18) 52%, rgba(9, 11, 18, 0.94) 100%),
+        var(--bg-card-solid);
+      box-shadow: var(--shadow-card), var(--shadow-amber);
       margin-bottom: 18px;
       cursor: pointer;
     }
 
-    .hero-badge-icon {
+    .hero-showcase::before {
+      content: 'ARENA';
       position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      display: flex;
+      left: -12px;
+      bottom: -24px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 96px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-
-    .banner-glass-box {
-      background: rgba(17, 24, 39, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(110, 231, 183, 0.35);
-      border-radius: 14px;
-      padding: 12px 16px;
-      max-width: 92%;
-    }
-
-    .banner-title {
-      font-size: 14px;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 122, 0, 0.18);
+      border: 1px solid rgba(255, 122, 0, 0.4);
+      color: #fdba74;
+      font-size: 11px;
       font-weight: 800;
-      color: #fff;
-      line-height: 1.65;
+      margin-bottom: 10px;
     }
 
-    .banner-sub {
-      font-size: 12px;
-      color: #6ee7b7;
-      margin-top: 4px;
-      font-weight: bold;
+    .hero-h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.35;
     }
 
-    /* ردیف آیکون‌های دایره‌ای نارنجی */
-    .quick-row {
-      display: flex;
-      justify-content: space-between;
+    .hero-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+    }
+
+    .metric-box {
+      background: rgba(5, 5, 8, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: 'Rajdhani', 'Vazirmatn', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-amber-bright);
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* نوار میانبرهای نئونی */
+    .quick-strip {
+      display: flex;
+      gap: 12px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
+      padding: 4px 2px 10px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
-    .quick-row::-webkit-scrollbar { display: none; }
+    .quick-strip::-webkit-scrollbar { display: none; }
 
-    .quick-item {
-      min-width: 72px;
+    .quick-action {
+      min-width: 74px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .quick-ring {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(135deg, #ffaa00, #ff5e00);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 16px rgba(255, 120, 0, 0.25);
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--accent-amber-bright), var(--accent-violet));
+      box-shadow: 0 8px 20px rgba(255, 122, 0, 0.2);
     }
 
-    .quick-inner {
+    .quick-core {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
-      background: #141419;
+      border-radius: 18px;
+      background: #10121a;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 22px;
     }
 
-    .quick-label {
+    .quick-name {
       font-size: 11px;
-      color: #e5e7eb;
-      font-weight: bold;
-      text-align: center;
+      font-weight: 700;
+      color: #e2e8f0;
       white-space: nowrap;
     }
 
-    /* سوییچ دوگانه بتل رویال / مولتی پلیر */
-    .mode-switch {
+    .mode-segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      padding: 5px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 17, 25, 0.9);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
     }
 
-    .mode-btn {
-      padding: 12px;
+    .mode-seg-btn {
+      padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #17171c;
-      color: #d1d5db;
-      font-size: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .mode-btn.active {
-      background: linear-gradient(135deg, #ff9500, #ff6a00);
+    .mode-seg-btn.active {
+      background: linear-gradient(135deg, #ff8c00, #ff5500);
       color: #fff;
-      border-color: transparent;
       box-shadow: 0 6px 20px rgba(255, 122, 0, 0.35);
     }
 
-    .section-heading {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 12px;
-      color: #fff;
-    }
-
-    /* کارت کاستوم / تورنومنت مشابه پایین عکس اول */
-    .custom-card {
-      background: #131317;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .custom-banner {
-      height: 148px;
-      background:
-        linear-gradient(180deg, rgba(10, 15, 25, 0.15) 0%, rgba(19, 19, 23, 0.96) 100%),
-        linear-gradient(135deg, #0f766e 0%, #1e1b4b 55%, #090d16 100%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 12px 14px;
-      position: relative;
-    }
-
-    .custom-tag-badge {
-      background: rgba(255, 138, 0, 0.18);
-      border: 1px solid rgba(255, 138, 0, 0.45);
-      color: #fdba74;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .custom-body {
-      padding: 12px 14px 14px;
-    }
-
-    .custom-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .custom-meta-line {
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-      color: #d1d5db;
-      margin-bottom: 8px;
-    }
-
-    .custom-prize-line {
-      font-size: 12px;
-      color: #fbbf24;
-      font-weight: bold;
       margin-bottom: 12px;
     }
 
-    .custom-footer {
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      color: var(--accent-amber-bright);
+      background: rgba(255, 122, 0, 0.12);
+      border: 1px solid rgba(255, 122, 0, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* کارت تورنومنت / کاستوم */
+    .tournament-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .t-cover {
+      height: 148px;
+      padding: 14px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      background:
+        linear-gradient(180deg, rgba(10, 12, 20, 0.15) 0%, rgba(18, 19, 27, 0.96) 100%),
+        linear-gradient(135deg, #0e7490 0%, #4c1d95 55%, #11131d 100%);
     }
 
-    .day-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: bold;
+    .t-top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
-    .join-btn {
-      flex: 1;
-      max-width: 230px;
-      padding: 10px 14px;
-      border-radius: 10px;
+    .t-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(5, 5, 8, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    .t-badge.vip {
+      background: rgba(255, 122, 0, 0.24);
+      border-color: rgba(255, 122, 0, 0.55);
+      color: #fed7aa;
+    }
+
+    .t-body { padding: 14px 16px 16px; }
+    .t-title { font-size: 16px; font-weight: 900; margin-bottom: 8px; direction: ltr; text-align: right; }
+    .t-meta { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; }
+    .t-prize { font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 14px; }
+    .t-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .t-day { font-size: 12px; color: var(--text-secondary); font-weight: 700; }
+
+    .cta-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
       border: none;
-      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
       color: #fff;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .join-btn.joined {
+    .cta-btn.joined {
       background: linear-gradient(135deg, #059669, #10b981);
     }
 
-    /* صفحه پروفایل مشابه عکس دوم */
-    .profile-hero {
-      text-align: center;
-      padding: 12px 0 18px;
+    /* پنل‌های شیشه‌ای */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
     }
 
-    .avatar-frame {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 10px;
-      border-radius: 14px;
-      padding: 3px;
-      background: linear-gradient(135deg, #2dd4bf, #ff8a00);
-      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.25);
-    }
-
-    .avatar-box {
-      width: 100%;
-      height: 100%;
-      border-radius: 11px;
-      background: #18181f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 15px;
       font-weight: 900;
-    }
-
-    .profile-ign {
-      font-size: 18px;
-      font-weight: 900;
-      margin-bottom: 4px;
-      direction: ltr;
-    }
-
-    .profile-uid-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .stats-card {
-      background: #17171c;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .stat-col {
-      text-align: center;
-    }
-
-    .stat-col-title {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .stat-col-val {
-      font-size: 18px;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .stat-divider {
-      width: 1px;
-      height: 34px;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .medals-strip {
-      background: #15151a;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .medal-slot {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      opacity: 0.35;
-    }
-
-    .medal-slot.active {
-      opacity: 1;
-      background: rgba(255, 138, 0, 0.16);
-      border: 1px solid rgba(255, 138, 0, 0.45);
-    }
-
-    .menu-list {
-      background: #131317;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .menu-row {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 14px 16px;
-      color: #f3f4f6;
-      font-size: 14px;
-      font-weight: bold;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
-      text-align: right;
-    }
-
-    .menu-row:last-child { border-bottom: none; }
-    .menu-row.danger-text { color: #f87171; }
-
-    .menu-row-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-arrow {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    /* کارت‌های ابزار و مدیریت */
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
     label {
       display: block;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--text-secondary);
       margin-bottom: 5px;
+      font-weight: 700;
     }
 
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b0b0e;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 7, 11, 0.78);
       color: #fff;
       font-size: 13px;
       margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-amber);
     }
 
     .ltr { direction: ltr; text-align: left; }
-
-    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 440px) { .g2, .g3 { grid-template-columns: 1fr; } }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .g2, .g3 { grid-template-columns: 1fr; } }
 
     .btn {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
       border: none;
-      background: var(--orange);
+      background: linear-gradient(135deg, #ff8a00, #ea580c);
       color: #fff;
-      font-weight: 800;
       font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .btn.purple { background: var(--purple); }
-    .btn.green { background: var(--green); }
-    .btn.red { background: var(--red); }
-    .btn.gray { background: #374151; }
-    .btn.sm {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 11px;
-      border-radius: 8px;
-    }
+    .btn.purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .btn.green { background: linear-gradient(135deg, #059669, #10b981); }
+    .btn.red { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .btn.gray { background: #272a36; border: 1px solid var(--border-subtle); }
+    .btn.sm { width: auto; padding: 6px 11px; font-size: 11px; border-radius: 9px; }
 
-    .btn-flex { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-flex > .btn { flex: 1; min-width: 90px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row > .btn { flex: 1; min-width: 90px; }
 
-    .chat-feed {
-      max-height: 270px;
+    /* چت */
+    .chat-stream {
+      max-height: 290px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      padding: 10px;
+      border-radius: var(--radius-lg);
+      background: rgba(6, 7, 11, 0.72);
+      border: 1px solid var(--border-subtle);
       margin-bottom: 12px;
-      padding: 8px;
-      background: #0b0b0e;
-      border-radius: 12px;
-      border: 1px solid var(--border);
     }
 
-    .msg-bubble {
-      background: #17171f;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .chat-item {
+      background: rgba(23, 25, 36, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 12px;
-      padding: 9px 11px;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
     }
 
-    .list-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .list-col { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 
-    .mini-row {
-      background: #0b0b0e;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .item-card {
+      background: rgba(6, 7, 11, 0.68);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .mini-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
+    .item-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+    /* پروفایل */
+    .profile-banner-card {
+      text-align: center;
+      padding: 20px 16px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 122, 0, 0.2), transparent 65%),
+        var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
     }
 
-    .log-box {
-      background: #09090b;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px;
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      border-radius: 24px;
+      padding: 3px;
+      background: linear-gradient(135deg, #22d3ee, #ff7a00, #a855f7);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      background: #10121b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      background: rgba(6, 7, 11, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .stat-box { text-align: center; }
+    .stat-label { font-size: 11px; color: var(--text-secondary); }
+    .stat-num { font-family: 'Rajdhani', 'Vazirmatn', sans-serif; font-size: 19px; font-weight: 700; margin-top: 2px; }
+    .stat-line { width: 1px; height: 32px; background: var(--border-subtle); }
+
+    .medals-row {
+      display: flex;
+      justify-content: space-around;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background: rgba(6, 7, 11, 0.65);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .medal-tile {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      opacity: 0.3;
+    }
+
+    .medal-tile.unlocked {
+      opacity: 1;
+      background: rgba(255, 122, 0, 0.16);
+      border: 1px solid rgba(255, 122, 0, 0.45);
+    }
+
+    .action-menu {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .action-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 14px 16px;
+      color: #f1f5f9;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .action-item:last-child { border-bottom: none; }
+    .action-item.danger { color: #fda4af; }
+
+    .console-log {
+      background: #050609;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       direction: ltr;
       text-align: left;
-      max-height: 140px;
+      max-height: 150px;
       overflow-y: auto;
       white-space: pre-wrap;
-      color: #d1d5db;
+      color: #cbd5e1;
     }
 
-    /* نوار ناوبری پایین مشابه عکس‌ها (خانه / پروفایل) */
-    .bottom-nav {
+    /* داک شناور */
+    .floating-dock {
       position: fixed;
-      bottom: 0;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(14, 14, 18, 0.94);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(13, 15, 22, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 6px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 8px 0 10px;
-      z-index: 40;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      z-index: 45;
     }
 
-    .nav-btn {
-      background: transparent;
+    .dock-btn {
       border: none;
-      color: #6b7280;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 10px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 800;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 6px;
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: #ffffff;
+    .dock-btn.active {
+      background: linear-gradient(135deg, rgba(255, 138, 0, 0.25), rgba(124, 58, 237, 0.25));
+      color: #fff;
+      border: 1px solid rgba(255, 138, 0, 0.35);
     }
 
-    .nav-ico {
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    /* مودال */
-    .modal-backdrop {
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 70;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
-      max-width: 430px;
-      background: #16161c;
-      border: 1px solid rgba(255, 138, 0, 0.35);
-      border-radius: 18px;
-      padding: 16px;
-      max-height: 85vh;
+      max-width: 460px;
+      background: #12141e;
+      border: 1px solid rgba(255, 138, 0, 0.38);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      max-height: 84vh;
       overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 90;
     }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- هدر مشترک بالای صفحه -->
-    <header class="top-bar">
-      <div class="top-left-group">
-        <button id="notifBtn" class="icon-btn" title="اطلاعیه‌ها">🔔</button>
-        <div id="topWalletBtn" class="wallet-pill" title="کیف پول">
-          <span id="topWalletText">0 تومان</span>
-          <span class="coin-dot">S</span>
+  <div class="arena-bg"></div>
+  <div class="arena-grid"></div>
+  <div id="toastBox" class="toast hidden"></div>
+
+  <div class="container">
+    <!-- هدر شیشه‌ای زنده -->
+    <header class="topbar">
+      <div class="brand" onclick="goTab('home')">
+        <div class="brand-emblem">TH</div>
+        <div>
+          <div class="brand-title">TOURNAMENT HOUSE</div>
+          <div class="brand-sub">
+            <span id="cloudDot" class="live-dot warn"></span>
+            <span id="cloudStatusText">آماده اتصال ابری</span>
+          </div>
         </div>
-        <button id="topAddBtn" class="icon-btn" title="ساخت کاستوم / ورود">+</button>
       </div>
 
-      <div id="brandHomeBtn" class="brand-mark">
-        <span style="font-size:12px; font-weight:800; color:#fdba74;">TOURNAMENT</span>
-        <span class="brand-m">M</span>
+      <div class="topbar-actions">
+        <div class="wallet-chip" onclick="goTab('arena')" title="کیف پول">
+          <span id="headerWalletVal">0 تومان</span>
+          <span class="coin-badge">S</span>
+        </div>
+        <button class="icon-circle-btn" onclick="goTab('arena')" title="ساخت کاستوم و چت">+</button>
       </div>
     </header>
 
-    <!-- صفحه اصلی: خانه (تورنومنت و کاستوم‌ها) -->
-    <section id="viewHome" class="page-view">
-      <div id="mainHeroBanner" class="hero-banner">
-        <div class="hero-badge-icon">💠</div>
-        <div class="banner-glass-box">
-          <div id="heroBannerText" class="banner-title">«برای دریافت اخبار و اطلاع رسانی‌های تورنومنت هاوس وارد چت و اطلاعیه شوید»</div>
-          <div class="banner-sub">(برای مشاهده چت و اطلاعیه کلیک کنید)</div>
-        </div>
-      </div>
-
-      <!-- میانبرهای دایره‌ای نارنجی -->
-      <div class="quick-row">
-        <div class="quick-item" data-quick="leaderboard">
-          <div class="quick-ring"><div class="quick-inner">🏆</div></div>
-          <span class="quick-label">لیدر برد</span>
-        </div>
-        <div class="quick-item" data-quick="rules">
-          <div class="quick-ring"><div class="quick-inner">📜</div></div>
-          <span class="quick-label">قوانین</span>
-        </div>
-        <div class="quick-item" data-quick="openapp">
-          <div class="quick-ring"><div class="quick-inner">⚡</div></div>
-          <span class="quick-label">اوپن کاپ</span>
-        </div>
-        <div class="quick-item" data-quick="guide">
-          <div class="quick-ring"><div class="quick-inner">🎮</div></div>
-          <span class="quick-label">آموزش ثبت</span>
-        </div>
-        <div class="quick-item" data-quick="chat">
-          <div class="quick-ring"><div class="quick-inner">💬</div></div>
-          <span class="quick-label">چت و روم</span>
-        </div>
-      </div>
-
-      <!-- سوییچ بتل رویال / مولتی پلیر -->
-      <div class="mode-switch">
-        <button id="modeBrBtn" class="mode-btn active" data-mode="Battle Royale">بتل رویال</button>
-        <button id="modeMpBtn" class="mode-btn" data-mode="Multiplayer">مولتی پلیر</button>
-      </div>
-
-      <h2 id="feedSectionTitle" class="section-heading">بتل کیلی / تورنومنت‌ها</h2>
-      <div id="customCardsFeed"></div>
-    </section>
-
-    <!-- صفحه پروفایل (مشابه عکس دوم) -->
-    <section id="viewProfile" class="page-view hidden">
-      <div class="profile-hero">
-        <div class="avatar-frame">
-          <div id="profAvatarLetter" class="avatar-box">B</div>
-        </div>
-        <div id="profIgn" class="profile-ign">Guest Player</div>
-        <div id="profSubMeta" class="profile-uid-sub">آیدی: - | UID بازی: - | جنسیت: -</div>
-
-        <div class="stats-card">
-          <div class="stat-col">
-            <div class="stat-col-title">کاستوم‌ها</div>
-            <div id="profCustomCount" class="stat-col-val">0</div>
+    <!-- تب ۱: آرنا / تورنومنت‌ها -->
+    <section id="tabHome" class="tab-view">
+      <div class="main-grid home-layout">
+        <div>
+          <div class="hero-showcase" onclick="goTab('arena')">
+            <div class="hero-pill">⚡ ARENA LIVE • RELEASE READY</div>
+            <h1 class="hero-h1">مسابقات کاستوم، لیدربورد و کیف پول اختصاصی</h1>
+            <p class="hero-desc">
+              در کاستوم‌های بتل رویال و مولتی‌پلیر ثبت‌نام کن، در چت زنده با پلیرها هماهنگ شو و با آیدی اختصاصی <b>TH</b> حساب و موجودی‌ات را مدیریت کن.
+            </p>
+            <div class="hero-metrics">
+              <div class="metric-box">
+                <div id="mCustomsCount" class="metric-val">1</div>
+                <div class="metric-lbl">کاستوم فعال</div>
+              </div>
+              <div class="metric-box">
+                <div id="mPlayersCount" class="metric-val">0</div>
+                <div class="metric-lbl">پلیر ثبت‌شده</div>
+              </div>
+              <div class="metric-box">
+                <div id="mChatCount" class="metric-val">0</div>
+                <div class="metric-lbl">پیام چت</div>
+              </div>
+            </div>
           </div>
-          <div class="stat-divider"></div>
-          <div class="stat-col">
-            <div class="stat-col-title">امتیاز / بردها</div>
-            <div id="profScoreCount" class="stat-col-val">0</div>
+
+          <div class="quick-strip">
+            <div class="quick-action" data-q="leaderboard">
+              <div class="quick-ring"><div class="quick-core">🏆</div></div>
+              <span class="quick-name">لیدربورد</span>
+            </div>
+            <div class="quick-action" data-q="rules">
+              <div class="quick-ring"><div class="quick-core">📜</div></div>
+              <span class="quick-name">قوانین</span>
+            </div>
+            <div class="quick-action" data-q="arena">
+              <div class="quick-ring"><div class="quick-core">💬</div></div>
+              <span class="quick-name">چت زنده</span>
+            </div>
+            <div class="quick-action" data-q="guide">
+              <div class="quick-ring"><div class="quick-core">🎮</div></div>
+              <span class="quick-name">ثبت‌نام</span>
+            </div>
+            <div class="quick-action" data-q="create">
+              <div class="quick-ring"><div class="quick-core">➕</div></div>
+              <span class="quick-name">ساخت کاستوم</span>
+            </div>
           </div>
+
+          <div class="mode-segmented">
+            <button id="segBr" class="mode-seg-btn active" data-mode="Battle Royale">بتل رویال (BR)</button>
+            <button id="segMp" class="mode-seg-btn" data-mode="Multiplayer">مولتی پلیر (MP)</button>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">مسابقات و کاستوم‌ها</h2>
+            <span id="activeModePill" class="section-tag">Battle Royale</span>
+          </div>
+
+          <div id="tournamentsFeed"></div>
         </div>
-      </div>
 
-      <h3 class="section-heading">مدال‌های افتخار</h3>
-      <div class="medals-strip">
-        <div class="medal-slot active" title="عضو جدید">🏅</div>
-        <div class="medal-slot active" title="پلیر فعال">🥇</div>
-        <div class="medal-slot" title="قهرمان">🏆</div>
-        <div class="medal-slot" title="کیل‌مستر">🔥</div>
-        <div class="medal-slot" title="VIP">💎</div>
-      </div>
-
-      <div class="menu-list">
-        <button class="menu-row" data-action="editProfile">
-          <span class="menu-row-right"><span>👤</span><span>ورود و ویرایش اطلاعات (شماره، کد، UID بازی)</span></span>
-          <span class="menu-arrow">&lt;</span>
-        </button>
-        <button class="menu-row" data-action="teamChat">
-          <span class="menu-row-right"><span>💬</span><span>چت عمومی و تشکیل تیم (با دکمه حذف)</span></span>
-          <span class="menu-arrow">&lt;</span>
-        </button>
-        <button class="menu-row" data-action="walletManage">
-          <span class="menu-row-right"><span>💰</span><span>کیف پول و مدیریت موجودی کاربران</span></span>
-          <span class="menu-arrow">&lt;</span>
-        </button>
-        <button class="menu-row" data-action="adminPanel">
-          <span class="menu-row-right"><span>🛠️</span><span>ساخت کاستوم، سفارش‌ها و تنظیمات ابری</span></span>
-          <span class="menu-arrow">&lt;</span>
-        </button>
-        <button class="menu-row" data-action="supportInfo">
-          <span class="menu-row-right"><span>🎧</span><span>پشتیبانی</span></span>
-          <span class="menu-arrow">&lt;</span>
-        </button>
-        <button class="menu-row" data-action="rulesInfo">
-          <span class="menu-row-right"><span>📋</span><span>شرایط و قوانین</span></span>
-          <span class="menu-arrow">&lt;</span>
-        </button>
-        <button class="menu-row danger-text" data-action="logoutUser">
-          <span class="menu-row-right"><span>🚪</span><span>خروج از حساب</span></span>
-          <span class="menu-arrow">&lt;</span>
-        </button>
+        <aside>
+          <div class="glass-panel">
+            <div class="panel-title">
+              <span>💬 چت زنده آرنا</span>
+              <button id="btnClearChatSide" class="btn red sm">حذف همه</button>
+            </div>
+            <div id="sideChatList" class="chat-stream"></div>
+            <div class="g2">
+              <div>
+                <label>نام فرستنده</label>
+                <input id="sideChatName" type="text" placeholder="نام یا اسم بازی" />
+              </div>
+              <div>
+                <label>پیام</label>
+                <input id="sideChatText" type="text" placeholder="پیامت را بنویس..." />
+              </div>
+            </div>
+            <button id="btnSendChatSide" class="btn green">ارسال پیام</button>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- بخش ابزارهای فعال (چت / ورود مرحله‌ای / کیف پول / مدیریت) -->
-    <section id="viewTools" class="page-view hidden">
-      <div class="panel-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h2 style="margin:0;">چت روم و مدیریت پیام‌ها</h2>
-          <button id="clearAllChatBtn" class="btn red sm">حذف همه پیام‌ها</button>
-        </div>
-        <div id="chatBox" class="chat-feed"></div>
-        <div class="g2">
-          <div>
-            <label>نام فرستنده</label>
-            <input id="chatSender" type="text" placeholder="نام یا اسم بازی" />
-          </div>
-          <div>
-            <label>متن پیام</label>
-            <input id="chatInput" type="text" placeholder="پیامت را بنویس..." />
-          </div>
-        </div>
-        <button id="sendChatBtn" class="btn green">ارسال پیام</button>
-      </div>
-
-      <div class="panel-card">
-        <h2>ورود مرحله‌ای کاربر تازه‌وارد (شماره ← کد ← UID بازی، جنسیت، اسم بازی)</h2>
-        <div id="stPhone">
-          <label>شماره موبایل</label>
-          <input id="inpPhone" class="ltr" type="tel" placeholder="09123456789" />
-          <button id="btnSendOtp" class="btn">ادامه و ارسال کد فعالسازی</button>
-        </div>
-
-        <div id="stOtp" class="hidden">
-          <div class="mini-row" style="margin-bottom:10px;">
-            <div>کد فعالسازی: <strong id="lblOtpCode" class="ltr" style="color:#fbbf24;">------</strong></div>
-            <button id="btnFillOtp" class="btn gray sm">جایگذاری کد</button>
-          </div>
-          <label>کد فعالسازی ۶ رقمی را وارد کن</label>
-          <input id="inpOtp" class="ltr" type="text" maxlength="6" placeholder="123456" />
-          <div class="btn-flex">
-            <button id="btnVerifyOtp" class="btn green">تایید کد</button>
-            <button id="btnBackPhone" class="btn gray">تغییر شماره</button>
-          </div>
-        </div>
-
-        <div id="stProfile" class="hidden">
-          <div class="g3">
-            <div>
-              <label>UID عددی اکانت بازی</label>
-              <input id="inpGameUid" class="ltr" type="text" inputmode="numeric" placeholder="6849201736281948161" />
+    <!-- تب ۲: پنل، ورود مرحله‌ای، کاستوم، کیف پول و دیتابیس -->
+    <section id="tabArena" class="tab-view hidden">
+      <div class="main-grid two-col">
+        <div>
+          <div class="glass-panel">
+            <h2 class="panel-title">🔐 ورود مرحله‌ای کاربر تازه‌وارد</h2>
+            <div id="stepPhoneBox">
+              <label>شماره موبایل</label>
+              <input id="inPhone" class="ltr" type="tel" placeholder="09123456789" />
+              <button id="btnStep1" class="btn">ادامه و ارسال کد فعالسازی</button>
             </div>
-            <div>
-              <label>جنسیت</label>
-              <select id="inpGender">
-                <option value="مرد">مرد</option>
-                <option value="زن">زن</option>
-                <option value="نامشخص">نامشخص</option>
-              </select>
+
+            <div id="stepOtpBox" class="hidden">
+              <div class="item-card" style="margin-bottom:10px;">
+                <div>کد فعالسازی: <strong id="showOtpCode" class="ltr" style="color:#fbbf24;">------</strong></div>
+                <button id="btnAutoFillOtp" class="btn gray sm">جایگذاری کد</button>
+              </div>
+              <label>کد ۶ رقمی را وارد کن</label>
+              <input id="inOtp" class="ltr" type="text" maxlength="6" placeholder="123456" />
+              <div class="btn-row">
+                <button id="btnStep2" class="btn green">تایید کد</button>
+                <button id="btnBackStep1" class="btn gray">تغییر شماره</button>
+              </div>
             </div>
-            <div>
-              <label>اسم اکانت بازی</label>
-              <input id="inpGameNick" type="text" placeholder="WICHT Borna" />
+
+            <div id="stepProfileBox" class="hidden">
+              <div class="g3">
+                <div>
+                  <label>UID عددی اکانت بازی</label>
+                  <input id="inGameUid" class="ltr" type="text" inputmode="numeric" placeholder="6849201736281948161" />
+                </div>
+                <div>
+                  <label>جنسیت</label>
+                  <select id="inGender">
+                    <option value="مرد">مرد</option>
+                    <option value="زن">زن</option>
+                    <option value="نامشخص">نامشخص</option>
+                  </select>
+                </div>
+                <div>
+                  <label>اسم اکانت بازی</label>
+                  <input id="inGameNick" type="text" placeholder="WICHT Borna" />
+                </div>
+              </div>
+              <button id="btnStep3" class="btn green">تکمیل ثبت‌نام و دریافت آیدی TH</button>
             </div>
           </div>
-          <button id="btnSaveProfile" class="btn green">تکمیل ثبت‌نام و دریافت آیدی اختصاصی</button>
-        </div>
-      </div>
 
-      <div class="panel-card">
-        <h2>ساخت کاستوم / تورنومنت جدید</h2>
-        <label>عنوان کاستوم یا تورنومنت</label>
-        <input id="inpCustomTitle" type="text" placeholder="مثلاً: ( اتوریوایو ) ISO duo VIP" />
-        <div class="g3">
-          <div>
-            <label>حالت</label>
-            <select id="inpCustomMode">
-              <option value="Battle Royale">Battle Royale</option>
-              <option value="Multiplayer">Multiplayer</option>
-            </select>
-          </div>
-          <div>
-            <label>ساعت و ظرفیت</label>
-            <input id="inpCustomTime" type="text" placeholder="17:30 | 10 از 40 نفر" />
-          </div>
-          <div>
-            <label>ورودی و جایزه</label>
-            <input id="inpCustomPrize" type="text" placeholder="ورودی ۴۱٬۹۰۰ | هر کیل = ۱۰ هزار" />
-          </div>
-        </div>
-        <button id="btnAddCustom" class="btn purple">ثبت کاستوم در صفحه اصلی</button>
-        <div id="adminCustomList" class="list-stack"></div>
-      </div>
-
-      <div class="panel-card">
-        <h2>کاربران، آیدی اختصاصی و مدیریت کیف پول</h2>
-        <div class="g3">
-          <div>
-            <label>انتخاب کاربر</label>
-            <select id="selWalletUser"></select>
-          </div>
-          <div>
-            <label>مبلغ تغییر کیف پول</label>
-            <input id="inpWalletDelta" class="ltr" type="number" value="1000" />
-          </div>
-          <div>
-            <label>تغییر سریع</label>
-            <div class="btn-flex">
-              <button id="btnWalletAdd" class="btn green sm">+</button>
-              <button id="btnWalletSub" class="btn red sm">-</button>
+          <div class="glass-panel">
+            <h2 class="panel-title">⚔️ ساخت کاستوم / تورنومنت جدید</h2>
+            <label>عنوان کاستوم</label>
+            <input id="inCustomTitle" type="text" placeholder="( اتوریوایو ) ISO duo VIP" />
+            <div class="g3">
+              <div>
+                <label>حالت</label>
+                <select id="inCustomMode">
+                  <option value="Battle Royale">Battle Royale</option>
+                  <option value="Multiplayer">Multiplayer</option>
+                </select>
+              </div>
+              <div>
+                <label>ساعت و ظرفیت</label>
+                <input id="inCustomMeta" type="text" placeholder="17:30 | 10 از 40 نفر" />
+              </div>
+              <div>
+                <label>ورودی و جایزه</label>
+                <input id="inCustomPrize" type="text" placeholder="ورودی ۴۱٬۹۰۰ | هر کیل = ۱۰ هزار" />
+              </div>
             </div>
+            <button id="btnCreateCustom" class="btn purple">ثبت کاستوم</button>
+            <div id="manageCustomsList" class="list-col"></div>
           </div>
         </div>
-        <div id="usersAdminList" class="list-stack"></div>
+
+        <div>
+          <div class="glass-panel">
+            <h2 class="panel-title">💰 کاربران، آیدی TH و کیف پول</h2>
+            <div class="g3">
+              <div>
+                <label>انتخاب کاربر</label>
+                <select id="walletUserSelect"></select>
+              </div>
+              <div>
+                <label>مبلغ تغییر</label>
+                <input id="walletDeltaInput" class="ltr" type="number" value="1000" />
+              </div>
+              <div>
+                <label>عملیات</label>
+                <div class="btn-row">
+                  <button id="btnWalletPlus" class="btn green sm">+</button>
+                  <button id="btnWalletMinus" class="btn red sm">-</button>
+                </div>
+              </div>
+            </div>
+            <div id="usersDirectoryList" class="list-col"></div>
+          </div>
+
+          <div class="glass-panel">
+            <h2 class="panel-title">
+              <span>☁️ تنظیمات Supabase و انتشار</span>
+              <button id="btnExportJson" class="btn gray sm">خروجی JSON</button>
+            </h2>
+            <label>Project URL</label>
+            <input id="supaUrlInput" class="ltr" type="text" value="https://ykprendxeerydfocmfso.supabase.co" />
+            <label>Anon Key</label>
+            <input id="supaKeyInput" class="ltr" type="text" placeholder="کلید anon با شروع eyJ..." />
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button id="btnSaveSupaCfg" class="btn green">ذخیره و Sync</button>
+              <button id="btnPullSupaCfg" class="btn">Pull ابری</button>
+            </div>
+            <div id="sysLogBox" class="console-log">Ready for release.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ۳: پروفایل گیمر -->
+    <section id="tabProfile" class="tab-view hidden">
+      <div class="profile-banner-card">
+        <div class="avatar-ring">
+          <div id="pAvatarChar" class="avatar-inner">G</div>
+        </div>
+        <div id="pDisplayName" style="font-size:19px; font-weight:900; direction:ltr;">Guest Player</div>
+        <div id="pSubInfo" class="item-sub" style="margin-top:4px;">آیدی اختصاصی: - | UID بازی: - | جنسیت: -</div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-label">کاستوم‌ها</div>
+            <div id="pStatCustoms" class="stat-num">0</div>
+          </div>
+          <div class="stat-line"></div>
+          <div class="stat-box">
+            <div class="stat-label">امتیاز / بردها</div>
+            <div id="pStatScore" class="stat-num">0</div>
+          </div>
+        </div>
       </div>
 
-      <div class="panel-card">
-        <h2>اتصال Supabase و لاگ</h2>
-        <label>Project URL</label>
-        <input id="inpSupaUrl" class="ltr" type="text" value="https://ykprendxeerydfocmfso.supabase.co" />
-        <label>Anon Key</label>
-        <input id="inpSupaKey" class="ltr" type="text" placeholder="کلید anon با شروع eyJ..." />
-        <div class="btn-flex" style="margin-bottom:10px;">
-          <button id="btnSaveSupa" class="btn gray">ذخیره و Sync</button>
-          <button id="btnPullSupa" class="btn">Pull ابری</button>
-        </div>
-        <div id="debugLog" class="log-box">Ready.</div>
+      <div class="medals-row">
+        <div class="medal-tile unlocked" title="عضو جدید">🏅</div>
+        <div class="medal-tile unlocked" title="پلیر فعال">🥇</div>
+        <div class="medal-tile" title="قهرمان">🏆</div>
+        <div class="medal-tile" title="کیل‌مستر">🔥</div>
+        <div class="medal-tile" title="VIP">💎</div>
+      </div>
+
+      <div class="action-menu">
+        <button class="action-item" onclick="goTab('arena')">
+          <span>👤 ورود و ویرایش اطلاعات (شماره، کد، UID بازی)</span>
+          <span>&lt;</span>
+        </button>
+        <button class="action-item" onclick="goTab('home')">
+          <span>💬 چت زنده آرنا و مدیریت پیام‌ها</span>
+          <span>&lt;</span>
+        </button>
+        <button class="action-item" onclick="goTab('arena')">
+          <span>💰 کیف پول و مدیریت موجودی کاربران</span>
+          <span>&lt;</span>
+        </button>
+        <button class="action-item" onclick="showModal('قوانین مسابقات', '• رعایت احترام در چت و روم‌ها الزامی است.<br>• وارد کردن UID عددی صحیح اکانت بازی برای ثبت نتایج و جوایز ضروری است.<br>• مدیریت امکان حذف پیام‌ها و تنظیم موجودی کیف پول را دارد.')">
+          <span>📋 شرایط و قوانین</span>
+          <span>&lt;</span>
+        </button>
+        <button id="btnLogoutAcc" class="action-item danger">
+          <span>🚪 خروج از حساب</span>
+          <span>&lt;</span>
+        </button>
       </div>
     </section>
   </div>
 
-  <!-- مودال اطلاعیه / لیدربورد / قوانین -->
-  <div id="infoModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="modalTitle" style="margin:0; font-size:15px;">اطلاعیه</h3>
-        <button id="closeModalBtn" class="btn gray sm">بستن</button>
+  <!-- مودال -->
+  <div id="modalBackdrop" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="modalHeading" style="margin:0; font-size:15px; font-weight:900;">اطلاعیه</h3>
+        <button id="btnCloseModal" class="btn gray sm">بستن</button>
       </div>
-      <div id="modalBody" style="font-size:13px; line-height:1.7; color:#e5e7eb;"></div>
+      <div id="modalContent" style="font-size:13px; line-height:1.75; color:#e2e8f0;"></div>
     </div>
   </div>
 
-  <!-- نوار پایین مشابه عکس‌ها -->
-  <nav class="bottom-nav">
-    <button id="navHomeBtn" class="nav-btn active">
-      <span class="nav-ico">🏠</span>
-      <span>خانه</span>
+  <!-- داک شناور پایین -->
+  <nav class="floating-dock">
+    <button id="dockHome" class="dock-btn active" onclick="goTab('home')">
+      <span>🏠</span>
+      <span>آرنا</span>
     </button>
-    <button id="navProfileBtn" class="nav-btn">
-      <span class="nav-ico">⚙️</span>
+    <button id="dockArena" class="dock-btn" onclick="goTab('arena')">
+      <span>⚡</span>
+      <span>پنل و ورود</span>
+    </button>
+    <button id="dockProfile" class="dock-btn" onclick="goTab('profile')">
+      <span>👤</span>
       <span>پروفایل</span>
     </button>
   </nav>
 
   <script>
-    const SUPA_CFG_KEY = 'th_supa_v1';
-    const APP_DATA_KEY = 'th_dark_tourn_v1';
+    const CFG_STORE = 'th_final_cfg_v1';
+    const DATA_STORE = 'th_final_data_v1';
 
-    let selectedMode = 'Battle Royale';
-    let otpSession = { phone: '', code: '', verified: false };
+    let currentMode = 'Battle Royale';
+    let otpData = { phone: '', code: '', ok: false };
 
-    let db = {
+    let store = {
       users: [],
       messages: [],
       customs: [
@@ -983,68 +1119,79 @@
           joined: false
         }
       ],
-      orders: [],
       currentUser: null,
       updatedAt: null
     };
 
     const $ = id => document.getElementById(id);
 
-    function addLog(msg) {
+    function toast(msg) {
+      const t = $('toastBox');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function setCloudUi(text, stateClass = 'warn') {
+      $('cloudStatusText').textContent = text;
+      $('cloudDot').className = 'live-dot ' + stateClass;
+    }
+
+    function logMsg(m) {
       const t = new Date().toLocaleTimeString('en-US', { hour12: false });
-      $('debugLog').textContent = `${t} | ${msg}
-` + $('debugLog').textContent;
+      $('sysLogBox').textContent = `${t} | ${m}
+` + $('sysLogBox').textContent;
     }
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function genId() {
-      const set = new Set((db.users || []).map(u => u.uid));
-      let code = '';
-      do { code = 'TH-' + Math.floor(100000 + Math.random() * 900000); } while (set.has(code));
-      return code;
+    function genThId() {
+      const used = new Set((store.users || []).map(u => u.uid));
+      let id = '';
+      do { id = 'TH-' + Math.floor(100000 + Math.random() * 900000); } while (used.has(id));
+      return id;
     }
 
-    function openModal(title, html) {
-      $('modalTitle').textContent = title;
-      $('modalBody').innerHTML = html;
-      $('infoModal').classList.remove('hidden');
+    function showModal(title, html) {
+      $('modalHeading').textContent = title;
+      $('modalContent').innerHTML = html;
+      $('modalBackdrop').classList.remove('hidden');
     }
 
-    function switchPage(pageName) {
-      $('viewHome').classList.add('hidden');
-      $('viewProfile').classList.add('hidden');
-      $('viewTools').classList.add('hidden');
-      $('navHomeBtn').classList.remove('active');
-      $('navProfileBtn').classList.remove('active');
+    function goTab(tab) {
+      $('tabHome').classList.add('hidden');
+      $('tabArena').classList.add('hidden');
+      $('tabProfile').classList.add('hidden');
+      $('dockHome').classList.remove('active');
+      $('dockArena').classList.remove('active');
+      $('dockProfile').classList.remove('active');
 
-      if (pageName === 'home') {
-        $('viewHome').classList.remove('hidden');
-        $('navHomeBtn').classList.add('active');
-      } else if (pageName === 'profile') {
-        $('viewProfile').classList.remove('hidden');
-        $('navProfileBtn').classList.add('active');
-      } else if (pageName === 'tools') {
-        $('viewTools').classList.remove('hidden');
-        $('navProfileBtn').classList.add('active');
+      if (tab === 'home') {
+        $('tabHome').classList.remove('hidden');
+        $('dockHome').classList.add('active');
+      } else if (tab === 'arena') {
+        $('tabArena').classList.remove('hidden');
+        $('dockArena').classList.add('active');
+      } else {
+        $('tabProfile').classList.remove('hidden');
+        $('dockProfile').classList.add('active');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function saveLocal() {
-      db.updatedAt = new Date().toISOString();
-      localStorage.setItem(APP_DATA_KEY, JSON.stringify(db));
+      store.updatedAt = new Date().toISOString();
+      localStorage.setItem(DATA_STORE, JSON.stringify(store));
     }
 
-    function normDb(raw) {
+    function normStore(raw) {
       const x = raw && typeof raw === 'object' ? raw : {};
       return {
         users: Array.isArray(x.users) ? x.users : [],
         messages: Array.isArray(x.messages) ? x.messages : [],
-        customs: Array.isArray(x.customs) && x.customs.length ? x.customs : db.customs,
-        orders: Array.isArray(x.orders) ? x.orders : [],
+        customs: Array.isArray(x.customs) && x.customs.length ? x.customs : store.customs,
         currentUser: x.currentUser || null,
         updatedAt: x.updatedAt || null
       };
@@ -1052,116 +1199,142 @@
 
     function loadLocal() {
       try {
-        const raw = localStorage.getItem(APP_DATA_KEY);
-        if (raw) db = normDb(JSON.parse(raw));
-      } catch (e) { addLog('Local error: ' + e.message); }
+        const r = localStorage.getItem(DATA_STORE);
+        if (r) store = normStore(JSON.parse(r));
+      } catch (e) { logMsg('Local load err: ' + e.message); }
     }
 
-    function loadSupaCfg() {
+    function loadCfg() {
       try {
-        const raw = localStorage.getItem(SUPA_CFG_KEY);
-        if (raw) {
-          const c = JSON.parse(raw);
-          if (c.url) $('inpSupaUrl').value = c.url;
-          if (c.key) $('inpSupaKey').value = c.key;
+        const r = localStorage.getItem(CFG_STORE);
+        if (r) {
+          const c = JSON.parse(r);
+          if (c.url) $('supaUrlInput').value = c.url;
+          if (c.key) $('supaKeyInput').value = c.key;
         }
       } catch (e) {}
     }
 
-    function getSupa() {
-      const url = $('inpSupaUrl').value.trim().replace(/\/+$/, '');
-      const key = $('inpSupaKey').value.replace(/\s+/g, '').trim();
+    function getClient() {
+      const url = $('supaUrlInput').value.trim().replace(/\/+$/, '');
+      const key = $('supaKeyInput').value.replace(/\s+/g, '').trim();
       if (!url || !key || !window.supabase) return null;
       return window.supabase.createClient(url, key);
     }
 
-    async function syncAll() {
+    async function syncState() {
       saveLocal();
-      renderUI();
-      const client = getSupa();
-      if (!client) { addLog('Saved locally.'); return; }
+      renderAll();
+      const sb = getClient();
+      if (!sb) {
+        setCloudUi('ذخیره محلی', 'warn');
+        logMsg('Saved locally (enter Anon Key for cloud sync).');
+        return;
+      }
+      setCloudUi('در حال همگام‌سازی...', 'warn');
       try {
-        const { error } = await client.from('app_state').upsert({
+        const { error } = await sb.from('app_state').upsert({
           id: 'main',
-          data: db,
-          updated_at: db.updatedAt
+          data: store,
+          updated_at: store.updatedAt
         }, { onConflict: 'id' }).select();
-        if (error) { addLog('Sync error: ' + error.message); return; }
-        addLog('Synced with Supabase.');
-      } catch (e) { addLog('Network error: ' + e.message); }
-    }
-
-    async function pullAll() {
-      const client = getSupa();
-      if (!client) { renderUI(); return; }
-      try {
-        const { data, error } = await client.from('app_state').select('*').eq('id', 'main');
-        if (error) { addLog('Pull error: ' + error.message); renderUI(); return; }
-        if (data && data[0] && data[0].data) {
-          db = normDb({ ...data[0].data, updatedAt: data[0].updated_at || db.updatedAt });
-          localStorage.setItem(APP_DATA_KEY, JSON.stringify(db));
-          addLog('Pulled from cloud.');
+        if (error) {
+          setCloudUi('خطای دیتابیس', 'err');
+          logMsg('Sync err: ' + error.message);
+          return;
         }
-        renderUI();
-      } catch (e) { addLog('Pull network error: ' + e.message); renderUI(); }
+        setCloudUi('متصل به ابری', '');
+        logMsg('Synced with Supabase.');
+      } catch (e) {
+        setCloudUi('خطای شبکه', 'err');
+        logMsg('Network err: ' + e.message);
+      }
     }
 
-    function changeWallet(uid, delta) {
-      const u = db.users.find(item => item.uid === uid);
+    async function pullState() {
+      const sb = getClient();
+      if (!sb) { renderAll(); return; }
+      try {
+        const { data, error } = await sb.from('app_state').select('*').eq('id', 'main');
+        if (error) {
+          setCloudUi('خطای Pull', 'err');
+          logMsg('Pull err: ' + error.message);
+          renderAll();
+          return;
+        }
+        if (data && data[0] && data[0].data) {
+          store = normStore({ ...data[0].data, updatedAt: data[0].updated_at || store.updatedAt });
+          localStorage.setItem(DATA_STORE, JSON.stringify(store));
+          logMsg('Pulled from cloud.');
+        }
+        setCloudUi('متصل به ابری', '');
+        renderAll();
+      } catch (e) {
+        setCloudUi('خطای شبکه', 'err');
+        logMsg('Pull net err: ' + e.message);
+        renderAll();
+      }
+    }
+
+    function adjustWallet(uid, delta) {
+      const u = store.users.find(x => x.uid === uid);
       if (!u) return;
       u.wallet = (Number(u.wallet) || 0) + Number(delta || 0);
-      if (db.currentUser && db.currentUser.uid === uid) db.currentUser.wallet = u.wallet;
-      syncAll();
+      if (store.currentUser && store.currentUser.uid === uid) store.currentUser.wallet = u.wallet;
+      syncState();
     }
 
-    function renderUI() {
-      const activeUser = db.currentUser
-        ? (db.users.find(u => u.uid === db.currentUser.uid) || db.currentUser)
+    function renderAll() {
+      const u = store.currentUser
+        ? (store.users.find(x => x.uid === store.currentUser.uid) || store.currentUser)
         : null;
 
-      const walletAmount = activeUser ? (Number(activeUser.wallet) || 0) : 0;
-      $('topWalletText').textContent = `${walletAmount.toLocaleString('fa-IR')} تومان`;
+      const wVal = u ? (Number(u.wallet) || 0) : 0;
+      $('headerWalletVal').textContent = `${wVal.toLocaleString('fa-IR')} تومان`;
 
-      if (activeUser) {
-        const ign = activeUser.gameNickname || activeUser.username || 'Player';
-        $('profIgn').textContent = ign;
-        $('profAvatarLetter').textContent = ign.charAt(0).toUpperCase() || 'P';
-        $('profSubMeta').textContent = `آیدی: ${activeUser.uid} | UID بازی: ${activeUser.gameUid || '-'} | جنسیت: ${activeUser.gender || '-'}`;
-        $('profScoreCount').textContent = String(Number(activeUser.score) || 0);
-        if (document.activeElement !== $('chatSender') && !$('chatSender').value.trim()) {
-          $('chatSender').value = ign;
+      if (u) {
+        const nick = u.gameNickname || u.username || 'Player';
+        $('pDisplayName').textContent = nick;
+        $('pAvatarChar').textContent = nick.charAt(0).toUpperCase() || 'P';
+        $('pSubInfo').textContent = `آیدی اختصاصی: ${u.uid} | UID بازی: ${u.gameUid || '-'} | جنسیت: ${u.gender || '-'}`;
+        $('pStatScore').textContent = String(Number(u.score) || 0);
+        if (document.activeElement !== $('sideChatName') && !$('sideChatName').value.trim()) {
+          $('sideChatName').value = nick;
         }
       } else {
-        $('profIgn').textContent = 'Guest Player';
-        $('profAvatarLetter').textContent = 'G';
-        $('profSubMeta').textContent = 'وارد نشده | برای دریافت آیدی ثبت‌نام کن';
-        $('profScoreCount').textContent = '0';
+        $('pDisplayName').textContent = 'Guest Player';
+        $('pAvatarChar').textContent = 'G';
+        $('pSubInfo').textContent = 'وارد نشده | برای دریافت آیدی TH ثبت‌نام کن';
+        $('pStatScore').textContent = '0';
       }
 
-      const joinedCount = db.customs.filter(c => c.joined).length;
-      $('profCustomCount').textContent = String(joinedCount || db.customs.length);
+      $('pStatCustoms').textContent = String(store.customs.filter(c => c.joined).length || store.customs.length);
+      $('mCustomsCount').textContent = String(store.customs.length);
+      $('mPlayersCount').textContent = String(store.users.length);
+      $('mChatCount').textContent = String(store.messages.length);
+      $('activeModePill').textContent = currentMode;
 
-      // کارت‌های کاستوم در صفحه خانه
-      const filteredCustoms = db.customs.filter(c => (c.mode || 'Battle Royale') === selectedMode);
-      const listToShow = filteredCustoms.length ? filteredCustoms : db.customs;
+      const filtered = store.customs.filter(c => (c.mode || 'Battle Royale') === currentMode);
+      const feed = filtered.length ? filtered : store.customs;
 
-      $('customCardsFeed').innerHTML = listToShow.map(c => {
-        const realIdx = db.customs.findIndex(item => item.id === c.id);
+      $('tournamentsFeed').innerHTML = feed.map(c => {
+        const idx = store.customs.findIndex(x => x.id === c.id);
         return `
-          <div class="custom-card">
-            <div class="custom-banner">
-              <span class="custom-tag-badge">${esc(c.mode || 'Battle Royale')}</span>
-              <span class="custom-tag-badge">VIP CUSTOM</span>
-            </div>
-            <div class="custom-body">
-              <div class="custom-title">${esc(c.title)}</div>
-              <div class="custom-meta-line">
-                <span>🕒 ${esc(c.meta || '17:30 | 10 از 40 نفر عضو شده')}</span>
+          <div class="tournament-card">
+            <div class="t-cover">
+              <div class="t-top-badges">
+                <span class="t-badge">${esc(c.mode || 'Battle Royale')}</span>
+                <span class="t-badge vip">LIVE ARENA</span>
               </div>
-              <div class="custom-prize-line">${esc(c.prize || 'ورودی رایگان')}</div>
-              <div class="custom-footer">
-                <span class="day-label">${esc(c.day || 'یکشنبه')}</span>
-                <button class="join-btn ${c.joined ? 'joined' : ''}" onclick="joinCustom(${realIdx})">
+              <span class="t-badge" style="align-self:flex-start;">${esc(c.day || 'یکشنبه')}</span>
+            </div>
+            <div class="t-body">
+              <div class="t-title">${esc(c.title)}</div>
+              <div class="t-meta">🕒 ${esc(c.meta || '17:30 | 10 از 40 نفر عضو شده')}</div>
+              <div class="t-prize">🏆 ${esc(c.prize || 'ورودی رایگان')}</div>
+              <div class="t-foot">
+                <span class="t-day">${c.joined ? 'عضو شده در لیست' : 'ظرفیت باز است'}</span>
+                <button class="cta-btn ${c.joined ? 'joined' : ''}" onclick="toggleJoin(${idx})">
                   ${c.joined ? 'ثبت‌نام شد ✓' : 'مشاهده و ثبت نام'}
                 </button>
               </div>
@@ -1170,237 +1343,210 @@
         `;
       }).join('');
 
-      // پیام‌های چت با دکمه حذف
-      $('chatBox').innerHTML = db.messages.length
-        ? db.messages.map((m, i) => `
-          <div class="msg-bubble">
+      $('sideChatList').innerHTML = store.messages.length
+        ? store.messages.map((m, i) => `
+          <div class="chat-item">
             <div>
               <div style="font-size:12px; font-weight:800; color:#fdba74;">
-                ${esc(m.sender)} ${m.uid ? `<span style="color:#93c5fd; font-family:monospace;">(${esc(m.uid)})</span>` : ''}
+                ${esc(m.sender)} ${m.uid ? `<span style="color:#67e8f9; font-family:monospace;">(${esc(m.uid)})</span>` : ''}
               </div>
               <div style="font-size:13px; margin-top:4px;">${esc(m.text)}</div>
-              <div class="mini-meta">${esc(m.time || '')}</div>
+              <div class="item-sub">${esc(m.time || '')}</div>
             </div>
-            <button class="btn red sm" onclick="deleteMsg(${i})">حذف</button>
+            <button class="btn red sm" onclick="removeChat(${i})">حذف</button>
           </div>
         `).join('')
-        : '<div class="mini-meta" style="text-align:center; padding:12px;">پیامی ثبت نشده است.</div>';
+        : '<div class="item-sub" style="text-align:center; padding:14px;">هنوز پیامی ارسال نشده است.</div>';
 
-      // لیست مدیریت کاستوم‌ها
-      $('adminCustomList').innerHTML = db.customs.map((c, i) => `
-        <div class="mini-row">
+      $('manageCustomsList').innerHTML = store.customs.map((c, i) => `
+        <div class="item-card">
           <div>
             <strong style="font-size:13px;">${esc(c.title)}</strong>
-            <div class="mini-meta">${esc(c.mode)} | ${esc(c.meta)}</div>
+            <div class="item-sub">${esc(c.mode)} | ${esc(c.meta)}</div>
           </div>
-          <button class="btn red sm" onclick="deleteCustom(${i})">حذف</button>
+          <button class="btn red sm" onclick="removeCustom(${i})">حذف</button>
         </div>
       `).join('');
 
-      // لیست کاربران و کیف پول
-      const prevUid = $('selWalletUser').value;
-      $('selWalletUser').innerHTML = db.users.length
-        ? db.users.map(u => `<option value="${esc(u.uid)}">${esc(u.gameNickname || u.username)} (${esc(u.uid)}) - ${Number(u.wallet) || 0}</option>`).join('')
-        : '<option value="">کاربری ثبت نشده</option>';
-      if (prevUid && db.users.some(u => u.uid === prevUid)) $('selWalletUser').value = prevUid;
+      const prevSel = $('walletUserSelect').value;
+      $('walletUserSelect').innerHTML = store.users.length
+        ? store.users.map(x => `<option value="${esc(x.uid)}">${esc(x.gameNickname || x.username)} (${esc(x.uid)}) - ${Number(x.wallet) || 0}</option>`).join('')
+        : '<option value="">کاربری نیست</option>';
+      if (prevSel && store.users.some(x => x.uid === prevSel)) $('walletUserSelect').value = prevSel;
 
-      $('usersAdminList').innerHTML = db.users.length
-        ? db.users.map(u => `
-          <div class="mini-row">
+      $('usersDirectoryList').innerHTML = store.users.length
+        ? store.users.map(x => `
+          <div class="item-card">
             <div>
-              <strong style="font-size:13px;">${esc(u.gameNickname || u.username)}</strong>
-              <span style="color:#fdba74; font-family:monospace; font-size:11px;">[${esc(u.uid)}]</span>
-              <span style="color:#6ee7b7; font-size:12px; font-weight:bold;">کیف پول: ${Number(u.wallet) || 0}</span>
-              <div class="mini-meta">شماره: ${esc(u.phone || '-')} | UID بازی: ${esc(u.gameUid || '-')} | جنسیت: ${esc(u.gender || '-')}</div>
+              <strong style="font-size:13px;">${esc(x.gameNickname || x.username)}</strong>
+              <span style="color:#fdba74; font-family:monospace; font-size:11px;">[${esc(x.uid)}]</span>
+              <span style="color:#34d399; font-size:12px; font-weight:800;">کیف پول: ${Number(x.wallet) || 0}</span>
+              <div class="item-sub">شماره: ${esc(x.phone || '-')} | UID بازی: ${esc(x.gameUid || '-')} | جنسیت: ${esc(x.gender || '-')}</div>
             </div>
-            <div class="btn-flex" style="flex:0 0 auto;">
-              <button class="btn green sm" onclick="changeWallet('${esc(u.uid)}', 1000)">+1000</button>
-              <button class="btn gray sm" onclick="changeWallet('${esc(u.uid)}', -1000)">-1000</button>
-              <button class="btn red sm" onclick="deleteUser('${esc(u.uid)}')">حذف</button>
+            <div class="btn-row" style="flex:0 0 auto;">
+              <button class="btn green sm" onclick="adjustWallet('${esc(x.uid)}', 1000)">+1000</button>
+              <button class="btn gray sm" onclick="adjustWallet('${esc(x.uid)}', -1000)">-1000</button>
+              <button class="btn red sm" onclick="removeUser('${esc(x.uid)}')">حذف</button>
             </div>
           </div>
         `).join('')
-        : '<div class="mini-meta">هنوز کاربری ثبت‌نام نکرده است.</div>';
+        : '<div class="item-sub">کاربری ثبت نشده است.</div>';
     }
 
-    window.joinCustom = idx => {
-      const c = db.customs[idx];
-      if (!c) return;
-      c.joined = !c.joined;
-      if (c.joined) {
-        const buyerName = db.currentUser ? (db.currentUser.gameNickname || db.currentUser.uid) : 'Guest';
-        db.orders.unshift({ title: c.title, buyer: buyerName, time: new Date().toLocaleTimeString('en-US', { hour12: false }) });
-      }
-      syncAll();
+    window.toggleJoin = idx => {
+      if (!store.customs[idx]) return;
+      store.customs[idx].joined = !store.customs[idx].joined;
+      toast(store.customs[idx].joined ? 'ثبت‌نام انجام شد' : 'ثبت‌نام لغو شد');
+      syncState();
+    };
+    window.removeCustom = idx => { store.customs.splice(idx, 1); syncState(); };
+    window.removeChat = idx => { store.messages.splice(idx, 1); syncState(); };
+    window.removeUser = uid => {
+      store.users = store.users.filter(x => x.uid !== uid);
+      if (store.currentUser && store.currentUser.uid === uid) store.currentUser = null;
+      syncState();
     };
 
-    window.deleteCustom = idx => { db.customs.splice(idx, 1); syncAll(); };
-    window.deleteMsg = idx => { db.messages.splice(idx, 1); syncAll(); };
-    window.deleteUser = uid => {
-      db.users = db.users.filter(u => u.uid !== uid);
-      if (db.currentUser && db.currentUser.uid === uid) db.currentUser = null;
-      syncAll();
-    };
-
-    // تب‌ها و دکمه‌ها
-    $('navHomeBtn').addEventListener('click', () => switchPage('home'));
-    $('navProfileBtn').addEventListener('click', () => switchPage('profile'));
-    $('brandHomeBtn').addEventListener('click', () => switchPage('home'));
-    $('topAddBtn').addEventListener('click', () => switchPage('tools'));
-    $('topWalletBtn').addEventListener('click', () => switchPage('tools'));
-    $('notifBtn').addEventListener('click', () => switchPage('tools'));
-    $('mainHeroBanner').addEventListener('click', () => switchPage('tools'));
-    $('closeModalBtn').addEventListener('click', () => $('infoModal').classList.add('hidden'));
-
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedMode = btn.dataset.mode;
-        renderUI();
+    document.querySelectorAll('.mode-seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.mode-seg-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        currentMode = b.dataset.mode;
+        renderAll();
       });
     });
 
-    document.querySelectorAll('.quick-item').forEach(item => {
-      item.addEventListener('click', () => {
-        const q = item.dataset.quick;
-        if (q === 'chat' || q === 'openapp') { switchPage('tools'); return; }
-        if (q === 'leaderboard') {
-          const rows = [...db.users].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
-          openModal('لیدربورد بازیکنان', rows.length
-            ? rows.map((u, idx) => `<div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">${idx + 1}. <strong>${esc(u.gameNickname || u.username)}</strong> (${esc(u.uid)}) — امتیاز: ${Number(u.score) || 0}</div>`).join('')
-            : 'هنوز بازیکنی ثبت نشده است.');
+    document.querySelectorAll('.quick-action').forEach(q => {
+      q.addEventListener('click', () => {
+        const k = q.dataset.q;
+        if (k === 'arena' || k === 'create') { goTab('arena'); return; }
+        if (k === 'leaderboard') {
+          const sorted = [...store.users].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+          showModal('🏆 لیدربورد بازیکنان', sorted.length
+            ? sorted.map((x, i) => `<div style="padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.08);">${i + 1}. <strong>${esc(x.gameNickname || x.username)}</strong> (${esc(x.uid)}) — امتیاز: ${Number(x.score) || 0}</div>`).join('')
+            : 'هنوز کاربری در لیدربورد ثبت نشده است.');
           return;
         }
-        if (q === 'rules') {
-          openModal('قوانین تورنومنت‌ها', '• رعایت احترام در چت و روم‌ها الزامی است.<br>• وارد کردن UID عددی صحیح اکانت بازی برای ثبت جوایز و کاستوم ضروری است.<br>• هرگونه تخلف یا مزاحمت با حذف پیام یا حساب در پنل مدیریت برخورد می‌شود.');
+        if (k === 'rules') {
+          showModal('📜 قوانین مسابقات', '• رعایت احترام در چت زنده و کاستوم‌ها الزامی است.<br>• وارد کردن UID عددی صحیح اکانت بازی برای تایید ثبت‌نام و جوایز لازم است.');
           return;
         }
-        openModal('آموزش ثبت‌نام و ورود', '۱. وارد بخش پروفایل شو و گزینه ورود و ویرایش اطلاعات را بزن.<br>۲. شماره موبایل را وارد کن و ادامه را بزن.<br>۳. کد فعالسازی را تایید کن و UID عددی، جنسیت و اسم اکانت بازی را وارد کن.');
+        showModal('🎮 راهنمای ورود سریع', '۱. وارد تب «پنل و ورود» شو.<br>۲. شماره موبایل را وارد کن و کد فعالسازی را تایید کن.<br>۳. UID عددی بازی، جنسیت و اسم اکانت بازی را وارد کن تا آیدی اختصاصی TH بسازی.');
       });
     });
 
-    document.querySelectorAll('.menu-row').forEach(row => {
-      row.addEventListener('click', () => {
-        const act = row.dataset.action;
-        if (act === 'editProfile' || act === 'teamChat' || act === 'walletManage' || act === 'adminPanel') {
-          switchPage('tools');
-          return;
-        }
-        if (act === 'supportInfo') {
-          openModal('پشتیبانی', 'برای ارتباط سریع و رفع مشکل ثبت‌نام یا کیف پول، در بخش چت روم پیام بگذار یا در پنل مدیریت وضعیت ابری را بررسی کن.');
-          return;
-        }
-        if (act === 'rulesInfo') {
-          openModal('شرایط و قوانین', 'تمامی کاستوم‌ها و تورنومنت‌ها طبق زمان اعلام‌شده برگزار می‌شوند و آیدی اختصاصی TH هر کاربر برای پیگیری ثبت‌نام‌ها استفاده می‌شود.');
-          return;
-        }
-        if (act === 'logoutUser') {
-          db.currentUser = null;
-          otpSession = { phone: '', code: '', verified: false };
-          $('stPhone').classList.remove('hidden');
-          $('stOtp').classList.add('hidden');
-          $('stProfile').classList.add('hidden');
-          syncAll();
-        }
-      });
-    });
+    $('btnCloseModal').addEventListener('click', () => $('modalBackdrop').classList.add('hidden'));
 
-    // چت
-    $('sendChatBtn').addEventListener('click', () => {
-      const txt = $('chatInput').value.trim();
+    $('btnSendChatSide').addEventListener('click', () => {
+      const txt = $('sideChatText').value.trim();
       if (!txt) return;
-      const snd = $('chatSender').value.trim() || (db.currentUser ? (db.currentUser.gameNickname || db.currentUser.username) : 'Guest');
-      db.messages.push({
+      const snd = $('sideChatName').value.trim() || (store.currentUser ? (store.currentUser.gameNickname || store.currentUser.username) : 'Guest');
+      store.messages.push({
         sender: snd,
-        uid: db.currentUser ? db.currentUser.uid : '',
+        uid: store.currentUser ? store.currentUser.uid : '',
         text: txt,
         time: new Date().toLocaleTimeString('en-US', { hour12: false })
       });
-      $('chatInput').value = '';
-      syncAll();
+      $('sideChatText').value = '';
+      syncState();
     });
 
-    $('clearAllChatBtn').addEventListener('click', () => { db.messages = []; syncAll(); });
+    $('btnClearChatSide').addEventListener('click', () => { store.messages = []; syncState(); });
 
-    // ورود مرحله‌ای
-    $('btnSendOtp').addEventListener('click', () => {
-      const ph = $('inpPhone').value.trim();
-      if (ph.replace(/\D/g, '').length < 8) { addLog('Invalid phone'); return; }
-      otpSession = { phone: ph, code: String(Math.floor(100000 + Math.random() * 900000)), verified: false };
-      $('lblOtpCode').textContent = otpSession.code;
-      $('inpOtp').value = '';
-      $('stPhone').classList.add('hidden');
-      $('stOtp').classList.remove('hidden');
+    $('btnStep1').addEventListener('click', () => {
+      const ph = $('inPhone').value.trim();
+      if (ph.replace(/\D/g, '').length < 8) { logMsg('Invalid phone'); return; }
+      otpData = { phone: ph, code: String(Math.floor(100000 + Math.random() * 900000)), ok: false };
+      $('showOtpCode').textContent = otpData.code;
+      $('inOtp').value = '';
+      $('stepPhoneBox').classList.add('hidden');
+      $('stepOtpBox').classList.remove('hidden');
     });
 
-    $('btnFillOtp').addEventListener('click', () => { $('inpOtp').value = otpSession.code; });
-    $('btnBackPhone').addEventListener('click', () => { $('stOtp').classList.add('hidden'); $('stPhone').classList.remove('hidden'); });
+    $('btnAutoFillOtp').addEventListener('click', () => { $('inOtp').value = otpData.code; });
+    $('btnBackStep1').addEventListener('click', () => { $('stepOtpBox').classList.add('hidden'); $('stepPhoneBox').classList.remove('hidden'); });
 
-    $('btnVerifyOtp').addEventListener('click', () => {
-      if ($('inpOtp').value.trim() !== otpSession.code) { addLog('Wrong OTP'); return; }
-      otpSession.verified = true;
-      $('stOtp').classList.add('hidden');
-      $('stProfile').classList.remove('hidden');
+    $('btnStep2').addEventListener('click', () => {
+      if ($('inOtp').value.trim() !== otpData.code) { logMsg('Wrong OTP'); return; }
+      otpData.ok = true;
+      $('stepOtpBox').classList.add('hidden');
+      $('stepProfileBox').classList.remove('hidden');
     });
 
-    $('btnSaveProfile').addEventListener('click', () => {
-      if (!otpSession.verified) return;
-      const gameUid = $('inpGameUid').value.trim().replace(/\D/g, '');
-      const gameNick = $('inpGameNick').value.trim();
-      const gender = $('inpGender').value;
-      if (!gameUid || !gameNick) { addLog('Game UID and nickname required'); return; }
+    $('btnStep3').addEventListener('click', () => {
+      if (!otpData.ok) return;
+      const gUid = $('inGameUid').value.trim().replace(/\D/g, '');
+      const gNick = $('inGameNick').value.trim();
+      const gender = $('inGender').value;
+      if (!gUid || !gNick) { logMsg('Game UID & nickname required'); return; }
 
-      let u = db.users.find(item => item.phone === otpSession.phone);
+      let u = store.users.find(x => x.phone === otpData.phone);
       if (!u) {
-        u = { uid: genId(), phone: otpSession.phone, gameUid, gender, gameNickname: gameNick, username: gameNick, wallet: 0, score: 0 };
-        db.users.push(u);
+        u = { uid: genThId(), phone: otpData.phone, gameUid: gUid, gender, gameNickname: gNick, username: gNick, wallet: 0, score: 0 };
+        store.users.push(u);
       } else {
-        u.gameUid = gameUid; u.gender = gender; u.gameNickname = gameNick; u.username = gameNick;
+        u.gameUid = gUid; u.gender = gender; u.gameNickname = gNick; u.username = gNick;
       }
-      db.currentUser = { ...u };
-      syncAll();
-      switchPage('profile');
+      store.currentUser = { ...u };
+      toast('حساب شما ساخته شد!');
+      syncState();
+      goTab('profile');
     });
 
-    // ساخت کاستوم
-    $('btnAddCustom').addEventListener('click', () => {
-      const title = $('inpCustomTitle').value.trim();
+    $('btnLogoutAcc').addEventListener('click', () => {
+      store.currentUser = null;
+      otpData = { phone: '', code: '', ok: false };
+      $('stepPhoneBox').classList.remove('hidden');
+      $('stepOtpBox').classList.add('hidden');
+      $('stepProfileBox').classList.add('hidden');
+      toast('خروج انجام شد');
+      syncState();
+    });
+
+    $('btnCreateCustom').addEventListener('click', () => {
+      const title = $('inCustomTitle').value.trim();
       if (!title) return;
-      db.customs.unshift({
+      store.customs.unshift({
         id: Date.now(),
         title,
-        mode: $('inpCustomMode').value,
-        meta: $('inpCustomTime').value.trim() || '18:00 | 0 از 40 نفر عضو شده',
-        prize: $('inpCustomPrize').value.trim() || 'ورودی رایگان',
+        mode: $('inCustomMode').value,
+        meta: $('inCustomMeta').value.trim() || '18:00 | 0 از 40 نفر عضو شده',
+        prize: $('inCustomPrize').value.trim() || 'ورودی رایگان',
         day: 'امروز',
         joined: false
       });
-      $('inpCustomTitle').value = '';
-      $('inpCustomTime').value = '';
-      $('inpCustomPrize').value = '';
-      syncAll();
-      switchPage('home');
+      $('inCustomTitle').value = '';
+      $('inCustomMeta').value = '';
+      $('inCustomPrize').value = '';
+      toast('کاستوم جدید ثبت شد');
+      syncState();
+      goTab('home');
     });
 
-    // کیف پول
-    $('btnWalletAdd').addEventListener('click', () => changeWallet($('selWalletUser').value, Math.abs(Number($('inpWalletDelta').value) || 0)));
-    $('btnWalletSub').addEventListener('click', () => changeWallet($('selWalletUser').value, -Math.abs(Number($('inpWalletDelta').value) || 0)));
+    $('btnWalletPlus').addEventListener('click', () => adjustWallet($('walletUserSelect').value, Math.abs(Number($('walletDeltaInput').value) || 0)));
+    $('btnWalletMinus').addEventListener('click', () => adjustWallet($('walletUserSelect').value, -Math.abs(Number($('walletDeltaInput').value) || 0)));
 
-    // تنظیمات Supabase
-    $('btnSaveSupa').addEventListener('click', () => {
-      localStorage.setItem(SUPA_CFG_KEY, JSON.stringify({
-        url: $('inpSupaUrl').value.trim().replace(/\/+$/, ''),
-        key: $('inpSupaKey').value.replace(/\s+/g, '').trim()
+    $('btnExportJson').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' }));
+      a.download = 'tournament-house-backup.json';
+      a.click();
+    });
+
+    $('btnSaveSupaCfg').addEventListener('click', () => {
+      localStorage.setItem(CFG_STORE, JSON.stringify({
+        url: $('supaUrlInput').value.trim().replace(/\/+$/, ''),
+        key: $('supaKeyInput').value.replace(/\s+/g, '').trim()
       }));
-      syncAll();
+      toast('تنظیمات ذخیره شد');
+      syncState();
     });
-    $('btnPullSupa').addEventListener('click', pullAll);
+    $('btnPullSupaCfg').addEventListener('click', pullState);
 
-    loadSupaCfg();
+    loadCfg();
     loadLocal();
-    renderUI();
-    pullAll();
+    renderAll();
+    pullState();
   </script>
 </body>
 </html>
