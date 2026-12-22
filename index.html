@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TOURNAMENT HOUSE | Esports & Custom Arena</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -1924,8 +1923,8 @@
       $('modalContent').innerHTML =
         '<p style="margin:0 0 12px; color:#cbd5e1;">می‌خواهی به صورت <strong>عضویت فردی</strong> در این اسلات ثبت شوی یا <strong>عضویت گروهی</strong> انجام دهی؟</p>' +
         '<div class="btn-row" style="margin-bottom:10px;">' +
-          '<button class="btn green" data-join-slot="' + slotIndex + '" data-join-type="solo" onclick="confirmJoinSlot(' + slotIndex + ', \'solo\')">👤 عضویت فردی</button>' +
-          '<button class="btn purple" data-join-slot="' + slotIndex + '" data-join-type="group" onclick="confirmJoinSlot(' + slotIndex + ', \'group\')">👥 عضویت گروهی</button>' +
+          '<button class="btn green" data-join-slot="' + slotIndex + '" data-join-type="solo" onclick="confirmJoinSlot(' + slotIndex + ', 'solo')">👤 عضویت فردی</button>' +
+          '<button class="btn purple" data-join-slot="' + slotIndex + '" data-join-type="group" onclick="confirmJoinSlot(' + slotIndex + ', 'group')">👥 عضویت گروهی</button>' +
         '</div>' +
         '<button class="btn gray" onclick="openRoomModal(' + activeRoomIdx + ')">بازگشت به لیست اسلات‌ها</button>';
     };
@@ -2071,8 +2070,8 @@
       $('modalHeading').textContent = c.title;
       $('modalContent').innerHTML =
         '<div class="room-tabs-bar">' +
-          '<button type="button" class="room-subtab-btn ' + (activeRoomSubtab === 'rules' ? 'active' : '') + '" onclick="switchRoomSubtab(\'rules\')">توضیحات و قوانین</button>' +
-          '<button type="button" class="room-subtab-btn ' + (activeRoomSubtab === 'room' ? 'active' : '') + '" onclick="switchRoomSubtab(\'room\')">روم و اسلات‌ها</button>' +
+          '<button type="button" class="room-subtab-btn ' + (activeRoomSubtab === 'rules' ? 'active' : '') + '" onclick="switchRoomSubtab('rules')">توضیحات و قوانین</button>' +
+          '<button type="button" class="room-subtab-btn ' + (activeRoomSubtab === 'room' ? 'active' : '') + '" onclick="switchRoomSubtab('room')">روم و اسلات‌ها</button>' +
         '</div>' +
         bodyHtml;
     }
@@ -2245,188 +2244,9 @@
         return;
       }
       loadCfg();
-      $('adminLoginBox').classList.add('hidden');
-      $('adminPanelContent').classList.remove('hidden');
-      $('btnAdminLockToggle').classList.remove('hidden');
-      $('adminPassInput').value = '';
-      toast('به پنل مدیریت خوش آمدی');
-    });
-
-    // Guarantee all ID-based buttons work even if an earlier listener was skipped
-    (function bindAllButtonsSafely() {
-      function onClickById(id, fn) {
-        const el = document.getElementById(id);
-        if (el && !el.dataset.boundSafe) {
-          el.dataset.boundSafe = '1';
-          el.addEventListener('click', function(e) {
-            try { fn(e, el); } catch (err) { console.error('Button error [' + id + ']:', err); }
-          });
-        }
-      }
-
-      onClickById('dockHome', () => goTab('home'));
-      onClickById('dockArena', () => goTab('arena'));
-      onClickById('dockProfile', () => goTab('profile'));
-      onClickById('btnCloseModal', () => {
-        const mb = $('modalBackdrop');
-        if (mb) mb.classList.add('hidden');
-      });
-    })();
-
-    $('btnAdminLockToggle').addEventListener('click', () => {
-      $('adminPanelContent').classList.add('hidden');
-      $('btnAdminLockToggle').classList.add('hidden');
-      $('adminLoginBox').classList.remove('hidden');
-      toast('پنل مدیریت قفل شد');
-    });
-
-    $('btnSaveSupaCfg').addEventListener('click', () => {
-      safeSetStorage(CFG_STORE, JSON.stringify({
-        url: $('supaUrlInput').value.trim().replace(/\/+$/, ''),
-        key: $('supaKeyInput').value.replace(/\s+/g, '').trim()
-      }));
-      toast('تنظیمات ذخیره شد');
-      syncState();
-    });
-
-    $('btnPullSupaCfg').addEventListener('click', pullState);
-
-    $('adminEditCustomSelect').addEventListener('change', (e) => {
-      fillAdminCustomForm(e.target.value);
-    });
-
-    $('btnAdminSaveCustom').addEventListener('click', () => {
-      const id = $('adminEditCustomSelect').value;
-      const c = store.customs.find(x => String(x.id) === String(id));
-      if (!c) { toast('کاستومی انتخاب نشده است'); return; }
-      const newTitle = $('adminEditCustomTitle').value.trim();
-      if (!newTitle) { toast('عنوان کاستوم نمی‌تواند خالی باشد'); return; }
-      c.title = newTitle;
-      c.mode = $('adminEditCustomMode').value;
-      c.day = $('adminEditCustomDay').value.trim() || c.day || 'امروز';
-      c.meta = $('adminEditCustomMeta').value.trim() || c.meta || '';
-      c.prize = $('adminEditCustomPrize').value.trim() || c.prize || '';
-      toast('تغییرات کاستوم ذخیره شد');
-      syncState();
-    });
-
-    $('btnAdminDeleteCustom').addEventListener('click', () => {
-      const id = $('adminEditCustomSelect').value;
-      const idx = store.customs.findIndex(x => String(x.id) === String(id));
-      if (idx === -1) return;
-      store.customs.splice(idx, 1);
-      toast('کاستوم حذف شد');
-      syncState();
-    });
-
-    $('btnAdminScoreSet').addEventListener('click', () => {
-      const uid = $('adminScoreUserSelect').value;
-      if (!uid) return;
-      adjustScore(uid, Number($('adminScoreInput').value) || 0, true);
-    });
-
-    $('btnAdminScorePlus').addEventListener('click', () => {
-      const uid = $('adminScoreUserSelect').value;
-      if (!uid) return;
-      adjustScore(uid, Math.abs(Number($('adminScoreInput').value) || 0), false);
-    });
-
-    $('btnAdminScoreMinus').addEventListener('click', () => {
-      const uid = $('adminScoreUserSelect').value;
-      if (!uid) return;
-      adjustScore(uid, -Math.abs(Number($('adminScoreInput').value) || 0), false);
-    });
-
-    $('adminRoomSelect').addEventListener('change', (e) => {
-      fillAdminRoomCredsForm(e.target.value);
-    });
-
-    $('btnAdminSendRoomCreds').addEventListener('click', () => {
-      const id = $('adminRoomSelect').value;
-      const c = store.customs.find(x => String(x.id) === String(id));
-      if (!c) { toast('روم انتخاب نشده است'); return; }
-      const code = $('adminRoomCodeInput').value.trim();
-      const pass = $('adminRoomPassInput').value.trim();
-      if (!code && !pass) { toast('کد روم یا پسورد را وارد کن'); return; }
-      c.roomCode = code;
-      c.roomPassword = pass;
-      c.roomSentAt = new Date().toLocaleTimeString('en-US', { hour12: false });
-      const slots = ensureCustomSlots(c);
-      c.sentToUids = slots.filter(Boolean).map(s => s.uid);
-      toast('کد روم و پسورد برای اعضای این روم ثبت و ارسال شد');
-      logMsg('Sent room code [' + code + '] for custom #' + c.id);
-      syncState();
-    });
-
-    $('btnAdminClearRoomCreds').addEventListener('click', () => {
-      const id = $('adminRoomSelect').value;
-      const c = store.customs.find(x => String(x.id) === String(id));
-      if (!c) return;
-      c.roomCode = '';
-      c.roomPassword = '';
-      c.roomSentAt = '';
-      c.sentToUids = [];
-      $('adminRoomCodeInput').value = '';
-      $('adminRoomPassInput').value = '';
-      toast('کد و پسورد این روم پاک شد');
-      syncState();
-    });
-
-
-    // Resilient event delegation for all buttons, tabs, slots, and modal controls
-    document.addEventListener('click', function(ev) {
-      const target = ev.target.closest('button, [data-go-tab], [data-open-room], [data-slot-index], [data-join-slot], [data-room-subtab]');
-      if (!target) return;
-
-      if (target.hasAttribute('data-go-tab')) {
-        goTab(target.getAttribute('data-go-tab'));
-        return;
-      }
-      if (target.hasAttribute('data-open-room')) {
-        const idx = Number(target.getAttribute('data-open-room'));
-        if (typeof window.openRoomModal === 'function') window.openRoomModal(idx);
-        return;
-      }
-      if (target.hasAttribute('data-room-subtab')) {
-        const sub = target.getAttribute('data-room-subtab');
-        if (typeof window.switchRoomSubtab === 'function') window.switchRoomSubtab(sub);
-        return;
-      }
-      if (target.hasAttribute('data-slot-index')) {
-        const sIdx = Number(target.getAttribute('data-slot-index'));
-        if (typeof window.handleSlotClick === 'function') window.handleSlotClick(sIdx);
-        return;
-      }
-      if (target.hasAttribute('data-join-slot')) {
-        const sIdx = Number(target.getAttribute('data-join-slot'));
-        const jType = target.getAttribute('data-join-type') || 'solo';
-        if (typeof window.confirmJoinSlot === 'function') window.confirmJoinSlot(sIdx, jType);
-        return;
-      }
-    });
-
-    loadCfg();
     loadLocal();
     try {
       renderAll();
-
-    const _origRenderAll = renderAll;
-    renderAll = function() {
-      _origRenderAll();
-      document.querySelectorAll('[data-open-room]').forEach(btn => {
-        if (!btn.dataset.wiredRoom) {
-          btn.dataset.wiredRoom = '1';
-          btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const idx = Number(btn.getAttribute('data-open-room'));
-            if (typeof window.openRoomModal === 'function') window.openRoomModal(idx);
-          });
-        }
-      });
-    };
-    renderAll();
-
     } catch (e) {
       console.error('Initial renderAll error:', e);
     }
