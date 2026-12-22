@@ -1541,14 +1541,14 @@
         const r = safeGetStorage(CFG_STORE);
         if (r) {
           const c = JSON.parse(r);
-          if (c.url) url = c.url;
-          if (c.key) key = c.key;
+          if (c && c.url && String(c.url).trim()) url = String(c.url).trim();
+          if (c && c.key && String(c.key).trim()) key = String(c.key).trim();
         }
       } catch (e) {}
-      return {
-        url: String(url || '').trim().replace(/\/+$/, ''),
-        key: String(key || '').replace(/\s+/g, '').trim()
-      };
+      const cleanUrl = String(url || SUPA_URL_DEFAULT || '').trim().replace(/\/+$/, '');
+      const cleanKey = String(key || SUPA_KEY_DEFAULT || '').replace(/\s+/g, '').trim();
+      safeSetStorage(CFG_STORE, JSON.stringify({ url: cleanUrl, key: cleanKey }));
+      return { url: cleanUrl, key: cleanKey };
     }
 
     function loadCfg() {
@@ -1594,12 +1594,17 @@
 
     async function pullState() {
       const sb = getClient();
-      if (!sb) { renderAll(); return; }
+      if (!sb) {
+        setCloudUi('ذخیره محلی', 'warn');
+        renderAll();
+        return;
+      }
+      setCloudUi('در حال اتصال...', 'warn');
       try {
         const { data, error } = await sb.from('app_state').select('*').eq('id', 'main');
         if (error) {
-          setCloudUi('خطای Pull', 'err');
-          logMsg('Pull err: ' + error.message);
+          setCloudUi('ذخیره محلی (آماده)', 'warn');
+          logMsg('Pull info: ' + error.message);
           renderAll();
           return;
         }
@@ -1611,8 +1616,8 @@
         setCloudUi('متصل به ابری', '');
         renderAll();
       } catch (e) {
-        setCloudUi('خطای شبکه', 'err');
-        logMsg('Pull net err: ' + e.message);
+        setCloudUi('ذخیره محلی (آماده)', 'warn');
+        logMsg('Pull fallback: ' + e.message);
         renderAll();
       }
     }
@@ -2087,6 +2092,9 @@
       syncState();
     }
     window.adjustScore = adjustScore;
+    window.goTab = goTab;
+    window.showModal = showModal;
+    window.adjustWallet = adjustWallet;
 
     window.toggleJoin = idx => {
       if (!store.customs[idx]) return;
@@ -2404,7 +2412,11 @@
     } catch (e) {
       console.error('Initial renderAll error:', e);
     }
-    pullState();
+    try {
+      pullState();
+    } catch (e) {
+      console.error('Initial pullState error:', e);
+    }
   </script>
 </body>
 </html>
