@@ -3,719 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOURNAMENT HOUSE | COD Mobile</title>
+  <title>TOURNAMENT HOUSE - تست دیتابیس</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-elevated: #182235;
-      --border: #243047;
-      --text-main: #f3f6fb;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --success: #22c55e;
-      --warning: #f59e0b;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
       --danger: #ef4444;
+      --warning: #f59e0b;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; font-family: Tahoma, system-ui, sans-serif; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-main);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding-bottom: 84px;
-      line-height: 1.6;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(9, 13, 22, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--text-main);
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--accent);
-    }
-
-    .sync-pill {
-      font-size: 0.75rem;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .sync-pill.online {
-      color: var(--success);
-      border-color: rgba(34, 197, 94, 0.35);
-    }
-
-    .sync-pill.error {
-      color: var(--warning);
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
+      margin: 0;
       padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-
     .card {
-      background: var(--bg-card);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 16px;
     }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      text-align: center;
     }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
     }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 8px;
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--muted);
     }
-
-    .mode-btn, .btn {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .mode-btn.active, .btn-primary {
-      background: var(--accent);
-      color: #041019;
-      border-color: var(--accent);
-    }
-
-    .countdown-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .countdown-value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent);
-    }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .stat-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .stat-label {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .stat-num {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .field label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .field input, .field select {
+    input {
       width: 100%;
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: var(--text);
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 12px;
     }
-
-    .actions-row {
+    .btn-row {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
       flex-wrap: wrap;
     }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .list-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(9, 13, 22, 0.95);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 8px 12px;
-      gap: 8px;
-      z-index: 30;
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
+    button {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+      transition: 0.2s;
     }
-
-    .nav-btn.active {
-      background: var(--bg-elevated);
-      color: var(--accent);
-      border-color: var(--border);
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: #475569; }
+    button.success { background: var(--success); }
+    button.danger { background: var(--danger); }
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #334155;
+      color: var(--text);
+      margin-top: 8px;
     }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .notice-banner {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      margin-bottom: 12px;
+    .status-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+    .status-err { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+    .status-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+    .log-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e2e8f0;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-title">TOURNAMENT HOUSE</span>
-      <span class="brand-sub">COD Mobile Cloud Hub</span>
-    </div>
-    <span id="syncStatus" class="sync-pill">در حال اتصال...</span>
-  </header>
-
-  <main class="container">
-    <div id="configBanner" class="notice-banner hidden">
-      آدرس پروژه سوپابیس (SUPABASE_URL) هنوز وارد نشده است. فایل روی حالت محلی کار می‌کند؛ به محض وارد کردن آدرس پروژه، همگام‌سازی ابری فعال می‌شود.
+  <div class="container">
+    <div class="card">
+      <h1>TOURNAMENT HOUSE</h1>
+      <p class="subtitle">تست اتصال مستقیم به دیتابیس Supabase (جدول app_state)</p>
+      <div style="text-align:center;">
+        <span id="statusBadge" class="status-badge">آماده برای تست</span>
+      </div>
     </div>
 
-    <!-- بخش خانه -->
-    <section id="tab-home">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">انتخاب مود تورنومنت</span>
-          <span id="activeModeBadge" class="badge">BR Solo</span>
-        </div>
-        <div class="mode-switch">
-          <button type="button" class="mode-btn active" data-mode="BR Solo" onclick="selectMode('BR Solo')">BR Solo</button>
-          <button type="button" class="mode-btn" data-mode="MP SnD" onclick="selectMode('MP SnD')">MP SnD</button>
-          <button type="button" class="mode-btn" data-mode="Squad Clash" onclick="selectMode('Squad Clash')">Squad Clash</button>
-        </div>
+    <div class="card">
+      <label for="supaUrl">Project URL (آدرس پروژه سوپابیس)</label>
+      <input id="supaUrl" type="text" value="https://ykprendxeerydfocmfso.supabase.co" placeholder="https://xxxx.supabase.co" />
 
-        <div class="countdown-box">
-          <div>
-            <div class="muted">شمارش معکوس راند بعدی</div>
-            <div id="nextMatchLabel" class="muted">مود فعال: BR Solo</div>
-          </div>
-          <div id="countdownDisplay" class="countdown-value">00:15:00</div>
-        </div>
+      <label for="supaKey">Anon / Publishable Key (کلید عمومی پروژه)</label>
+      <input id="supaKey" type="text" placeholder="کلید anon را اینجا پیست کن..." />
 
-        <div class="actions-row">
-          <button type="button" class="btn btn-primary" onclick="registerForTournament()">ثبت‌نام در مود انتخابی</button>
-          <button type="button" class="btn" onclick="resetCountdown()">ریست تایمر (۱۵ دقیقه)</button>
-        </div>
+      <div class="btn-row">
+        <button id="saveConfigBtn" class="secondary">ذخیره تنظیمات</button>
+        <button id="testReadBtn" class="success">تست خواندن (Read)</button>
       </div>
+    </div>
 
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">تورنومنت‌ها و فیش‌های ثبت‌شده</span>
-          <span id="entriesCount" class="badge">0 مورد</span>
-        </div>
-        <div id="entriesList" class="list"></div>
+    <div class="card">
+      <label for="playerName">نام بازیکن / تورنومنت برای تست ذخیره</label>
+      <input id="playerName" type="text" style="direction:rtl; text-align:right;" placeholder="مثلاً: Borna CODM Cup" />
+
+      <div class="btn-row">
+        <button id="testWriteBtn">تست ذخیره در ابری (Write)</button>
+        <button id="clearLogBtn" class="danger">پاک کردن لاگ</button>
       </div>
-    </section>
+    </div>
 
-    <!-- بخش پروفایل و کیف پول -->
-    <section id="tab-profile" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">پروفایل بازیکن و کیف پول</span>
-          <span class="badge">ابری (Supabase)</span>
-        </div>
-
-        <div class="grid-2">
-          <div class="stat-box">
-            <div class="stat-label">موجودی کیف پول</div>
-            <div id="walletBalance" class="stat-num">0 تومان</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">تعداد ثبت‌نام‌ها</div>
-            <div id="playerEntriesStat" class="stat-num">0</div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="playerNameInput">نام بازیکن / UID</label>
-          <input id="playerNameInput" type="text" placeholder="مثال: WICHT_Borna#104" />
-        </div>
-
-        <div class="field">
-          <label for="topupAmountInput">مبلغ شارژ کیف پول (تومان)</label>
-          <input id="topupAmountInput" type="number" min="1000" step="1000" placeholder="مثال: 50000" />
-        </div>
-
-        <div class="field">
-          <label for="receiptCodeInput">کد یا شماره فیش واریزی</label>
-          <input id="receiptCodeInput" type="text" placeholder="مثال: TX-884920" />
-        </div>
-
-        <div class="actions-row">
-          <button type="button" class="btn btn-primary" onclick="saveProfileAndTopup()">ذخیره پروفایل و ثبت فیش</button>
-          <button type="button" class="btn" onclick="forceCloudSync()">همگام‌سازی فوری</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">تنظیمات اتصال سوپابیس</span>
-        </div>
-        <p class="muted">
-          کلید عمومی شما در فایل قرار گرفته است؛ کافی است آدرس پروژه (SUPABASE_URL) را در بخش تنظیمات زیر یا داخل متغیر `SUPABASE_URL` وارد کنید.
-        </p>
-        <div class="field">
-          <label for="supabaseUrlInput">Project URL (آدرس پروژه سوپابیس)</label>
-          <input id="supabaseUrlInput" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
-        </div>
-        <div class="actions-row">
-          <button type="button" class="btn btn-primary" onclick="saveSupabaseUrl()">ذخیره آدرس و اتصال</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button type="button" id="nav-home" class="nav-btn active" onclick="switchTab('home')">خانه</button>
-    <button type="button" id="nav-profile" class="nav-btn" onclick="switchTab('profile')">پروفایل</button>
-  </nav>
+    <div class="card">
+      <label>گزارش دقیق خطا / وضعیت (Debug Log)</label>
+      <div id="logBox" class="log-box">منتظر اجرای تست...</div>
+    </div>
+  </div>
 
   <script>
-    // کلید عمومی پروژه سوپابیس
-    const DEFAULT_SUPABASE_KEY = "sb_publishable_1VxQnEnHtwXBlewWhVUmIQ_eq4JSizW";
-    // آدرس پروژه را می‌توانید مستقیماً اینجا یا از بخش تنظیمات داخل صفحه وارد کنید
-    const DEFAULT_SUPABASE_URL = "";
+    const urlInput = document.getElementById('supaUrl');
+    const keyInput = document.getElementById('supaKey');
+    const playerInput = document.getElementById('playerName');
+    const statusBadge = document.getElementById('statusBadge');
+    const logBox = document.getElementById('logBox');
 
-    const LOCAL_STORAGE_KEY = "tournament_house_state_v1";
-    const SUPABASE_ROW_ID = "tournament_house_main";
-
-    const defaultState = {
-      activeTab: "home",
-      selectedMode: "BR Solo",
-      targetTimestamp: Date.now() + 15 * 60 * 1000,
-      playerName: "",
-      walletBalance: 0,
-      supabaseUrl: DEFAULT_SUPABASE_URL,
-      entries: [],
-      updatedAt: Date.now()
-    };
-
-    let appState = loadLocalState();
+    const STORAGE_KEY = 'th_supabase_config_v1';
     let supabaseClient = null;
-    let realtimeChannel = null;
 
-    function loadLocalState() {
+    function log(msg, type = 'info') {
+      const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+      const prefix = type === 'err' ? '[ERROR]' : type === 'ok' ? '[SUCCESS]' : '[INFO]';
+      logBox.textContent = `${time} ${prefix} ${msg}\n` + logBox.textContent;
+    }
+
+    function setStatus(text, mode = '') {
+      statusBadge.textContent = text;
+      statusBadge.className = 'status-badge ' + mode;
+    }
+
+    function loadSavedConfig() {
       try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (!raw) return { ...defaultState, targetTimestamp: Date.now() + 15 * 60 * 1000 };
-        return { ...defaultState, ...JSON.parse(raw) };
-      } catch (err) {
-        return { ...defaultState, targetTimestamp: Date.now() + 15 * 60 * 1000 };
-      }
-    }
-
-    function saveLocalState() {
-      appState.updatedAt = Date.now();
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-    }
-
-    function getActiveSupabaseUrl() {
-      return (appState.supabaseUrl || DEFAULT_SUPABASE_URL || "").trim();
-    }
-
-    function setSyncStatus(text, type) {
-      const el = document.getElementById("syncStatus");
-      el.textContent = text;
-      el.className = "sync-pill" + (type ? " " + type : "");
-    }
-
-    function initSupabase() {
-      const url = getActiveSupabaseUrl();
-      const banner = document.getElementById("configBanner");
-
-      if (!url || !window.supabase) {
-        banner.classList.remove("hidden");
-        setSyncStatus("حالت محلی (منتظر URL)", "error");
-        return;
-      }
-
-      banner.classList.add("hidden");
-      supabaseClient = window.supabase.createClient(url, DEFAULT_SUPABASE_KEY);
-      pullFromSupabase();
-      subscribeRealtime();
-    }
-
-    async function pullFromSupabase() {
-      if (!supabaseClient) return;
-      setSyncStatus("در حال دریافت...", "");
-      try {
-        const { data, error } = await supabaseClient
-          .from("app_state")
-          .select("data, updated_at")
-          .eq("id", SUPABASE_ROW_ID)
-          .maybeSingle();
-
-        if (error) throw error;
-
-        if (data && data.data) {
-          const remoteState = { ...defaultState, ...data.data, supabaseUrl: getActiveSupabaseUrl() };
-          if ((remoteState.updatedAt || 0) >= (appState.updatedAt || 0)) {
-            appState = remoteState;
-            saveLocalState();
-            renderAll();
-          }
-        } else {
-          await pushToSupabase();
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const cfg = JSON.parse(raw);
+          if (cfg.url) urlInput.value = cfg.url;
+          if (cfg.key) keyInput.value = cfg.key;
+          log('تنظیمات ذخیره‌شده محلی بارگذاری شد.');
         }
-        setSyncStatus("متصل به ابری", "online");
-      } catch (err) {
-        console.error("Supabase pull error:", err);
-        setSyncStatus("خطای اتصال ابری", "error");
+      } catch (e) {
+        log('خطا در خواندن localStorage: ' + e.message, 'err');
       }
     }
 
-    async function pushToSupabase() {
-      saveLocalState();
-      if (!supabaseClient) return;
+    function getClient() {
+      const url = urlInput.value.trim();
+      const key = keyInput.value.trim();
+      if (!url || !key) {
+        setStatus('آدرس یا کلید خالی است', 'status-warn');
+        log('لطفاً هم Project URL و هم Anon Key را وارد کن.', 'err');
+        return null;
+      }
+      if (!window.supabase || !window.supabase.createClient) {
+        setStatus('کتابخانه لود نشد', 'status-err');
+        log('کتابخانه @supabase/supabase-js بارگذاری نشده است (احتمالاً مشکل اینترنت یا فیلترشکن).', 'err');
+        return null;
+      }
+      try {
+        supabaseClient = window.supabase.createClient(url, key);
+        return supabaseClient;
+      } catch (e) {
+        setStatus('خطا در ساخت کلاینت', 'status-err');
+        log('Exception in createClient: ' + e.message, 'err');
+        return null;
+      }
+    }
 
-      const payloadToStore = {
-        activeTab: appState.activeTab,
-        selectedMode: appState.selectedMode,
-        targetTimestamp: appState.targetTimestamp,
-        playerName: appState.playerName,
-        walletBalance: appState.walletBalance,
-        entries: appState.entries,
-        updatedAt: appState.updatedAt
-      };
+    document.getElementById('saveConfigBtn').addEventListener('click', () => {
+      const url = urlInput.value.trim();
+      const key = keyInput.value.trim();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ url, key }));
+      setStatus('تنظیمات ذخیره شد', 'status-ok');
+      log('URL و Anon Key در localStorage ذخیره شدند.', 'ok');
+    });
+
+    document.getElementById('testReadBtn').addEventListener('click', async () => {
+      const client = getClient();
+      if (!client) return;
+
+      setStatus('در حال تست خواندن...', 'status-warn');
+      log('ارسال درخواست SELECT به جدول app_state...');
 
       try {
-        const { error } = await supabaseClient
-          .from("app_state")
-          .upsert(
-            {
-              id: SUPABASE_ROW_ID,
-              data: payloadToStore,
-              updated_at: new Date(appState.updatedAt).toISOString()
-            },
-            { onConflict: "id" }
-          );
+        const { data, error, status } = await client
+          .from('app_state')
+          .select('*')
+          .eq('id', 'main');
 
-        if (error) throw error;
-        setSyncStatus("متصل به ابری", "online");
-      } catch (err) {
-        console.error("Supabase push error:", err);
-        setSyncStatus("ذخیره محلی انجام شد", "error");
-      }
-    }
+        if (error) {
+          setStatus('خطای دیتابیس', 'status-err');
+          log(`HTTP ${status} | Code: ${error.code} | Message: ${error.message}`, 'err');
+          if (error.details) log(`Details: ${error.details}`, 'err');
+          if (error.hint) log(`Hint: ${error.hint}`, 'err');
+          return;
+        }
 
-    function subscribeRealtime() {
-      if (!supabaseClient) return;
-      if (realtimeChannel) {
-        supabaseClient.removeChannel(realtimeChannel);
-      }
-
-      realtimeChannel = supabaseClient
-        .channel("app_state_changes")
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: "app_state",
-            filter: `id=eq.${SUPABASE_ROW_ID}`
-          },
-          (payload) => {
-            const newRow = payload.new;
-            if (newRow && newRow.data) {
-              const incoming = { ...defaultState, ...newRow.data, supabaseUrl: getActiveSupabaseUrl() };
-              if ((incoming.updatedAt || 0) > (appState.updatedAt || 0)) {
-                appState = incoming;
-                saveLocalState();
-                renderAll();
-              }
-            }
+        setStatus('متصل به ابری (خواندن موفق)', 'status-ok');
+        log(`خواندن موفق! تعداد ردیف: ${data ? data.length : 0}`, 'ok');
+        if (data && data.length > 0) {
+          log('داده دریافت‌شده: ' + JSON.stringify(data[0].data));
+          if (data[0].data && data[0].data.testName) {
+            playerInput.value = data[0].data.testName;
           }
-        )
-        .subscribe();
-    }
-
-    function switchTab(tabName) {
-      appState.activeTab = tabName;
-      saveLocalState();
-      renderTabs();
-    }
-
-    function renderTabs() {
-      const isHome = appState.activeTab !== "profile";
-      document.getElementById("tab-home").classList.toggle("hidden", !isHome);
-      document.getElementById("tab-profile").classList.toggle("hidden", isHome);
-      document.getElementById("nav-home").classList.toggle("active", isHome);
-      document.getElementById("nav-profile").classList.toggle("active", !isHome);
-    }
-
-    function selectMode(mode) {
-      appState.selectedMode = mode;
-      pushToSupabase();
-      renderMode();
-    }
-
-    function renderMode() {
-      document.getElementById("activeModeBadge").textContent = appState.selectedMode;
-      document.getElementById("nextMatchLabel").textContent = `مود فعال: ${appState.selectedMode}`;
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.mode === appState.selectedMode);
-      });
-    }
-
-    function resetCountdown() {
-      appState.targetTimestamp = Date.now() + 15 * 60 * 1000;
-      pushToSupabase();
-      updateCountdownDisplay();
-    }
-
-    function updateCountdownDisplay() {
-      const diffMs = Math.max(0, (appState.targetTimestamp || Date.now()) - Date.now());
-      const totalSeconds = Math.floor(diffMs / 1000);
-      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-      const seconds = String(totalSeconds % 60).padStart(2, "0");
-      document.getElementById("countdownDisplay").textContent = `${hours}:${minutes}:${seconds}`;
-    }
-
-    function registerForTournament() {
-      const player = (appState.playerName || document.getElementById("playerNameInput").value || "بازیکن مهمان").trim();
-      appState.playerName = player;
-      appState.entries.unshift({
-        id: "TRN-" + Math.floor(100000 + Math.random() * 900000),
-        type: "ثبت‌نام تورنومنت",
-        mode: appState.selectedMode,
-        player,
-        amount: 0,
-        ref: "-",
-        createdAt: new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })
-      });
-      pushToSupabase();
-      renderEntries();
-      renderProfile();
-    }
-
-    function saveProfileAndTopup() {
-      const nameVal = document.getElementById("playerNameInput").value.trim();
-      const amountVal = Number(document.getElementById("topupAmountInput").value || 0);
-      const receiptVal = document.getElementById("receiptCodeInput").value.trim();
-
-      if (nameVal) {
-        appState.playerName = nameVal;
+        }
+      } catch (e) {
+        setStatus('خطای شبکه / ارتباط', 'status-err');
+        log('Network/Fetch Exception: ' + e.message, 'err');
       }
+    });
 
-      if (amountVal > 0) {
-        appState.walletBalance = (Number(appState.walletBalance) || 0) + amountVal;
-        appState.entries.unshift({
-          id: "TOP-" + Math.floor(100000 + Math.random() * 900000),
-          type: "شارژ کیف پول / فیش",
-          mode: appState.selectedMode,
-          player: appState.playerName || "بازیکن",
-          amount: amountVal,
-          ref: receiptVal || "ثبت دستی",
-          createdAt: new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })
-        });
+    document.getElementById('testWriteBtn').addEventListener('click', async () => {
+      const client = getClient();
+      if (!client) return;
+
+      const testName = playerInput.value.trim() || 'Tournament Test';
+      setStatus('در حال ذخیره در ابری...', 'status-warn');
+      log('ارسال درخواست UPSERT به جدول app_state...');
+
+      try {
+        const payload = {
+          id: 'main',
+          data: { testName, updatedFrom: 'index.html', ts: new Date().toISOString() },
+          updated_at: new Date().toISOString()
+        };
+
+        const { data, error, status } = await client
+          .from('app_state')
+          .upsert(payload, { onConflict: 'id' })
+          .select();
+
+        if (error) {
+          setStatus('خطا در ذخیره', 'status-err');
+          log(`HTTP ${status} | Code: ${error.code} | Message: ${error.message}`, 'err');
+          return;
+        }
+
+        setStatus('متصل به ابری (ذخیره موفق)', 'status-ok');
+        log('داده با موفقیت در جدول app_state ذخیره شد!', 'ok');
+        log('خروجی دیتابیس: ' + JSON.stringify(data));
+      } catch (e) {
+        setStatus('خطای شبکه / ارتباط', 'status-err');
+        log('Network/Fetch Exception: ' + e.message, 'err');
       }
+    });
 
-      document.getElementById("topupAmountInput").value = "";
-      document.getElementById("receiptCodeInput").value = "";
+    document.getElementById('clearLogBtn').addEventListener('click', () => {
+      logBox.textContent = 'لاگ پاک شد.';
+    });
 
-      pushToSupabase();
-      renderProfile();
-      renderEntries();
-    }
-
-    function saveSupabaseUrl() {
-      const urlInput = document.getElementById("supabaseUrlInput").value.trim();
-      if (!urlInput) return;
-      appState.supabaseUrl = urlInput;
-      saveLocalState();
-      initSupabase();
-      pushToSupabase();
-    }
-
-    function forceCloudSync() {
-      if (!supabaseClient) {
-        initSupabase();
-      }
-      pullFromSupabase();
-    }
-
-    function renderProfile() {
-      document.getElementById("playerNameInput").value = appState.playerName || "";
-      document.getElementById("supabaseUrlInput").value = getActiveSupabaseUrl();
-      const balance = Number(appState.walletBalance) || 0;
-      document.getElementById("walletBalance").textContent = `${balance.toLocaleString("fa-IR")} تومان`;
-      document.getElementById("playerEntriesStat").textContent = String((appState.entries || []).length);
-    }
-
-    function renderEntries() {
-      const listEl = document.getElementById("entriesList");
-      const countEl = document.getElementById("entriesCount");
-      const items = appState.entries || [];
-      countEl.textContent = `${items.length} مورد`;
-
-      if (!items.length) {
-        listEl.innerHTML = `<p class="muted">هنوز ثبت‌نام یا فیشی ثبت نشده است.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = items
-        .map((item) => {
-          const amountText = item.amount > 0 ? ` | ${Number(item.amount).toLocaleString("fa-IR")} تومان` : "";
-          return `
-            <div class="list-item">
-              <div>
-                <div><strong>${item.type}</strong> — <span class="badge">${item.mode}</span></div>
-                <div class="muted">${item.player} | کد فیش: ${item.ref}${amountText}</div>
-              </div>
-              <span class="muted">${item.createdAt}</span>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function renderAll() {
-      renderTabs();
-      renderMode();
-      renderProfile();
-      renderEntries();
-      updateCountdownDisplay();
-    }
-
-    renderAll();
-    initSupabase();
-    setInterval(updateCountdownDisplay, 1000);
+    loadSavedConfig();
   </script>
 </body>
 </html>
