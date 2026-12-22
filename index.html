@@ -2409,6 +2409,24 @@
     loadLocal();
     try {
       renderAll();
+
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      document.querySelectorAll('[data-open-room]').forEach(btn => {
+        if (!btn.dataset.wiredRoom) {
+          btn.dataset.wiredRoom = '1';
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const idx = Number(btn.getAttribute('data-open-room'));
+            if (typeof window.openRoomModal === 'function') window.openRoomModal(idx);
+          });
+        }
+      });
+    };
+    renderAll();
+
     } catch (e) {
       console.error('Initial renderAll error:', e);
     }
