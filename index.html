@@ -135,7 +135,7 @@
       <input id="supaUrl" type="text" value="https://ykprendxeerydfocmfso.supabase.co" placeholder="https://xxxx.supabase.co" />
 
       <label for="supaKey">Anon / Publishable Key (کلید عمومی پروژه)</label>
-      <input id="supaKey" type="text" placeholder="کلید anon را اینجا پیست کن..." />
+      <input id="supaKey" type="text" placeholder="کلید را اینجا پیست کن..." />
 
       <div class="btn-row">
         <button id="saveConfigBtn" class="secondary">ذخیره تنظیمات</button>
@@ -167,7 +167,6 @@
     const logBox = document.getElementById('logBox');
 
     const STORAGE_KEY = 'th_supabase_config_v1';
-    let supabaseClient = null;
 
     function log(msg, type = 'info') {
       const time = new Date().toLocaleTimeString('en-US', { hour12: false });
@@ -180,13 +179,21 @@
       statusBadge.className = 'status-badge ' + mode;
     }
 
+    function cleanUrl(rawUrl) {
+      return (rawUrl || '').trim().replace(/\/+$/, '');
+    }
+
+    function cleanKey(rawKey) {
+      return (rawKey || '').replace(/\s+/g, '').trim();
+    }
+
     function loadSavedConfig() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const cfg = JSON.parse(raw);
-          if (cfg.url) urlInput.value = cfg.url;
-          if (cfg.key) keyInput.value = cfg.key;
+          if (cfg.url) urlInput.value = cleanUrl(cfg.url);
+          if (cfg.key) keyInput.value = cleanKey(cfg.key);
           log('تنظیمات ذخیره‌شده محلی بارگذاری شد.');
         }
       } catch (e) {
@@ -194,22 +201,37 @@
       }
     }
 
+    function reportSupabaseError(error, status) {
+      const msg = (error && error.message) ? error.message : String(error);
+      if (msg.includes('Failed to fetch') || status === 0) {
+        setStatus('ارتباط شبکه با سوپابیس برقرار نشد', 'status-err');
+        log('ارتباط شبکه به supabase.co نرسید (احتمال محدودیت اینترنت/DNS/فیلترشکن یا وضعیت پروژه).', 'err');
+      } else {
+        setStatus('خطای دیتابیس / کلید', 'status-err');
+      }
+      log(`HTTP ${status ?? ''} | Code: ${error?.code ?? ''} | Message: ${msg}`, 'err');
+      if (error?.details) log(`Details: ${error.details}`, 'err');
+      if (error?.hint) log(`Hint: ${error.hint}`, 'err');
+    }
+
     function getClient() {
-      const url = urlInput.value.trim();
-      const key = keyInput.value.trim();
+      const url = cleanUrl(urlInput.value);
+      const key = cleanKey(keyInput.value);
+      urlInput.value = url;
+      keyInput.value = key;
+
       if (!url || !key) {
         setStatus('آدرس یا کلید خالی است', 'status-warn');
-        log('لطفاً هم Project URL و هم Anon Key را وارد کن.', 'err');
+        log('لطفاً هم Project URL و هم Key را وارد کن.', 'err');
         return null;
       }
       if (!window.supabase || !window.supabase.createClient) {
         setStatus('کتابخانه لود نشد', 'status-err');
-        log('کتابخانه @supabase/supabase-js بارگذاری نشده است (احتمالاً مشکل اینترنت یا فیلترشکن).', 'err');
+        log('کتابخانه @supabase/supabase-js بارگذاری نشده است.', 'err');
         return null;
       }
       try {
-        supabaseClient = window.supabase.createClient(url, key);
-        return supabaseClient;
+        return window.supabase.createClient(url, key);
       } catch (e) {
         setStatus('خطا در ساخت کلاینت', 'status-err');
         log('Exception in createClient: ' + e.message, 'err');
@@ -218,11 +240,13 @@
     }
 
     document.getElementById('saveConfigBtn').addEventListener('click', () => {
-      const url = urlInput.value.trim();
-      const key = keyInput.value.trim();
+      const url = cleanUrl(urlInput.value);
+      const key = cleanKey(keyInput.value);
+      urlInput.value = url;
+      keyInput.value = key;
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ url, key }));
       setStatus('تنظیمات ذخیره شد', 'status-ok');
-      log('URL و Anon Key در localStorage ذخیره شدند.', 'ok');
+      log('URL و Key در localStorage ذخیره شدند.', 'ok');
     });
 
     document.getElementById('testReadBtn').addEventListener('click', async () => {
@@ -239,10 +263,7 @@
           .eq('id', 'main');
 
         if (error) {
-          setStatus('خطای دیتابیس', 'status-err');
-          log(`HTTP ${status} | Code: ${error.code} | Message: ${error.message}`, 'err');
-          if (error.details) log(`Details: ${error.details}`, 'err');
-          if (error.hint) log(`Hint: ${error.hint}`, 'err');
+          reportSupabaseError(error, status);
           return;
         }
 
@@ -255,8 +276,7 @@
           }
         }
       } catch (e) {
-        setStatus('خطای شبکه / ارتباط', 'status-err');
-        log('Network/Fetch Exception: ' + e.message, 'err');
+        reportSupabaseError(e, 0);
       }
     });
 
@@ -281,8 +301,7 @@
           .select();
 
         if (error) {
-          setStatus('خطا در ذخیره', 'status-err');
-          log(`HTTP ${status} | Code: ${error.code} | Message: ${error.message}`, 'err');
+          reportSupabaseError(error, status);
           return;
         }
 
@@ -290,8 +309,7 @@
         log('داده با موفقیت در جدول app_state ذخیره شد!', 'ok');
         log('خروجی دیتابیس: ' + JSON.stringify(data));
       } catch (e) {
-        setStatus('خطای شبکه / ارتباط', 'status-err');
-        log('Network/Fetch Exception: ' + e.message, 'err');
+        reportSupabaseError(e, 0);
       }
     });
 
