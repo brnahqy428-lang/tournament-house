@@ -507,7 +507,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       align-items: center;
       gap: 6px;
     }
@@ -557,7 +557,7 @@
 
     .slots-4-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
       margin-top: 10px;
     }
@@ -876,6 +876,7 @@
       <span>جایزه</span>
     </div>
     <div class="top-right-tools">
+      <button type="button" class="wallet-pill" id="topGemBtn" style="background:rgba(16,185,129,0.2); border-color:rgba(16,185,129,0.45); color:#a7f3d0;">💎 جم: ۰</button>
       <button type="button" class="wallet-pill" id="topWalletBtn">کیف پول: ۰ تومان</button>
     </div>
   </header>
@@ -966,6 +967,7 @@
             <span id="userCustomIdBadge" class="th-id-badge">TH-000000</span>
           </div>
           <div id="userWalletAmount" style="font-size:20px; font-weight:900; color:#fef08a; margin-bottom:4px;">۰ تومان</div>
+          <div id="userGemAmount" style="font-size:15px; font-weight:800; color:#6ee7b7; margin-bottom:6px;">💎 ۰ جم</div>
           <div id="userWalletMeta" style="font-size:12px; color:#cbd5e1;">برای دریافت آیدی اختصاصی و استفاده از کیف پول، وارد حساب خود شوید.</div>
         </div>
         <div id="walletHistoryBox" style="font-size:12px; color:#cbd5e1;"></div>
@@ -1009,11 +1011,30 @@
     <section id="tabAdmin" class="hidden">
       <div class="panel-card">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h3 style="margin:0;">🛡️ پنل مدیریت مخفی</h3>
-          <button type="button" class="btn sm red" id="btnLockAdminTab">مخفی کردن تب</button>
+          <h3 style="margin:0;">🛡️ پنل مدیریت</h3>
+          <button type="button" class="btn sm red" id="btnLockAdminTab">قفل کردن پنل</button>
         </div>
 
         <div id="adminBox">
+          <div class="panel-card" style="background:rgba(11,9,22,0.85); margin-bottom:10px; border:1px solid rgba(16,185,129,0.35);">
+            <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:14px;">🗄️ اتصال دستی دیتابیس (Supabase)</strong>
+              <span id="adminDbStatusBadge" class="th-id-badge">متصل نیست</span>
+            </div>
+            <label style="font-size:12px; color:#cbd5e1;">آدرس پروژه (Supabase URL)</label>
+            <input id="manualSbUrl" class="ltr" type="url" autocomplete="off" />
+            <label style="font-size:12px; color:#cbd5e1;">کلید عمومی (Anon Key)</label>
+            <input id="manualSbKey" class="ltr" type="password" autocomplete="off" />
+            <div class="row" style="margin-bottom:8px;">
+              <button type="button" class="btn green sm" id="btnSaveManualDb">اتصال و ذخیره دیتابیس</button>
+              <button type="button" class="btn red sm" id="btnClearManualDb">قطع اتصال</button>
+            </div>
+            <div class="row">
+              <button type="button" class="btn gray sm" id="btnAdminPushDb">ارسال اطلاعات به دیتابیس</button>
+              <button type="button" class="btn gray sm" id="btnAdminPullDb">دریافت اطلاعات از دیتابیس</button>
+            </div>
+          </div>
+
           <div class="panel-card" style="background:rgba(11,9,22,0.85); margin-bottom:10px; border:1px solid rgba(167,139,250,0.32);">
             <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:8px;">
               <strong style="font-size:14px;">👥 آمار ثبت‌نام‌کنندگان سایت</strong>
@@ -1049,6 +1070,22 @@
               <button type="button" class="btn gray" id="btnAdminWalletSet">تنظیم مبلغ دقیق</button>
             </div>
           </div>
+
+          <div class="panel-card" style="background:rgba(11,9,22,0.8); margin-bottom:10px; border:1px solid rgba(16,185,129,0.28);">
+            <strong style="display:block; margin-bottom:8px;">💎 کم و زیاد کردن جم کاربر</strong>
+            <label style="font-size:12px; color:#cbd5e1;">انتخاب کاربر</label>
+            <select id="adminGemUserSelect"></select>
+            <div class="g2">
+              <input id="adminTargetGemThId" class="ltr" type="text" placeholder="آیدی اختصاصی" />
+              <input id="adminGemAmount" class="ltr" type="number" placeholder="تعداد جم" value="10" />
+            </div>
+            <div class="g3">
+              <button type="button" class="btn green" id="btnAdminGemAdd">+ زیاد کردن جم</button>
+              <button type="button" class="btn red" id="btnAdminGemSub">- کم کردن جم</button>
+              <button type="button" class="btn gray" id="btnAdminGemSet">تنظیم دقیق جم</button>
+            </div>
+          </div>
+
 
           <div class="panel-card" style="background:rgba(11,9,22,0.85); margin-bottom:10px; border:1px solid rgba(167,139,250,0.32);">
             <strong style="display:block; margin-bottom:8px;">🎮 ساخت کاستوم / تورنمنت جدید</strong>
@@ -1105,6 +1142,12 @@
             </div>
           </div>
 
+          
+          <div class="panel-card" style="background:rgba(11,9,22,0.8); margin-bottom:10px; border:1px solid rgba(239,68,68,0.28);">
+            <strong style="display:block; margin-bottom:8px;">💬 مدیریت و حذف پیام‌های گپ آنلاین</strong>
+            <div id="adminChatModList" style="max-height:220px; overflow-y:auto; font-size:12px;"></div>
+          </div>
+
           <div id="adminPlayersList"></div>
         </div>
       </div>
@@ -1117,7 +1160,7 @@
     <button type="button" class="nav-slot-btn active" id="navHome" title="مسابقات">🧭</button>
     <button type="button" class="nav-slot-btn" id="navLeaderboard" title="لیدربورد">🏆</button>
     <button type="button" class="nav-slot-btn" id="navArena" title="چت و ساخت کاستوم">✉</button>
-    <button type="button" class="nav-slot-btn hidden-nav-btn hidden" id="navAdmin" title="پنل مدیریت مخفی">🛡</button>
+    <button type="button" class="nav-slot-btn" id="navAdmin" title="پنل مدیریت">🛡</button>
   </nav>
 
   <!-- مودال -->
@@ -1134,7 +1177,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
-      const ADMIN_PASS = 'borna123H';
+      const ADMIN_PASS = 'BornaAdmin_9842!';
       const STORE_KEY = 'th_violet_v3';
 
       let pendingOtp = { phone: '', code: '', verified: false };
@@ -1150,6 +1193,7 @@
             phone: '09120000001',
             gameUid: '6849201736',
             wallet: 50000,
+            gems: 50,
             score: 120,
             logs: ['موجودی اولیه: ۵۰,۰۰۰ تومان']
           },
@@ -1159,6 +1203,7 @@
             phone: '09120000002',
             gameUid: '7194028192',
             wallet: 25000,
+            gems: 20,
             score: 85,
             logs: ['موجودی اولیه: ۲۵,۰۰۰ تومان']
           }
@@ -1518,20 +1563,37 @@
 
       function renderChat() {
         const box = document.getElementById('chatBox');
-        box.innerHTML = db.messages.map((msg, i) =>
-          '<div style="padding:7px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:8px; font-size:13px;">' +
-            '<span><strong>' + esc(msg.sender) + ':</strong> ' + esc(msg.text) + '</span>' +
-            '<button type="button" class="btn sm red" data-del-msg="' + i + '">حذف</button>' +
-          '</div>'
-        ).join('');
+        if (box) {
+          box.innerHTML = db.messages.map(msg =>
+            '<div style="padding:7px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:8px; font-size:13px;">' +
+              '<span><strong>' + esc(msg.sender) + ':</strong> ' + esc(msg.text) + '</span>' +
+            '</div>'
+          ).join('');
+        }
+        const modBox = document.getElementById('adminChatModList');
+        if (modBox) {
+          modBox.innerHTML = db.messages.length
+            ? db.messages.map((msg, i) =>
+                '<div style="padding:7px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                  '<span><strong>' + esc(msg.sender) + ':</strong> ' + esc(msg.text) + '</span>' +
+                  '<button type="button" class="btn sm red" data-admin-del-msg="' + i + '">حذف</button>' +
+                '</div>'
+              ).join('')
+            : '<div style="color:var(--muted); padding:6px 0;">پیامی در گپ آنلاین ثبت نشده است.</div>';
 
-        box.querySelectorAll('[data-del-msg]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            db.messages.splice(Number(btn.getAttribute('data-del-msg')), 1);
-            persist();
-            renderChat();
+          modBox.querySelectorAll('[data-admin-del-msg]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (!isAdminUnlocked()) {
+                toast('ابتدا وارد پنل مدیریت شوید');
+                return;
+              }
+              db.messages.splice(Number(btn.getAttribute('data-admin-del-msg')), 1);
+              persist();
+              renderChat();
+              toast('پیام حذف شد');
+            });
           });
-        });
+        }
       }
 
       function renderLeaderboard() {
@@ -1582,12 +1644,56 @@
         toast('کیف پول ' + player.thId + ' بروزرسانی شد');
       }
 
+      
+      function updateGemsForUser(thId, mode, amount) {
+        const cleanId = String(thId || '').trim().toUpperCase();
+        const player = db.players.find(p => String(p.thId).toUpperCase() === cleanId);
+        if (!player) {
+          toast('کاربری با این آیدی اختصاصی پیدا نشد');
+          return;
+        }
+        const val = Math.abs(Math.floor(Number(amount) || 0));
+        if (!val && mode !== 'set') {
+          toast('تعداد جم معتبر وارد کن');
+          return;
+        }
+        const prev = Number(player.gems) || 0;
+        let nextVal = prev;
+        let desc = '';
+        if (mode === 'add') {
+          nextVal = prev + val;
+          desc = '+' + val.toLocaleString('fa-IR') + ' جم توسط ادمین';
+        } else if (mode === 'sub') {
+          nextVal = Math.max(0, prev - val);
+          desc = '-' + val.toLocaleString('fa-IR') + ' جم توسط ادمین';
+        } else {
+          nextVal = Math.max(0, Math.floor(Number(amount) || 0));
+          desc = 'تنظیم جم روی ' + nextVal.toLocaleString('fa-IR');
+        }
+        player.gems = nextVal;
+        if (!Array.isArray(player.logs)) player.logs = [];
+        player.logs.unshift(desc);
+        if (player.logs.length > 8) player.logs.length = 8;
+
+        if (db.user && db.user.thId === player.thId) {
+          db.user.gems = nextVal;
+        }
+        persist();
+        renderProfileAndAdmin();
+        toast('جم کاربر ' + player.thId + ' بروزرسانی شد');
+      }
+
       function renderProfileAndAdmin() {
         document.getElementById('todayPrizeTotal').textContent = db.todayPrize;
 
         const activeP = getCurrentPlayerObj();
         const currentWallet = activeP ? (Number(activeP.wallet) || 0) : 0;
         document.getElementById('topWalletBtn').textContent = 'کیف پول: ' + currentWallet.toLocaleString('fa-IR') + ' تومان';
+        const currentGems = activeP ? (Number(activeP.gems) || 0) : 0;
+        const topGemEl = document.getElementById('topGemBtn');
+        if (topGemEl) topGemEl.textContent = '💎 جم: ' + currentGems.toLocaleString('fa-IR');
+        const userGemEl = document.getElementById('userGemAmount');
+        if (userGemEl) userGemEl.textContent = '💎 ' + currentGems.toLocaleString('fa-IR') + ' جم';
         document.getElementById('userWalletAmount').textContent = currentWallet.toLocaleString('fa-IR') + ' تومان';
         document.getElementById('userCustomIdBadge').textContent = activeP ? activeP.thId : 'TH-000000';
 
@@ -1636,6 +1742,21 @@
           }
         }
 
+                const gemSel = document.getElementById('adminGemUserSelect');
+        if (gemSel) {
+          const prevG = gemSel.value;
+          gemSel.innerHTML = playersArr.map(p =>
+            '<option value="' + esc(p.thId) + '">' + esc(p.thId) + ' — ' + esc(p.name) + ' (💎 ' + (Number(p.gems) || 0).toLocaleString('fa-IR') + ' جم)</option>'
+          ).join('');
+          if (prevG && playersArr.some(p => p.thId === prevG)) {
+            gemSel.value = prevG;
+          }
+          const targetGInp = document.getElementById('adminTargetGemThId');
+          if (targetGInp && gemSel.value && !targetGInp.value.trim()) {
+            targetGInp.value = gemSel.value;
+          }
+        }
+
         const sel = document.getElementById('adminMatchSelect');
         if (sel) {
           sel.innerHTML = db.matches.map((m, idx) =>
@@ -1678,11 +1799,13 @@
                   '<div>' +
                     '<span style="color:#c4b5fd; font-weight:800;">#' + (idx + 1) + '</span> ' +
                     '<strong style="color:#fef08a;">' + esc(p.thId) + '</strong> — <strong>' + esc(p.name) + '</strong>' +
-                    '<div style="color:#cbd5e1;">موجودی کیف پول: <strong>' + (Number(p.wallet) || 0).toLocaleString('fa-IR') + ' تومان</strong> | شماره: ' + esc(p.phone || '-') + ' | UID: ' + esc(p.gameUid || '-') + '</div>' +
+                    '<div style="color:#cbd5e1;">کیف پول: <strong>' + (Number(p.wallet) || 0).toLocaleString('fa-IR') + ' تومان</strong> | جم: <strong style="color:#6ee7b7;">💎 ' + (Number(p.gems) || 0).toLocaleString('fa-IR') + '</strong> | شماره: ' + esc(p.phone || '-') + ' | UID: ' + esc(p.gameUid || '-') + '</div>' +
                   '</div>' +
                   '<div class="row">' +
                     '<button type="button" class="btn sm green" data-w-id="' + esc(p.thId) + '" data-w-mode="add">+10,000</button>' +
                     '<button type="button" class="btn sm red" data-w-id="' + esc(p.thId) + '" data-w-mode="sub">-10,000</button>' +
+                    '<button type="button" class="btn sm green" data-g-id="' + esc(p.thId) + '" data-g-mode="add">+10💎</button>' +
+                    '<button type="button" class="btn sm red" data-g-id="' + esc(p.thId) + '" data-g-mode="sub">-10💎</button>' +
                   '</div>' +
                 '</div>'
               ).join('')
@@ -1693,6 +1816,11 @@
           pList.querySelectorAll('[data-w-id]').forEach(btn => {
             btn.addEventListener('click', () => {
               updateWalletForUser(btn.getAttribute('data-w-id'), btn.getAttribute('data-w-mode'), 10000);
+            });
+          });
+          pList.querySelectorAll('[data-g-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              updateGemsForUser(btn.getAttribute('data-g-id'), btn.getAttribute('data-g-mode'), 10);
             });
           });
         }
@@ -1932,6 +2060,7 @@
             phone: pendingOtp.phone,
             gameUid,
             wallet: 0,
+            gems: 0,
             score: 0,
             logs: ['حساب ساخته شد']
           };
@@ -1966,6 +2095,41 @@
         updateWalletForUser(thId, 'sub', amt);
       });
 
+      
+      const topGemBtnEl = document.getElementById('topGemBtn');
+      if (topGemBtnEl) topGemBtnEl.addEventListener('click', () => goTab('profile'));
+
+      const adminGemSelEl = document.getElementById('adminGemUserSelect');
+      if (adminGemSelEl) {
+        adminGemSelEl.addEventListener('change', (e) => {
+          document.getElementById('adminTargetGemThId').value = e.target.value;
+        });
+      }
+      const btnGemAdd = document.getElementById('btnAdminGemAdd');
+      if (btnGemAdd) {
+        btnGemAdd.addEventListener('click', () => {
+          const thId = document.getElementById('adminTargetGemThId').value.trim() || document.getElementById('adminGemUserSelect').value;
+          const amt = Number(document.getElementById('adminGemAmount').value) || 0;
+          updateGemsForUser(thId, 'add', amt);
+        });
+      }
+      const btnGemSub = document.getElementById('btnAdminGemSub');
+      if (btnGemSub) {
+        btnGemSub.addEventListener('click', () => {
+          const thId = document.getElementById('adminTargetGemThId').value.trim() || document.getElementById('adminGemUserSelect').value;
+          const amt = Number(document.getElementById('adminGemAmount').value) || 0;
+          updateGemsForUser(thId, 'sub', amt);
+        });
+      }
+      const btnGemSet = document.getElementById('btnAdminGemSet');
+      if (btnGemSet) {
+        btnGemSet.addEventListener('click', () => {
+          const thId = document.getElementById('adminTargetGemThId').value.trim() || document.getElementById('adminGemUserSelect').value;
+          const amt = Number(document.getElementById('adminGemAmount').value) || 0;
+          updateGemsForUser(thId, 'set', amt);
+        });
+      }
+
       document.getElementById('btnAdminWalletSet').addEventListener('click', () => {
         const thId = document.getElementById('adminTargetThId').value.trim() || document.getElementById('adminWalletUserSelect').value;
         const amt = Number(document.getElementById('adminWalletAmount').value) || 0;
@@ -1982,8 +2146,13 @@
       });
 
 
-      const SUPABASE_URL = 'https://ykprendxeerydfocmfso.supabase.co';
-      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrcHJlbmR4ZWVyeWRmb2NtZnNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjE4MzgsImV4cCI6MjExMzMzNzgzOH0.hmDFln1y29z1cdavco2oafGN85CNsk0kUllrNMUc3BI';
+      let SUPABASE_URL = '';
+      let SUPABASE_ANON_KEY = '';
+      try {
+        const savedCfg = JSON.parse(localStorage.getItem('th_manual_sb_cfg') || '{}');
+        SUPABASE_URL = savedCfg.url || '';
+        SUPABASE_ANON_KEY = savedCfg.key || '';
+      } catch (e) {}
       const SUPABASE_STATE_TABLE = 'tournament_house_state';
       const SUPABASE_STATE_ID = 'main';
 
@@ -1991,8 +2160,8 @@
       let sbSyncTimer = null;
       let isApplyingRemoteDb = false;
 
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase && typeof window.supabase.createClient === 'function') {
+        try { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { sbClient = null; }
       }
 
       async function saveDbToSupabase() {
@@ -2090,6 +2259,200 @@
         loadDbFromSupabase();
         subscribeRealtimeState();
       }
+
+      function isAdminUnlocked() {
+        try {
+          return sessionStorage.getItem('th_admin_unlocked') === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setAdminUnlocked(val) {
+        try {
+          if (val) sessionStorage.setItem('th_admin_unlocked', '1');
+          else sessionStorage.removeItem('th_admin_unlocked');
+        } catch (e) {}
+        syncAdminNavVisibility();
+      }
+
+      function syncAdminNavVisibility() {
+        const navAdminBtn = document.getElementById('navAdmin');
+        const tabAdminSec = document.getElementById('tabAdmin');
+        if (!navAdminBtn) return;
+        navAdminBtn.classList.remove('hidden');
+        if (!isAdminUnlocked() && tabAdminSec && !tabAdminSec.classList.contains('hidden')) {
+          tabAdminSec.classList.add('hidden');
+          goTab('home');
+        }
+      }
+
+      function openAdminPanelWithAuth() {
+        if (isAdminUnlocked()) {
+          document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+          document.querySelectorAll('.nav-slot-btn').forEach(b => b.classList.remove('active'));
+          document.getElementById('tabAdmin').classList.remove('hidden');
+          document.getElementById('navAdmin').classList.remove('hidden');
+          document.getElementById('navAdmin').classList.add('active');
+          renderProfileAndAdmin();
+          return;
+        }
+
+        openModal(
+          'ورود به پنل مدیریت',
+          '<p style="font-size:12px; color:#cbd5e1; margin:0 0 8px;">رمز پنل مدیریت را وارد کن تا تب مدیریت باز شود:</p>' +
+          '<input id="adminSecretPassInput" class="ltr" type="password" placeholder="رمز عبور" />' +
+          '<button type="button" class="btn green" id="btnConfirmAdminPass">باز کردن پنل مدیریت</button>'
+        );
+
+        setTimeout(() => {
+          const btn = document.getElementById('btnConfirmAdminPass');
+          const inp = document.getElementById('adminSecretPassInput');
+          const submitPass = () => {
+            if (!inp) return;
+            if (inp.value === ADMIN_PASS) {
+              setAdminUnlocked(true);
+              closeModal();
+              document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+              document.querySelectorAll('.nav-slot-btn').forEach(b => b.classList.remove('active'));
+              document.getElementById('tabAdmin').classList.remove('hidden');
+              document.getElementById('navAdmin').classList.add('active');
+              renderProfileAndAdmin();
+              toast('پنل مدیریت باز شد');
+            } else {
+              toast('رمز مدیریت اشتباه است');
+            }
+          };
+          if (btn) btn.onclick = submitPass;
+          if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter') submitPass(); };
+        }, 0);
+      }
+
+      const navAdminEl = document.getElementById('navAdmin');
+      if (navAdminEl) {
+        navAdminEl.addEventListener('click', () => {
+          openAdminPanelWithAuth();
+        });
+      }
+
+      const lockAdminBtn = document.getElementById('btnLockAdminTab');
+      if (lockAdminBtn) {
+        lockAdminBtn.addEventListener('click', () => {
+          setAdminUnlocked(false);
+          goTab('home');
+          toast('تب مدیریت مخفی شد');
+        });
+      }
+
+      // Secret unlock trigger: triple-click on top prize summary or press Ctrl+Shift+A
+      const prizeSummaryEl = document.getElementById('topPrizeSummary');
+      let prizeTapCount = 0;
+      let prizeTapTimer = null;
+      if (prizeSummaryEl) {
+        prizeSummaryEl.addEventListener('click', () => {
+          prizeTapCount += 1;
+          clearTimeout(prizeTapTimer);
+          prizeTapTimer = setTimeout(() => { prizeTapCount = 0; }, 900);
+          if (prizeTapCount >= 3) {
+            prizeTapCount = 0;
+            openAdminPanelWithAuth();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || '').toLowerCase() === 'a') {
+          e.preventDefault();
+          openAdminPanelWithAuth();
+        }
+      });
+
+
+      function updateAdminDbBadge(text, ok) {
+        const b = document.getElementById('adminDbStatusBadge');
+        if (!b) return;
+        b.textContent = text;
+        b.style.color = ok ? '#6ee7b7' : '#fde047';
+        b.style.borderColor = ok ? 'rgba(16,185,129,0.5)' : 'rgba(250,204,21,0.45)';
+      }
+
+      const origSaveDb = saveDbToSupabase;
+      saveDbToSupabase = async function () {
+        if (!sbClient) {
+          updateAdminDbBadge('آفلاین (LocalStorage)', false);
+          return;
+        }
+        await origSaveDb();
+        updateAdminDbBadge('متصل به Supabase', true);
+      };
+
+      const pushDbBtn = document.getElementById('btnAdminPushDb');
+      if (pushDbBtn) {
+        pushDbBtn.addEventListener('click', async () => {
+          await saveDbToSupabase();
+          toast('اطلاعات در دیتابیس ذخیره شد');
+        });
+      }
+
+      const pullDbBtn = document.getElementById('btnAdminPullDb');
+      if (pullDbBtn) {
+        pullDbBtn.addEventListener('click', async () => {
+          await loadDbFromSupabase();
+          updateAdminDbBadge(sbClient ? 'متصل به Supabase' : 'آفلاین', Boolean(sbClient));
+        });
+      }
+
+      
+      const urlInpEl = document.getElementById('manualSbUrl');
+      const keyInpEl = document.getElementById('manualSbKey');
+      if (urlInpEl) urlInpEl.value = SUPABASE_URL;
+      if (keyInpEl) keyInpEl.value = SUPABASE_ANON_KEY;
+
+      const saveManualDbBtn = document.getElementById('btnSaveManualDb');
+      if (saveManualDbBtn) {
+        saveManualDbBtn.addEventListener('click', () => {
+          const u = (document.getElementById('manualSbUrl').value || '').trim();
+          const k = (document.getElementById('manualSbKey').value || '').trim();
+          if (!u || !k) {
+            toast('آدرس پروژه و کلید عمومی را وارد کن');
+            return;
+          }
+          try {
+            localStorage.setItem('th_manual_sb_cfg', JSON.stringify({ url: u, key: k }));
+          } catch (e) {}
+          SUPABASE_URL = u;
+          SUPABASE_ANON_KEY = k;
+          if (window.supabase && typeof window.supabase.createClient === 'function') {
+            try {
+              sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+              updateAdminDbBadge('متصل به Supabase', true);
+              loadDbFromSupabase();
+              subscribeRealtimeState();
+              toast('دیتابیس با موفقیت متصل شد');
+            } catch (e) {
+              sbClient = null;
+              updateAdminDbBadge('خطا در اطلاعات اتصال', false);
+              toast('اطلاعات اتصال نامعتبر است');
+            }
+          }
+        });
+      }
+
+      const clearManualDbBtn = document.getElementById('btnClearManualDb');
+      if (clearManualDbBtn) {
+        clearManualDbBtn.addEventListener('click', () => {
+          try { localStorage.removeItem('th_manual_sb_cfg'); } catch (e) {}
+          SUPABASE_URL = '';
+          SUPABASE_ANON_KEY = '';
+          sbClient = null;
+          if (urlInpEl) urlInpEl.value = '';
+          if (keyInpEl) keyInpEl.value = '';
+          updateAdminDbBadge('متصل نیست', false);
+          toast('اتصال دیتابیس قطع شد');
+        });
+      }
+
+      updateAdminDbBadge(sbClient ? 'متصل به Supabase' : 'متصل نیست', Boolean(sbClient));
 
             syncAdminNavVisibility();
       renderAll();
